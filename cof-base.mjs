@@ -219,7 +219,7 @@ Hooks.once("init", () => {
   // Règles propres à COF2, absentes de COC2 et de CTH. Les mécaniques restent dans le système —
   // relance des jets et mise à jour des cartes de chat, récupération, application des dommages —
   // seule leur disponibilité est activée ici.
-  Object.assign(game.system.CONST.rules, { luckPoints: true, recoveryPoints: true, tempDamage: true })
+  Object.assign(game.system.CONST.rules, { luckPoints: true, recoveryPoints: true, tempDamage: true, cof2Critical: true })
 
   console.info("COF Livre de base | Fin de l'initialisation du module")
 })
