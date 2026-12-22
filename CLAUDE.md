@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a Foundry VTT module for **Chroniques Oubliées Fantasy 2nd Edition** (COF2) - specifically the "Livre des règles" (rulebook). It's designed for the `co2` system and contains game content including items, actors, journal entries, macros, and roll tables.
 
 **Key Details:**
-- **Platform**: Foundry VTT v13
+- **Platform**: Foundry VTT v14
 - **Language**: French (primary audience)
 - **System**: Requires the `co2` system
 - **License**: GPL-3.0 for code; content is © Black Book Éditions
