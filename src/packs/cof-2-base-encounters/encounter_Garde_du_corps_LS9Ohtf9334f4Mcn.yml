@@ -250,6 +250,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d8+3
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -600,7 +601,7 @@ items:
               subtype: combat
               target: dr
               value: '5'
-              apply: self
+              apply: others
               additionalInfos: ''
           resolvers:
             - type: buffDebuff

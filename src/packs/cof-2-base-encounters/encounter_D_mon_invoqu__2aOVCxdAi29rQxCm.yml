@@ -128,6 +128,30 @@ system:
     properties: "<ul><li><p>\_- Points de vigueur = <strong>[niveau du sorcier × 5]</strong></p></li><li><p>\_- Initiative = <strong>[Init. du sorcier]</strong></p></li><li><p>\_- Griffes = <strong>[attaque magique du sorcier] - DM 2d4° +5</strong></p></li></ul>"
   magic: 0
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - slashing
+        - piercing
+        - bludgeoning
+        - fire
+        - cold
+        - acid
+        - lightning
+        - poison
+        - disease
+        - sacred
+        - necrotic
+        - mental
+        - sonic
+        - falling
+      bypassesByGroup:
+        physical:
+          - magic
+        elemental:
+          - magic
+        special:
+          - magic
 prototypeToken:
   name: Démon invoqué
   displayName: 0
@@ -251,6 +275,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d4+5
+                type: slashing
               target:
                 type: single
                 number: 0

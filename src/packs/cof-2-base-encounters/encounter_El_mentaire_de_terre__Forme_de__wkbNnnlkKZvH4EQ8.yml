@@ -127,6 +127,11 @@ system:
     languages: []
     properties: "<ol><li><p>\_- Points de vigueur =\_<strong>[Niveau × 5]</strong><br>\_- Initiative =\_<strong>[mystique]</strong><br>\_- Frappe de feu =\_<strong>[attaque magique] · DM 2d4°+6</strong><br>\_- PER - CHA - INT - VOL = <strong>[mystique]</strong></p></li></ol>"
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Rencontre
   displayName: 0
@@ -249,6 +254,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d4°+6
+                type: bludgeoning
               target:
                 type: single
                 scope: all

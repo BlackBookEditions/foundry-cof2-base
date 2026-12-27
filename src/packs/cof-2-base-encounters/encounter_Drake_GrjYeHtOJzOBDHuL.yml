@@ -102,6 +102,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        fire: 10
     crit:
       base: 0
       ability: null
@@ -249,6 +251,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d4°+6
+                type: slashing
               target:
                 type: single
                 number: 0
@@ -345,6 +348,7 @@ items:
               saveDifficulty: '12'
               dmg:
                 formula: 8d4°
+                type: fire
               target:
                 type: multiple
                 number: 0

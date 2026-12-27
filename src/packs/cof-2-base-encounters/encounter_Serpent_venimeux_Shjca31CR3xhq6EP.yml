@@ -250,6 +250,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: '1'
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -599,7 +600,7 @@ items:
                 applyOn: saveFailure
                 formulaType: damage
                 formula: '1'
-                elementType: ''
+                elementType: poison
                 statuses:
                   - weakened
                 duration: 1d6

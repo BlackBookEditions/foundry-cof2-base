@@ -249,6 +249,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d4° + 5
+                type: bludgeoning
               target:
                 type: single
                 scope: all
@@ -328,7 +329,8 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d4° +5 +1d4°
+                formula: 1d4°+5
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -339,6 +341,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 1d4°
+                  damageType: poison
+                  qualities: []
+                  isBonusDice: false
           modifiers: []
     name: Dard (avec poison)
     img: icons/svg/sword.svg

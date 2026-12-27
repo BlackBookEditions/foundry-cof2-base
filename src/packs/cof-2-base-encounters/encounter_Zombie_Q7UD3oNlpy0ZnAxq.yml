@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -128,6 +130,11 @@ system:
     properties: "<ul><li><p>\_- Points de vigueur =\_<strong>[10 + Niveau]</strong><br>\_- Attaque de contact =\_<strong>[attaque magique] · DM 1d4° +2</strong><br>\_- Déplacement = <strong>5 m par action de mouvement.</strong></p></li></ul>"
   magic: 0
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Zombie
   displayName: 0
@@ -251,6 +258,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d4°+2
+                type: piercing
               target:
                 type: single
                 number: 0

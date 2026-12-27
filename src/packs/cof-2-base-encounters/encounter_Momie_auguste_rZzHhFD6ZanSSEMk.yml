@@ -93,7 +93,7 @@ system:
         effects: 0
       value: null
     dr:
-      base: 0
+      base: 5
       ability: null
       details: null
       unit: null
@@ -103,6 +103,10 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
+      bypasses:
+        - fire
     crit:
       base: 0
       ability: null
@@ -135,6 +139,11 @@ system:
     languages: []
     properties: ''
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Momie
   displayName: 0
@@ -255,6 +264,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d6+8
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -401,7 +411,9 @@ items:
     img: icons/magic/defensive/shield-barrier-deflect-teal.webp
     system:
       description: "<p>La momie réduit de 5 tous les DM subis, sauf\_par le feu.</p>"
-      inGame: ''
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       source: ''
       origin: Livre des règles p278
       slug: resistance-aux-armes
@@ -418,33 +430,7 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: >-
-            Compendium.cof2-base.cof-2-base-encounter.Actor.rZzHhFD6ZanSSEMk.Item.HG6bly5LLh2jYFRg
-          indice: 0
-          label: RD sauf DM Feu
-          chatFlavor: ''
-          img: icons/svg/d20-highlight.svg
-          type: buff
-          actionType: none
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.rZzHhFD6ZanSSEMk.Item.HG6bly5LLh2jYFRg
-              subtype: combat
-              target: dr
-              value: '5'
-              apply: self
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       allowLinkedCapacity: false
       linkedCapacity: null
       parentCapacity: null
@@ -821,7 +807,7 @@ items:
       description: >-
         <p>Une cible située à une distance maximum de 30 m doit réussir un test
         de CON difficulté 15 ou tomber à 0 PV (et mourir immédiatement s’il
-        s’agit d’un PNJ). En cas de succès, la cible subit tout de même 2d6+5
+        s’agit d’un PNJ). En cas de succès, la cible subit tout de même 2d8+10
         DM. Ce pouvoir ne peut prendre une même créature pour cible qu’une seule
         fois par combat</p>
       source: ''
@@ -858,7 +844,10 @@ items:
           resolvers:
             - type: auto
               dmg:
-                formula: 2d6+5
+                formula: 2d8+10
+                type: necrotic
+                qualities:
+                  - spell
               target:
                 type: none
                 number: 0
@@ -952,7 +941,7 @@ items:
         <p>Toute créature blessée par une momie doit réussir un<strong> test de
         CON difficulté 15</strong> ou contracter une horrible maladie qui
         occasionne le pourrissement rapide de ses chairs, une sorte de lèpre
-        fulgurante. La victime subit <strong>1d6 DM par round pendant 5
+        fulgurante. La victime subit <strong>1d10 DM par round pendant 5
         rounds</strong>. Tant qu’elle est sous l’effet de la putréfaction, il
         n’est pas nécessaire de réaliser un nouveau test de CON lorsque la
         victime est la cible d’une attaque de la momie. L’utilisation de la
@@ -1005,7 +994,7 @@ items:
                 active: true
                 applyOn: saveFailure
                 formulaType: damage
-                formula: 1d6
+                formula: 1d10
                 elementType: disease
                 statuses: []
                 duration: '5'

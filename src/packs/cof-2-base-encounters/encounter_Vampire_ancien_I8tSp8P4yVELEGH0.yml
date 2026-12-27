@@ -93,7 +93,7 @@ system:
         effects: 0
       value: null
     dr:
-      base: 0
+      base: 10
       ability: null
       details: null
       unit: null
@@ -103,6 +103,12 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
+      bypasses:
+        - silver
+        - fire
+      stackTyped: false
     crit:
       base: 0
       ability: null
@@ -142,6 +148,11 @@ system:
       d'énergie"</p><p><strong>PATTES D’ARAIGNÉE : </strong>Le vampire peut se
       déplacer de 10 m par action de mouvement sur les murs et les plafonds.</p>
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Vampire
   displayName: 0
@@ -264,7 +275,8 @@ items:
                 crit: '20'
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d8+8 +1d8
+                formula: 1d8+8
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -275,6 +287,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 1d8
+                  damageType: cold
+                  qualities: []
+                  isBonusDice: false
           modifiers: []
       range:
         base: 0
@@ -347,7 +365,8 @@ items:
                 crit: '20'
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d8+8 + 1d8
+                formula: 1d8+8
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -358,6 +377,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 1d8
+                  damageType: cold
+                  qualities: []
+                  isBonusDice: false
           modifiers: []
       range:
         base: 0
@@ -802,35 +827,11 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: >-
-            Compendium.cof2-base.cof-2-base-encounter.Actor.I8tSp8P4yVELEGH0.Item.rkRT6lFprRE39s8t
-          indice: 0
-          label: RD sauf feu et argent
-          chatFlavor: ''
-          img: icons/svg/d20-highlight.svg
-          type: buff
-          actionType: none
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.I8tSp8P4yVELEGH0.Item.rkRT6lFprRE39s8t
-              subtype: combat
-              target: dr
-              value: '10'
-              apply: self
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       frequency: none
-      inGame: ''
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       rank: 0
       allowLinkedCapacity: false
       linkedCapacity: null

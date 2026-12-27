@@ -259,6 +259,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d8+3
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -327,6 +328,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6 + 2
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -671,9 +673,8 @@ items:
     img: icons/creatures/abilities/cougar-roar-rush-orange.webp
     system:
       description: >-
-        <p>Si le worg attaque en même temps qu’un autre worg, dans le dos ou par
-        surprise, il réalise une attaque sournoise avec un dé bonus et +2d4
-        DM.</p>
+        <p>Si la créature attaque en même temps qu’un allié ou par surprise,
+        elle obtient +1d4 DM.</p>
       source: ''
       origin: ''
       slug: attaque-en-traitre
@@ -706,14 +707,15 @@ items:
             - predicate: isOwned
           resolvers:
             - type: attack
-              bonusDiceAdd: true
+              bonusDiceAdd: false
               malusDiceAdd: false
               skill:
-                formula: '+7'
+                formula: '+6'
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d6+5 + 2d4
+                formula: 1d8+3
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -725,6 +727,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 1d4
+                  damageType: slashing
+                  qualities: []
+                  isBonusDice: true
           modifiers: []
           actionType: none
       frequency: none

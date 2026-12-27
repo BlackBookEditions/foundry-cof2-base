@@ -127,6 +127,12 @@ system:
     languages: []
     properties: "<ol><li><p>\_- Points de vigueur =\_<strong>[Niveau × 5]</strong><br>\_- Initiative =\_<strong>[mystique + 3]</strong><br>\_- Frappe =\_<strong>[attaque magique] · DM 2d4°+4 de foudre</strong><br>\_- PER - CHA - INT - VOL = <strong>[mystique]</strong></p><p>Immunité aux DM de foudre</p></li></ol>"
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
+        - lightning
 prototypeToken:
   name: Rencontre
   displayName: 0
@@ -249,6 +255,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d4°+4
+                type: lightning
               target:
                 type: single
                 scope: all

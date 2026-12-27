@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -135,6 +137,11 @@ system:
       <p><strong>DEVENIR UNE GOULE :</strong></p><p>Une créature tuée par une
       goule en devient une à son tour au prochain crépuscule</p>
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Goule
   displayName: 0
@@ -255,6 +262,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+2
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -579,6 +587,7 @@ items:
             - type: auto
               dmg:
                 formula: 1d4°
+                type: disease
               target:
                 type: single
                 scope: all

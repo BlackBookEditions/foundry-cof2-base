@@ -135,6 +135,10 @@ system:
     languages: []
     properties: "<p><strong>IMMUNITÉ au DM de froid</strong></p><p><strong>COUPER UNE TÊTE :</strong></p><p>L’hydre est un adversaire très dangereux à cause de son nombre élevé d’attaques. Pour réduire le nombre de têtes, un personnage peut tenter de la décapiter. Dans ce cas, l’attaque souffre d’une pénalité de ‑5 et elle doit infliger au moins 10 DM en une seule fois. En cas de réussite, la tête est coupée et les PV du monstre baissent de 10. Toutefois, la guérison accélérée de l’hydre fait repousser la tête en 2 rounds (sauf DM de feu). En cas d’échec, l’hydre ne subit aucun DM.</p><p><strong>AJOUTER DES TÊTES :\_</strong></p><p>Pour chaque tête supplémentaire, ajoutez 20 PV, +1 en attaque et en DEF et une attaque supplémentaire. Le NC augmente de +1.</p>"
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - cold
 prototypeToken:
   name: Hydre
   displayName: 0
@@ -257,7 +261,8 @@ items:
                 crit: '20'
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d8+4+1d6
+                formula: 1d8+4
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -268,6 +273,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 1d6
+                  damageType: cold
+                  qualities: []
+                  isBonusDice: false
           modifiers: []
       range:
         base: 0
@@ -575,6 +586,7 @@ items:
               saveDifficulty: '15'
               dmg:
                 formula: 6d6+18
+                type: cold
               target:
                 type: multiple
                 number: 0

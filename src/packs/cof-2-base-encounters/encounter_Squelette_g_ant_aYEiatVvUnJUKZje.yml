@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -143,6 +145,15 @@ system:
       <p><strong>SANS ESPRIT :</strong> Aucune âme n’habite la carcasse morte,
       le squelette est immunisé à tous les sorts qui affectent l’esprit.</p>
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - slashing
+        - piercing
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Squelette
   displayName: 0
@@ -263,6 +274,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d8+6
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -423,35 +435,15 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: Actor.ORiBgyieYe9CTB4C.Item.Mjx9pD38XQ3XkewZ
-          indice: 0
-          label: Contre DM de froid
-          chatFlavor: ''
-          type: buff
-          img: icons/svg/d20-highlight.svg
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: Actor.ORiBgyieYe9CTB4C.Item.Mjx9pD38XQ3XkewZ
-              subtype: combat
-              target: dr
-              apply: self
-              value: '5'
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       frequency: none
       rank: 0
       allowLinkedCapacity: false
       linkedCapacity: null
       parentCapacity: null
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
     effects: []
     ownership:
       default: 0
@@ -477,15 +469,6 @@ items:
       description: >-
         <p>Tous les DM infligés à un squelette avec des armes sont divisés par
         deux, sauf si l’attaquant utilise une arme contondante</p>
-
-        <blockquote>
-
-        <p><strong>Usage en jeu :</strong></p>
-
-        <p>Aucune automatisation. Au MJ d'utiliser le bouton dommages divisé par
-        2 de la fenêtre de chat lors de l'application des dommages.</p>
-
-        </blockquote>
       source: ''
       origin: Livre des règles p278
       slug: resistance-aux-armes
@@ -506,6 +489,9 @@ items:
       allowLinkedCapacity: false
       linkedCapacity: null
       parentCapacity: null
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
     effects: []
     folder: Jc9oocmI3B4cVSRG
     ownership:
@@ -538,7 +524,7 @@ items:
       tags: []
       subtype: weapon
       martialCategory: hammer
-      damagetype: impact
+      damagetype: bludgeoning
       quantity:
         current: 1
         max: 1

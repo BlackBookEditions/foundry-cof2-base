@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -130,6 +132,15 @@ system:
     languages: []
     properties: ''
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - piercing
+        - bludgeoning
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Zombie
   displayName: 0
@@ -250,6 +261,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d8+10
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -397,8 +409,8 @@ items:
     system:
       description: "<p>Divisez par deux tous les DM infligés au\_zombie par des armes, sauf s’il s’agit d’armes\_tranchantes.</p>"
       inGame: >-
-        <p>Aucune automatisation. Au MJ d'utiliser le bouton dommages divisé par
-        2 de la fenêtre de chat lors de l'application des dommages.</p>
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       source: ''
       origin: Livre des règles p278
       slug: resistance-aux-armes

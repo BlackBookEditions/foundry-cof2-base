@@ -135,6 +135,10 @@ system:
       <p><strong>IMMUNISÉ AU FEU :</strong></p><p>Le géant du feu est immunisé
       aux DM de feu</p>
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - fire
 prototypeToken:
   name: Géant du feu
   displayName: 0
@@ -258,6 +262,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 4d8+16
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -338,6 +343,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d8+12
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -530,6 +536,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 4d8+16
+                type: bludgeoning
               target:
                 type: none
                 number: 0

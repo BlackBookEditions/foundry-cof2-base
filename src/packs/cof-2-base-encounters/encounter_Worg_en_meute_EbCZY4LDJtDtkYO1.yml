@@ -253,6 +253,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+5
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -443,7 +444,8 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d6+5 + 2d4
+                formula: 1d6+5
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -454,6 +456,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 2d4
+                  damageType: piercing
+                  qualities: []
+                  isBonusDice: true
           modifiers: []
       frequency: none
       inGame: ''

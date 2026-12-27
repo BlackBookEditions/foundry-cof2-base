@@ -127,6 +127,15 @@ system:
     languages: []
     properties: "<ol><li><p>\_- Points de vigueur =\_<strong>[Niveau × 4]</strong><br>\_- Initiative =\_<strong>[mystique]</strong><br>\_- Frappe de feu =\_<strong>[attaque magique] · DM 2d4°+5 de feu</strong><br>\_- PER - CHA - INT - VOL = <strong>[mystique]</strong></p></li></ol><p>La forme élémentaire de feu profite en permanence des effets des capacités Insensible au feu et Immolation</p>"
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - cold
+    immunities:
+      values:
+        - poison
+        - disease
+        - fire
 prototypeToken:
   name: Rencontre
   displayName: 0
@@ -249,6 +258,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d4°+5
+                type: fire
               target:
                 type: single
                 scope: all
@@ -343,6 +353,7 @@ items:
             - type: auto
               dmg:
                 formula: 1d4°
+                type: fire
               target:
                 type: single
                 scope: all
@@ -388,8 +399,8 @@ items:
         <p>Le personnage devient insensible aux DM de feu et il divise par deux
         les DM de froid.</p>
       inGame: >-
-        <p>Pas d'effets automatiques. A gérer à la main par le MJ, pour
-        l'instant.</p>
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       source: ''
       origin: Livre des règles p167
       slug: insensible-au-feu
