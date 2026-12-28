@@ -16,6 +16,7 @@
 - Momie auguste : la putréfaction inflige 1d10 DM par round et l'injonction mortelle 2d8+10 DM (p. 291).
 - Chef bandit : l'Attaque en traître reprenait les valeurs du worg. Elle est à +6 et inflige 1d8+3 DM, plus 1d4, sans dé bonus en attaque (p. 263).
 - Garde du corps : la RD 5 s'applique à la créature protégée, et non au garde du corps (p. 265). La capacité du compendium d'objets est corrigée aussi.
+- Nuée d'insectes de Skodja Brandebois : le malus en attaque magique visait aussi le lanceur, qui subissait alors l'effet et ses DM. Il ne vise plus que la cible.
 
 # 2.5.0
 
