@@ -102,6 +102,14 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        slashing: 5
+        piercing: 5
+        bludgeoning: 5
+      bypassesByGroup:
+        physical:
+          - silver
+          - spell
     crit:
       base: 0
       ability: null
@@ -258,6 +266,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d4+3
+                type: slashing
               target:
                 type: single
                 scope: all
@@ -441,14 +450,6 @@ items:
               value: '5'
               apply: self
               additionalInfos: Tous
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.BNuigt1nbL3NoUGE.Item.34SJqkSLtnVckabW
-              subtype: combat
-              target: dr
-              value: '5'
-              apply: self
-              additionalInfos: sauf argent
             - type: capacity
               source: >-
                 Compendium.cof2-base.cof-2-base-encounter.Actor.BNuigt1nbL3NoUGE.Item.34SJqkSLtnVckabW

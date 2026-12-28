@@ -21,7 +21,31 @@ system:
   path: null
   cost: -1
   manaCost: -1
-  actions: []
+  actions:
+    - source: Compendium.cof2-base.cof-2-base-items.Item.iLYZbBo6qyQUlfYr
+      indice: 0
+      label: 4 subordonnés à moins de 20 m
+      chatFlavor: ''
+      img: icons/svg/d20-highlight.svg
+      type: buff
+      actionType: none
+      properties:
+        visible: false
+        enabled: false
+        activable: true
+        temporary: true
+        noManaCost: false
+      conditions:
+        - predicate: isOwned
+      modifiers:
+        - type: capacity
+          source: Compendium.cof2-base.cof-2-base-items.Item.iLYZbBo6qyQUlfYr
+          subtype: damageResistance
+          target: allDamage
+          value: '0'
+          apply: self
+          additionalInfos: ''
+      resolvers: []
   frequency: none
 effects: []
 ownership:

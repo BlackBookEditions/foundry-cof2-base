@@ -244,7 +244,8 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d4+2 +2d6
+                formula: 1d4+2
+                type: piercing
               target:
                 type: single
                 scope: all
@@ -255,6 +256,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 2d6
+                  damageType: poison
+                  qualities: []
+                  isBonusDice: false
           conditions: []
           modifiers: []
     name: Dague
@@ -720,6 +727,7 @@ items:
                 difficulty: '@oppose.atm'
               dmg:
                 formula: 2d8
+                type: necrotic
               target:
                 type: none
                 number: 0
@@ -802,6 +810,9 @@ items:
             - type: auto
               dmg:
                 formula: 2d6+5
+                type: necrotic
+                qualities:
+                  - spell
               target:
                 type: none
                 number: 0

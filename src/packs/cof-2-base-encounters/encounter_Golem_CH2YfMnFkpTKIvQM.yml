@@ -128,6 +128,11 @@ system:
     properties: "<ol><li><p>\_- Défense =\_<strong>[10 + rang]</strong><br>\_- Points de vigueur =\_<strong>[Niveau x 5]</strong><br>\_- Initiative =\_<strong>[initiative]</strong></p></li><li><p>\_- Attaque = <strong>[Attaque magique] - DM 1d4° +1</strong></p></li></ol>"
   magic: 0
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Golem
   displayName: 0
@@ -252,6 +257,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d4°+5
+                type: bludgeoning
               target:
                 type: single
                 scope: all

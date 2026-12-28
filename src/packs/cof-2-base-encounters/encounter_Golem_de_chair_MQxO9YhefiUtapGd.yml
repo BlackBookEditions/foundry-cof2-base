@@ -137,6 +137,18 @@ system:
       permettent de guérir de ses blessures. Il régénère 1 PV pour 3 points de
       DM d’électricité qui lui sont infligés.</p>
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - fire
+        - cold
+        - acid
+        - bludgeoning
+    immunities:
+      values:
+        - poison
+        - disease
+        - lightning
 prototypeToken:
   name: Golem de chair
   displayName: 0
@@ -257,6 +269,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d10+6
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -553,39 +566,15 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: >-
-            Compendium.cof2-base.cof-2-base-encounter.Actor.MQxO9YhefiUtapGd.Item.tTIgn3mdid9xo7L0
-          indice: 0
-          label: RD vs DM élémentaires
-          chatFlavor: ''
-          img: icons/svg/d20-highlight.svg
-          type: buff
-          actionType: none
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.MQxO9YhefiUtapGd.Item.tTIgn3mdid9xo7L0
-              subtype: combat
-              target: dr
-              value: '2'
-              apply: self
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       frequency: none
       rank: 0
       allowLinkedCapacity: false
       linkedCapacity: null
       parentCapacity: null
-      inGame: ''
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
     effects: []
     ownership:
       default: 0

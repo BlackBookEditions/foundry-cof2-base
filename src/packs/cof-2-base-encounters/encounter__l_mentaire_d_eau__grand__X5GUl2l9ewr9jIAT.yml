@@ -133,6 +133,20 @@ system:
     languages: []
     properties: "<p><strong>VISION :\_</strong></p><p>Ils voient dans le noir à 30 m et ils peuvent déterminer la localisation de toute créature en contact avec leur élément à moins de 30 m, même si celle‑ci est invisible</p>"
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - slashing
+        - piercing
+        - bludgeoning
+      bypassesByGroup:
+        physical:
+          - magic
+    immunities:
+      values:
+        - poison
+        - disease
+        - acid
 prototypeToken:
   name: Élémentaire d’eau (grand)
   displayName: 0
@@ -253,6 +267,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d8+6
+                type: bludgeoning
               target:
                 type: none
                 number: 0

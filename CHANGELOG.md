@@ -1,3 +1,22 @@
+# 2.6.0
+
+## Améliorations
+
+- Rencontres : les attaques portent un type de dommages, et une composante distincte quand le livre en donne une (froid du Vampire ancien et de la CryoHydre, poison de la dague du Sorcier et du dard du Scorpion). Les dés d'attaque sournoise ne sont plus doublés en critique.
+- Rencontres : les RD, résistances, immunités et vulnérabilités du livre sont saisies sur les fiches et prises en compte par les cartes de dommages. Les actions à activer à la main pour ces défenses sont supprimées.
+  - Les créatures non vivantes, le Démonet et l'Arbre animé sont immunisés aux DM de poison et de maladie (p. 260 et 278).
+  - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
+  - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
+  - Chef orc et Chef gnoll : la capacité Commandant s'active à la main quand au moins 4 subordonnés sont à moins de 20 m, et divise alors tous les DM subis par 2 (p. 283 et 294).
+- Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
+
+## Corrections
+
+- Assassin : la fiche avait une RD de 15 absente du livre (p. 262).
+- Momie auguste : la putréfaction inflige 1d10 DM par round et l'injonction mortelle 2d8+10 DM (p. 291).
+- Chef bandit : l'Attaque en traître reprenait les valeurs du worg. Elle est à +6 et inflige 1d8+3 DM, plus 1d4, sans dé bonus en attaque (p. 263).
+- Garde du corps : la RD 5 s'applique à la créature protégée, et non au garde du corps (p. 265). La capacité du compendium d'objets est corrigée aussi.
+
 # 2.5.0
 
 ## Améliorations

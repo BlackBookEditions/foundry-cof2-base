@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -134,6 +136,18 @@ system:
       <p><strong>SANS ESPRIT :</strong> Aucune âme n’habite la carcasse morte,
       le squelette est immunisé à tous les sorts qui affectent l’esprit.</p>
   currentEffects: []
+  damageTraits:
+    resistances:
+      values:
+        - slashing
+        - piercing
+      bypassesByGroup:
+        physical:
+          - spell
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Squelette
   displayName: 0
@@ -254,6 +268,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+1
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -522,8 +537,8 @@ items:
         <p>Tous les DM infligés à un squelette avec des armes sont divisés par
         deux, sauf si l’attaquant utilise une arme contondante</p>
       inGame: >-
-        <p>Aucune automatisation. Au MJ d'utiliser le bouton dommages divisé par
-        2 de la fenêtre de chat lors de l'application des dommages.</p>
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       source: ''
       origin: Livre des règles p278
       slug: resistance-aux-armes
@@ -584,35 +599,11 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: >-
-            Compendium.cof2-base.cof-2-base-encounter.Actor.rh6GmOT24qKqZ2fu.Item.idyFD8WVg7aqjSuL
-          indice: 0
-          label: Contre DM de froid
-          chatFlavor: ''
-          img: icons/svg/d20-highlight.svg
-          type: buff
-          actionType: none
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.rh6GmOT24qKqZ2fu.Item.idyFD8WVg7aqjSuL
-              subtype: combat
-              target: dr
-              value: '5'
-              apply: self
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       frequency: none
-      inGame: ''
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       rank: 0
       allowLinkedCapacity: false
       linkedCapacity: null

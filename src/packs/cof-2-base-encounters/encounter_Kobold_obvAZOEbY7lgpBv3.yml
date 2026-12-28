@@ -251,6 +251,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6-1
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -316,6 +317,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d4
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -536,7 +538,7 @@ items:
       tags: []
       subtype: weapon
       martialCategory: sling
-      damagetype: impact
+      damagetype: bludgeoning
       quantity:
         current: 1
         max: 1

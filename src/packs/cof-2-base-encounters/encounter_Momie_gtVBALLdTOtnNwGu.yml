@@ -93,7 +93,7 @@ system:
         effects: 0
       value: null
     dr:
-      base: 0
+      base: 5
       ability: null
       details: null
       unit: null
@@ -103,6 +103,10 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
+      bypasses:
+        - fire
     crit:
       base: 0
       ability: null
@@ -135,6 +139,11 @@ system:
     languages: []
     properties: ''
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Momie
   displayName: 0
@@ -255,6 +264,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d8+5
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -401,7 +411,9 @@ items:
     img: icons/magic/defensive/shield-barrier-deflect-teal.webp
     system:
       description: "<p>La momie réduit de 5 tous les DM subis, sauf\_par le feu.</p>"
-      inGame: ''
+      inGame: >-
+        <p>Aucune action à activer : cette défense est saisie sur la fiche et
+        prise en compte automatiquement par les cartes de dommages.</p>
       source: ''
       origin: Livre des règles p278
       slug: resistance-aux-armes
@@ -418,33 +430,7 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions:
-        - source: >-
-            Compendium.cof2-base.cof-2-base-encounter.Actor.gtVBALLdTOtnNwGu.Item.ptI40fVApnkTEojv
-          indice: 0
-          label: RD sauf DM Feu
-          chatFlavor: ''
-          img: icons/svg/d20-highlight.svg
-          type: buff
-          actionType: none
-          properties:
-            visible: false
-            enabled: false
-            activable: true
-            temporary: true
-            noManaCost: false
-          conditions:
-            - predicate: isOwned
-          modifiers:
-            - type: capacity
-              source: >-
-                Compendium.cof2-base.cof-2-base-encounter.Actor.gtVBALLdTOtnNwGu.Item.ptI40fVApnkTEojv
-              subtype: combat
-              target: dr
-              value: '5'
-              apply: self
-              additionalInfos: ''
-          resolvers: []
+      actions: []
       allowLinkedCapacity: false
       linkedCapacity: null
       parentCapacity: null

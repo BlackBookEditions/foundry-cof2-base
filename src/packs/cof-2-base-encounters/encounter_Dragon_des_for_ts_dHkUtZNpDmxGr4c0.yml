@@ -139,6 +139,10 @@ system:
     languages: []
     properties: "<h4><strong>Immunités</strong></h4><p>immunisé au sommeil et à la paralysie et ne subit aucun DM de poison</p><p><strong>Attaque magique</strong> : +15</p><p>\_</p>"
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
 prototypeToken:
   name: Dragon des forêts
   displayName: 0
@@ -259,6 +263,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d12+8
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -523,6 +528,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: (1d12+8)/2
+                type: bludgeoning
               target:
                 type: none
                 number: 0
@@ -824,6 +830,7 @@ items:
               saveDifficulty: '15'
               dmg:
                 formula: 6d6+18
+                type: poison
               target:
                 type: multiple
                 number: 0

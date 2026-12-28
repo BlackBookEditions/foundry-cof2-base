@@ -93,7 +93,7 @@ system:
         effects: 0
       value: null
     dr:
-      base: 15
+      base: 0
       ability: null
       details: null
       unit: null
@@ -251,6 +251,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+3
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -326,7 +327,8 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: 1d6+3 +4d6
+                formula: 1d6+3
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -337,6 +339,12 @@ items:
                 statuses: []
                 duration: '0'
                 unit: round
+              damageParts:
+                - label: ''
+                  formula: 4d6
+                  damageType: slashing
+                  qualities: []
+                  isBonusDice: true
           modifiers: []
       frequency: none
       inGame: ''

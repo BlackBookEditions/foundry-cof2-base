@@ -103,6 +103,8 @@ system:
         sheet: 0
         effects: 0
       value: null
+      byType:
+        cold: 5
     crit:
       base: 0
       ability: null
@@ -135,6 +137,11 @@ system:
       <p>Peux faire 2 attaques, 1 griffes et 1 attaque morsure. C'est la morsure
       qui peux paralyser</p>
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Abomination
   displayName: 0
@@ -255,6 +262,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+4
+                type: piercing
               target:
                 type: none
                 number: 0
@@ -338,6 +346,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 1d6+4
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -662,6 +671,7 @@ items:
             - type: auto
               dmg:
                 formula: 1d4°
+                type: disease
               target:
                 type: single
                 scope: all

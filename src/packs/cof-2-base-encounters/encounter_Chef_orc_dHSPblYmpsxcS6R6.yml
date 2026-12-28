@@ -265,6 +265,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d6+5
+                type: slashing
               target:
                 type: none
                 number: 0
@@ -561,6 +562,7 @@ items:
             - type: auto
               dmg:
                 formula: 2d6
+                type: slashing
               target:
                 type: single
                 scope: all
@@ -766,7 +768,33 @@ items:
       path: null
       cost: -1
       manaCost: -1
-      actions: []
+      actions:
+        - source: >-
+            Compendium.cof2-base.cof-2-base-encounter.Actor.dHSPblYmpsxcS6R6.Item.wm8UIxWSP6sMGbFY
+          indice: 0
+          label: 4 subordonnés à moins de 20 m
+          chatFlavor: ''
+          img: icons/svg/d20-highlight.svg
+          type: buff
+          actionType: none
+          properties:
+            visible: false
+            enabled: false
+            activable: true
+            temporary: true
+            noManaCost: false
+          conditions:
+            - predicate: isOwned
+          modifiers:
+            - type: capacity
+              source: >-
+                Compendium.cof2-base.cof-2-base-encounter.Actor.dHSPblYmpsxcS6R6.Item.wm8UIxWSP6sMGbFY
+              subtype: damageResistance
+              target: allDamage
+              value: '0'
+              apply: self
+              additionalInfos: ''
+          resolvers: []
       frequency: none
       inGame: ''
       rank: 0

@@ -128,6 +128,11 @@ system:
     languages: []
     properties: <p>Capacités Vol rapide et enlèvement (cf capacités)</p>
   currentEffects: []
+  damageTraits:
+    immunities:
+      values:
+        - poison
+        - disease
 prototypeToken:
   name: Chasseur ailé
   displayName: 0
@@ -250,6 +255,7 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 2d6+6
+                type: slashing
               target:
                 type: single
                 number: 0
