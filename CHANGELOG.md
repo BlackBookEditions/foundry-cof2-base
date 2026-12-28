@@ -7,6 +7,7 @@
   - Les créatures non vivantes, le Démonet et l'Arbre animé sont immunisés aux DM de poison et de maladie (p. 260 et 278).
   - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
   - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
+  - Chef orc et Chef gnoll : la capacité Commandant s'active à la main quand au moins 4 subordonnés sont à moins de 20 m, et divise alors tous les DM subis par 2 (p. 283 et 294).
 - Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
 
 ## Corrections

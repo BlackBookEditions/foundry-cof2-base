@@ -15,19 +15,23 @@ const encounters = fs
   .map((file) => yaml.load(fs.readFileSync(path.join(ENCOUNTERS_DIR, file), "utf8")))
   .filter((doc) => doc.type === "encounter")
 
-/** Modificateurs portés par les capacités et les actions, appliqués à la créature elle-même. */
-function getModifiers(actor) {
+/** Modificateurs appliqués à la créature elle-même : ceux des capacités et des actions actives, plus les actions des capacités `activated`. */
+function getModifiers(actor, activated = []) {
   return (actor.items ?? [])
-    .flatMap(({ system }) => [...(system?.modifiers ?? []), ...(system?.actions ?? []).flatMap((action) => action.modifiers ?? [])])
+    .flatMap(({ name, system }) => [
+      ...(system?.modifiers ?? []),
+      ...(system?.actions ?? []).filter((action) => action.properties?.enabled || activated.includes(name)).flatMap((action) => action.modifiers ?? []),
+    ])
     .filter((modifier) => modifier.apply !== "others")
 }
 
 /** Reproduit les défenses calculées par la fiche à partir des données du compendium. */
-function getDefenses(actor) {
+function getDefenses(actor, activated = []) {
   const { combat, damageTraits: traits } = actor.system
-  const modifiers = getModifiers(actor)
+  const modifiers = getModifiers(actor, activated)
   const dr = modifiers.filter((m) => m.subtype === "combat" && m.target === "dr").map((m) => Number(m.value))
   assert.ok(dr.every(Number.isFinite), `${actor.name} : RD non numérique`)
+  const targets = (subtype) => modifiers.filter((m) => m.subtype === subtype).map((m) => m.target)
   const hasState = (target) => modifiers.some((m) => m.subtype === "state" && m.target === target)
   return mergeDamageDefenses({
     globalDr: (combat?.dr?.base ?? 0) + dr.reduce((sum, value) => sum + value, 0),
@@ -42,7 +46,13 @@ function getDefenses(actor) {
     immunityBypasses: traits?.immunities?.bypasses,
     immunityBypassesByGroup: traits?.immunities?.bypassesByGroup,
     vulnerabilities: traits?.vulnerabilities?.values,
-    modifiers: { hasPoisonImmunityState: hasState("poisonImmunity"), hasDiseaseImmunityState: hasState("diseaseImmunity") },
+    modifiers: {
+      resistances: targets("damageResistance"),
+      immunities: targets("damageImmunity"),
+      vulnerabilities: targets("damageVulnerability"),
+      hasPoisonImmunityState: hasState("poisonImmunity"),
+      hasDiseaseImmunityState: hasState("diseaseImmunity"),
+    },
   })
 }
 
@@ -179,3 +189,15 @@ test("Livre de base : les autres rencontres subissent tous les DM", async (t) =>
     await t.test(`${actor.name} (${actor._id})`, () => assertDamageTaken(getDefenses(actor), {}))
   }
 })
+
+for (const name of ["Chef orc", "Chef Gnoll"]) {
+  test(`Livre de base : ${name}, Commandant activé (p. 283 et 294)`, () => {
+    const actor = encounters.find((encounter) => encounter.name === name)
+    assert.ok(actor, `${name} : rencontre absente de src/packs`)
+    assertDamageTaken(getDefenses(actor), {})
+    assertDamageTaken(getDefenses(actor, ["Commandant"]), each(ALL_TYPES, 10), [
+      ["slashing", ["magic"], 10],
+      ["fire", ["spell"], 10],
+    ])
+  })
+}
