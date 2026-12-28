@@ -6,6 +6,7 @@
 - Rencontres : les RD, résistances, immunités et vulnérabilités du livre sont saisies sur les fiches et prises en compte par les cartes de dommages. Les actions à activer à la main pour ces défenses sont supprimées.
   - Les créatures non vivantes, le Démonet et l'Arbre animé sont immunisés aux DM de poison et de maladie (p. 260 et 278).
   - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
+  - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
 - Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
 
 ## Corrections
