@@ -18,6 +18,7 @@
 - Garde du corps : la RD 5 s'applique à la créature protégée, et non au garde du corps (p. 265). La capacité du compendium d'objets est corrigée aussi.
 - Domination : la capacité n'est plus à la fois « Temporaire » et porteuse d'un effet supplémentaire. Son bouton ne reste plus sur « Désactiver » après le lancer. La capacité d'Ionas Melenw est corrigée aussi.
 - Nuée d'insectes de Skodja Brandebois : le malus en attaque magique visait aussi le lanceur, qui subissait alors l'effet et ses DM. Il ne vise plus que la cible.
+- Foundry en anglais : les textes du module s'affichaient sous forme de clés (`COFBASE.…`). Ils s'affichent désormais en français, comme ceux du système.
 
 # 2.5.0
 
