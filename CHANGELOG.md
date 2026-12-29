@@ -8,6 +8,7 @@
   - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
   - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
   - Chef orc et Chef gnoll : la capacité Commandant s'active à la main quand au moins 4 subordonnés sont à moins de 20 m, et divise alors tous les DM subis par 2 (p. 283 et 294).
+- Cette version nécessite le système co2 2.6.0.
 - Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
 
 ## Corrections
@@ -21,6 +22,9 @@
 - Bâton de druide de Skodja Brandebois : les DM de « Attaque avec AGI » ajoutent bien l'AGI.
 - Amitié animale, Cécité, Enkystement lointain, Esquive acrobatique (dont celle de Korléon Chanterune), Nuées de criquets et Pétrification : le jet était critique dès 16. Il suit désormais le seuil de critique du personnage.
 - Nuée d'insectes de Skodja Brandebois : le malus en attaque magique visait aussi le lanceur, qui subissait alors l'effet et ses DM. Il ne vise plus que la cible.
+- Maître de la survie de Skodja Brandebois : la capacité coûtait 0 point de capacité. Son coût suit désormais son rang, comme dans le compendium d'objets (#103).
+- Voie du fauve, Moine et Prêtre : retrait de références à des capacités et des voies qui n'existent plus.
+- Livre des règles, « Le personnage » : l'image de la Voie du déplacement ne s'affichait pas.
 - Foundry en anglais : les textes du module s'affichaient sous forme de clés (`COFBASE.…`). Ils s'affichent désormais en français, comme ceux du système.
 
 # 2.5.0

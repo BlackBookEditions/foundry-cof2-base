@@ -7,7 +7,7 @@
 <p align="center">Ce module contient tous les éléments présents dans le pdf officiel Livre des Règles, adapté à Foundry VTT</p>
 
 <p align="center">
-    <img alt="Foundry Version 13 support" src="https://img.shields.io/badge/Foundry-v13-informational">
+    <img alt="Foundry Version 14 support" src="https://img.shields.io/badge/Foundry-v14-informational">
     <img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/BlackBookEditions/foundry-cof2-base"> 
     <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/BlackBookEditions/foundry-cof2-base">
     <img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/BlackBookEditions/foundry-cof2-base?label=latest%20release" /> 
