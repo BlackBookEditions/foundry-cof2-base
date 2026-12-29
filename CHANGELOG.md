@@ -17,6 +17,9 @@
 - Chef bandit : l'Attaque en traître reprenait les valeurs du worg. Elle est à +6 et inflige 1d8+3 DM, plus 1d4, sans dé bonus en attaque (p. 263).
 - Garde du corps : la RD 5 s'applique à la créature protégée, et non au garde du corps (p. 265). La capacité du compendium d'objets est corrigée aussi.
 - Domination : la capacité n'est plus à la fois « Temporaire » et porteuse d'un effet supplémentaire. Son bouton ne reste plus sur « Désactiver » après le lancer. La capacité d'Ionas Melenw est corrigée aussi.
+- Danse irrésistible (dont celle de Korléon Chanterune), attaques magiques du Dragon des forêts, du Shaman orc et du Sorcier : la cible s'opposait avec 1d20 sans aucun bonus. Elle utilise désormais son attaque magique.
+- Bâton de druide de Skodja Brandebois : les DM de « Attaque avec AGI » ajoutent bien l'AGI.
+- Amitié animale, Cécité, Enkystement lointain, Esquive acrobatique (dont celle de Korléon Chanterune), Nuées de criquets et Pétrification : le jet était critique dès 16. Il suit désormais le seuil de critique du personnage.
 - Nuée d'insectes de Skodja Brandebois : le malus en attaque magique visait aussi le lanceur, qui subissait alors l'effet et ses DM. Il ne vise plus que la cible.
 - Foundry en anglais : les textes du module s'affichaient sous forme de clés (`COFBASE.…`). Ils s'affichent désormais en français, comme ceux du système.
 
