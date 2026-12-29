@@ -1,4 +1,4 @@
-# 2.6.0
+# 3.0.0
 
 ## Améliorations
 
@@ -8,7 +8,7 @@
   - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
   - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
   - Chef orc et Chef gnoll : la capacité Commandant s'active à la main quand au moins 4 subordonnés sont à moins de 20 m, et divise alors tous les DM subis par 2 (p. 283 et 294).
-- Cette version nécessite le système co2 2.6.0.
+- Cette version nécessite le système co2 3.0.0.
 - Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
 
 ## Corrections
