@@ -8,6 +8,7 @@
   - Les morts-vivants ont une RD 5 contre le froid (p. 299 et 301).
   - Squelettes, Zombies, Licorne et Loup lycanthrope : leur résistance ou leur RD ne vaut que contre les armes, un sort à DM physiques la contourne.
   - Chef orc et Chef gnoll : la capacité Commandant s'active à la main quand au moins 4 subordonnés sont à moins de 20 m, et divise alors tous les DM subis par 2 (p. 283 et 294).
+- Guide du système mis à jour pour la 3.0.0 : types de dommages et propriétés, défenses contre les dommages, réussite critique, tests opposés, résolutions renommées, résumé d'une action, « Vue actions » et récupération rapide. Les captures d'écran concernées sont refaites, et cinq sont ajoutées.
 - Cette version nécessite le système co2 3.0.0.
 - Les rencontres déjà importées dans un monde ne sont pas modifiées : il faut les réimporter depuis le compendium.
 
@@ -26,6 +27,9 @@
 - Voie du fauve, Moine et Prêtre : retrait de références à des capacités et des voies qui n'existent plus.
 - Livre des règles, « Le personnage » : l'image de la Voie du déplacement ne s'affichait pas.
 - Foundry en anglais : les textes du module s'affichaient sous forme de clés (`COFBASE.…`). Ils s'affichent désormais en français, comme ceux du système.
+- Guide du système : neuf liens internes ne menaient pas à la bonne section. Le nombre de cibles d'une résolution accepte une formule, contrairement à ce qui était écrit.
+- Guide du système : deux images ne s'affichaient pas sur un serveur Linux, leur nom de fichier ne respectant pas les minuscules.
+- Guide du système : le lien vers la version PDF est retiré, le fichier datant de la 2.1.1, en attendant sa mise à jour.
 
 # 2.5.0
 

@@ -253,6 +253,10 @@
         Une action Activable et Temporaire peut également déclencher une action ponctuelle (comme une attaque) au moment où elle est activée puis resté active tant qu’on ne la
         désactive pas manuellement.
       </p>
+      <p class="alinea">
+        <span class="gras italique">Attention</span> : la case "Temporaire" et les @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#effet-supplementaire]{Effets supplémentaires} d’une Résolution s’excluent. Une action
+        reste active jusqu’à ce que vous la désactiviez, ou bien elle pose un effet avec une durée. Lorsque l’une des deux options est choisie, l’autre est bloquée.
+      </p>
       <ul class="exemple">
         <p class="alinea"><span class="gras">Exemple : Capacité @UUID[Compendium.cof2-base.cof-2-base-items.Item.nZmimBFUSfABpZGM]{Morsure de la forge}</span></p>
         <p>Rang 1 de la Voie du Métal - Profil du Forgesort</p>
@@ -523,7 +527,8 @@
     <li>
       <span class="gras">Les Dommages : </span>la valeur peut être
       <span class="gras">un nombre entier positif ou négatif, une variable chiffrée de l’Acteur ou une formule de Dé</span>
-      (1d4, 2d8…) ou une formule combinant des nombres entiers et des formules de Dé (exemple : 2d4° + @agi). La valeur sera ajoutée à la formule de Dommages infligées.
+      (1d4, 2d8…) ou une formule combinant des nombres entiers et des formules de Dé (exemple : 2d4° + @agi). La valeur sera ajoutée à la formule de Dommages infligées. Une liste supplémentaire
+      permet de donner un @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{type de Dommages} à ce bonus. Les dés ajoutés ainsi ne sont pas doublés par une réussite critique.
       <ul class="exemple">
         <span class="gras">Exemple :</span>
         2d4° + 1d6 + @for + 5
@@ -671,10 +676,32 @@
     <li>Vision dans le noir.</li>
     <li>Immunisé à la peur magique</li>
     <li>Immunisé au Sommeil magique</li>
-    <li>Immunisé aux Poisons</li>
-    <li>Immunisé aux Maladies</li>
+    <li>Immunisé aux Poisons (annule aussi les Dommages de type Poison)</li>
+    <li>Immunisé aux Maladies (annule aussi les Dommages de type Maladie)</li>
     <li>Immunisé à l'asservissement</li>
     <li>Immunisé aux altérations de Mouvement</li>
+  </ul>
+
+  <h3>Défenses contre les Dommages</h3>
+  <p class="alinea">
+    Quatre types de Modificateurs donnent des @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses contre les Dommages}, qui s’ajoutent à celles saisies sur la feuille :
+  </p>
+  <ul>
+    <li><span class="gras">Réduction des DM :</span> RD contre un type de Dommages. La valeur est le montant de la RD.</li>
+    <li><span class="gras">Résistance aux DM :</span> Dommages divisés par 2. Laissez la valeur "0".</li>
+    <li><span class="gras">Immunité aux DM :</span> Dommages annulés. Laissez la valeur "0".</li>
+    <li><span class="gras">Vulnérabilité aux DM :</span> Dommages doublés. Laissez la valeur "0".</li>
+  </ul>
+  <p class="alinea">
+    Choisissez en sous-type un @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{type de Dommages} ou un groupe entier ("Tous physiques", "Tous élémentaires"). Les trois derniers proposent aussi
+    "<span class="gras">Tous les DM</span>", qui vaut également pour des Dommages sans type. Pour une RD contre toutes les attaques, utilisez le type "Combat" et la Réduction de
+    Dommages.
+  </p>
+  <ul class="exemple">
+    <p class="alinea">Un anneau protège du feu :</p>
+    <li>Type : <span class="gras">Réduction des DM</span>,</li>
+    <li>Sous-type : <span class="gras">Feu</span>,</li>
+    <li>Valeur : <span class="gras">5</span></li>
   </ul>
 
   <h3>Dé bonus et Dé malus</h3>
@@ -712,7 +739,29 @@
     La feuille doit être déverrouillée pour pouvoir ajouter une Résolution grâce à l’icône <i class="fa-solid fa-plus"></i> et supprimer une Résolution avec l’icône
     <i class="fa-solid fa-trash"></i>.
   </p>
-  <p class="alinea">Il existe 5 types de Résolutions :</p>
+  <p class="alinea">
+    Chaque Résolution a son propre cadre, surmonté d’un bandeau. Le bandeau est numéroté quand il y en a plusieurs et porte l’icône <i class="fa-solid fa-trash"></i> qui permet de la
+    supprimer.
+  </p>
+
+  <h3>Résumé d'une action</h3>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resume.webp"></div>
+  <p class="alinea">
+    Pour vérifier une configuration sans relire les formules, le système <span class="gras">décrit l’action en français dans une info-bulle</span> : "Attaque de contact +5 contre la DEF
+    de la cible. Inflige 1d4° + FOR (1d6 + 2) DM tranchants.", par exemple. Elle s’affiche en survolant :
+  </p>
+  <ul>
+    <li>l’icône <i class="fa-solid fa-circle-info"></i> d’un bandeau, pour une seule Résolution ;</li>
+    <li>l’icône de l’action sur la feuille d’Objet, pour toutes ses Résolutions ;</li>
+    <li>
+      les boutons de l’action sur la feuille de Personnage ou de Rencontre (voir @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#cadre-actions]{Cadre Actions}).
+    </li>
+  </ul>
+  <p class="alinea">
+    Les valeurs chiffrées apparaissent seulement si l’Objet appartient à un Acteur. Les bonus aux Dommages ajoutés au moment du jet n’y figurent pas.
+  </p>
+
+  <p class="alinea">Il existe 6 types de Résolutions : Attaque, Attaque Automatique, Soin, Effet (bonus / malus), Consommable et Sauvegarde.</p>
 
   <h3>Attaque</h3>
   <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resolution_attaque.webp"></div>
@@ -732,7 +781,7 @@
     <span class="gras">permet de déterminer si la Résolution obtient un Dé bonus ou un Dé malus au D20 du Test de compétence défini</span>. Si aucune case n’est cochée (ou si les
     deux sont cochées pour une raison étrange), le test sera un Jet Standard.
   </p>
-  <h4>Formule de compétence</h4>
+  <h4>Formule de l'attaque</h4>
   <p class="alinea">
     Dans ce champ, vous pouvez inscrire des
     <span class="gras">variables du Personnage, des nombres entiers positifs ou négatifs ainsi que des formules de Dé</span>. Dans tous les cas, cette formule se rajoutera au D20
@@ -740,7 +789,7 @@
   </p>
   <p class="alinea">
     <span class="gras italique">Attention</span> : Il ne faut pas noter "1d20 + @for" mais seulement "@for" si vous voulez lancer une attaque qui ajoute votre modificateur de FOR
-    au D20. Si rien n’est inscrit dans la formule de compétence, le test sera seulement de 1d20 + 0.
+    au D20. Si rien n’est inscrit dans la formule de l’attaque, le test sera seulement de 1d20 + 0.
   </p>
   <ul class="exemple">
     <p class="alinea"><span class="gras">Exemple : Attaque inventée</span></p>
@@ -749,7 +798,7 @@
     <ul class="alinea">
       <li><span class="gras">1d20 + Score d’attaque au contact + 2d4 + Modificateur d’Agilité.</span></li>
     </ul>
-    <p class="alinea">Avec cet exemple, vous voyez que la formule de Compétence peut être enrichie à volonté avec des Variables, des nombres ou des Dés.</p>
+    <p class="alinea">Avec cet exemple, vous voyez que la formule de l’attaque peut être enrichie à volonté avec des Variables, des nombres ou des Dés.</p>
   </ul>
   <h4>Critique</h4>
   <p class="alinea">
@@ -807,10 +856,10 @@
   <p class="alinea">
     Vous ne pourrez pas ajouter au nombre une variable de votre Personnage pour la Difficulté ("10 + @for" ne fonctionnera pas) ni écrire une formule de type "5 + 10".
   </p>
-  <h4>Dommages</h4>
+  <h4>Formule des dommages</h4>
   <p class="alinea">
-    Le champ Dommages
-    <span class="gras">permet de noter la formule jetée pour les Dommages de l’Attaque. </span>Comme pour la formule de compétence de l’Attaque, ce champ peut recevoir
+    Ce champ
+    <span class="gras">permet de noter la formule jetée pour les Dommages de l’Attaque. </span>Comme pour la formule de l’attaque, ce champ peut recevoir
     <span class="gras">des formules de Dés, des Variables, des nombres entiers, positifs ou négatifs</span> et une combinaison de tout cela.
   </p>
   <br>
@@ -822,7 +871,11 @@
     </ul>
   </ul>
   <p class="alinea">
-    Si le champ Dommages est totalement vide, l'icône de Dommages <i class="fa-regular fa-hand-fist"></i> dans le liste des actions ne sera pas visible et aucun message de Dommages
+    À côté de la formule, choisissez le type des dommages principaux. Vous pouvez ensuite ajouter des composantes d’un autre type : voir
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{Types de dommages}.
+  </p>
+  <p class="alinea">
+    Si le champ Formule des dommages est totalement vide, l'icône de Dommages <i class="fa-regular fa-hand-fist"></i> dans le liste des actions ne sera pas visible et aucun message de Dommages
     ne sera envoyé dans le tchat même si l'attaque réussie.
   </p>
   <h4>Cible</h4>
@@ -837,7 +890,7 @@
     </li>
     <li>
       <span class="gras">Multiple</span> permet également de déterminer quel type de cible l’Attaque peut cibler mais également le nombre de cibles maximum. Inscrivez le nombre de
-      cible maximum dans le champ qui apparait. Ce champ ne peut recevoir qu’un nombre entier positif, aucune Variable ne fonctionne. "0" signifie un nombre illimité de cible
+      cible maximum dans le champ qui apparait. Ce champ accepte un nombre entier positif ou une formule avec des Variables (@rang, par exemple). "0" signifie un nombre illimité de cible
     </li>
   </ul>
 
@@ -857,10 +910,13 @@
     <i class="fa-regular fa-hand-fist"></i> du
     @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#jet-de-dommages$1]{Jet de dommages} apparaîtra.
   </p>
-  <h4>Dommages</h4>
+  <h4>Formule des dommages</h4>
   <p class="alinea">
-    Le champ Dommages
-    <span class="gras">permet de noter la formule du jet de Dommages de l’Attaque. </span>Comme pour la formule de compétence de l’Attaque, ce champ peut recevoir
+    Le @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{type de Dommages} et les composantes additionnelles se règlent comme pour une Attaque.
+  </p>
+  <p class="alinea">
+    Ce champ
+    <span class="gras">permet de noter la formule du jet de Dommages de l’Attaque. </span>Comme pour la formule de l’attaque, ce champ peut recevoir
     <span class="gras">des formules de Dés, des Variables, des nombres entiers, positifs ou négatifs</span> et une combinaison de tout cela.
   </p>
   <br>
@@ -883,7 +939,7 @@
     </li>
     <li>
       <span class="gras">Multiple</span> permet également de déterminer quel type de cible les Dommages peuvent cibler mais également le nombre de cible maximum. Inscrivez le
-      nombre de cible maximum dans le champ qui apparait. Ce champ ne peut recevoir qu’un nombre entier positif. Aucune Variable ne fonctionne. "0" signifie un nombre illimité de
+      nombre de cible maximum dans le champ qui apparait. Ce champ accepte un nombre entier positif ou une formule avec des Variables (@rang, par exemple). "0" signifie un nombre illimité de
       cible.
     </li>
   </ul>
@@ -895,7 +951,7 @@
     Ce type de Résolution permet d’écrire une formule qui va soigner (ou blesser) la ou les cibles. Il s’agit d’un unique champ pour noter la formule à lancer et des champs pour
     choisir la ou les cibles.
   </p>
-  <h4>Formule de soin</h4>
+  <h4>Formule du soin</h4>
   <p class="alinea">
     Ce champ permet de noter la formule du jet de dés pour les Soins de la Résolution. Ce champ peut recevoir des
     <span class="gras">formules de Dés, des Variables, des nombres entiers, positifs ou négatifs</span> et une combinaison de tout cela.
@@ -920,17 +976,17 @@
     </li>
     <li>
       <span class="gras">Multiple</span> permet également de déterminer quel type de cible l’Attaque peut cibler mais également le nombre de cible maximum que l’Attaque peut
-      cibler. Inscrivez le nombre de cible maximum dans le champ qui apparait. Ce champ ne peut recevoir qu’un nombre entier positif. Aucune Variable ne fonctionnera. "0" signifie
+      cibler. Inscrivez le nombre de cible maximum dans le champ qui apparait. Ce champ accepte un nombre entier positif ou une formule avec des Variables (@rang, par exemple). "0" signifie
       un nombre illimité de cible.
     </li>
   </ul>
 
-  <h3>Buff/Debuff</h3>
+  <h3>Effet (bonus / malus)</h3>
 
   <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resolution_buff.webp"></div>
 
   <p class="alinea">
-    C’est sûrement le type de Résolution le plus difficile à appréhender. Il
+    Ce type s’appelait "Buff/Debuff" avant la version 3.0.0. C’est sûrement le type de Résolution le plus difficile à appréhender. Il
     <span class="gras">permet d’appliquer les Modificateurs définis sur l’Action/Effet aux cibles configurées dans le Modificateur.</span>
   </p>
   <p class="alinea">
@@ -940,11 +996,12 @@
   <p class="alinea">
     <span class="gras italique">ATTENTION</span> : cette option ne fonctionne QU'avec un
     @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#effet-supplementaire]{Effet Supplémentaire} et donc seulement
-    lorsqu’un combat est déclenché.
+    lorsqu’un combat est déclenché. Quand vous choisissez ce type, la case "Effets supplémentaires" est cochée automatiquement et réglée sur "Toujours", sauf si l’action est
+    Temporaire.
   </p>
-  <p class="alinea">Il est possible d’ajouter seulement une Résolution Buff/Debuff sur une Capacité, un Équipement ou une Attaque de rencontre.</p>
+  <p class="alinea">Il est possible d’ajouter seulement une Résolution Effet (bonus / malus) sur une Capacité, un Équipement ou une Attaque de rencontre.</p>
   <p class="alinea">
-    Au moment de configurer une Résolution de type Buff/Debuff,
+    Au moment de configurer une Résolution de type Effet (bonus / malus),
     <span class="gras">vérifiez bien que la ou les cibles configurées pour la Résolution n’est pas en conflit avec la ou les cibles définies dans les Modificateurs</span>. Si vous
     configurez une Résolution qui cible "soi-même" et que certains Modificateurs cibles "les Autres", il y aura un conflit et les Modificateurs "les Autres" ne seront pas
     appliqués.
@@ -1004,13 +1061,14 @@
     (difficulté 10 + CHA, par exemple).
   </p>
   <p class="alinea">La variable dans le Seuil de difficulté sera le score de la personnage utilisant l'action.</p>
-  <h4>Dommages</h4>
+  <h4>Formule des dommages</h4>
   <p class="alinea">
     Il est possible de définir une <span class="gras">formule de Dommages</span> pour la Résolution de type Sauvegarde. Si une formule est définie, le jet de Dommages sera effectué
-    au moment de l'action et affiché dans le message du tchat.
+    au moment de l'action et affiché dans le message du tchat. Le @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{type de Dommages} et les composantes additionnelles se règlent comme pour une
+    Attaque.
   </p>
   <p class="alinea">
-    <span class="gras">L'option "Demi-DM si sauvegarde réussie"</span> permet de définir si une cible qui réussit son jet de sauvegarde subit la moitié des Dommages au lieu de ne
+    <span class="gras">L'option "Demi dommages si sauvegarde réussie"</span> permet de définir si une cible qui réussit son jet de sauvegarde subit la moitié des Dommages au lieu de ne
     subir aucun Dommage.
   </p>
   <h4>Cible</h4>
@@ -1019,6 +1077,47 @@
   <p class="alinea">
     Avec cette résolution, vous pouvez définir les effets supplémentaires qui seront appliqués si la cible réussie le test de sauvegarde ou si elle échoue.<span></span>
   </p>
+
+  <h3>Types de dommages</h3>
+  <p class="alinea">
+    Les Résolutions de type Attaque, Attaque Automatique et Sauvegarde permettent de préciser la nature des Dommages.
+    <span class="gras">Le système compare ce type aux @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses de la cible}</span> au moment d’appliquer les Dommages.
+  </p>
+  <ul>
+    <li><span class="gras">Dommages physiques :</span> tranchants, perforants, contondants</li>
+    <li><span class="gras">Dommages élémentaires :</span> feu, froid, acide, électricité</li>
+    <li><span class="gras">Autres types :</span> poison, maladie, sacré, nécrotique, mental, son, chute</li>
+  </ul>
+  <h4>Type des dommages principaux</h4>
+  <p class="alinea">
+    La liste à côté de la formule des dommages définit leur type. Laissez "<span class="gras">Hériter de l'objet / Aucun</span>" pour reprendre le type de l’arme. Si l’Objet n’en a pas
+    non plus, les Dommages n’ont pas de type : les défenses liées à un type ne s’appliquent pas.
+  </p>
+  <h4>Composantes des dommages additionnels</h4>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resolution_composantes.webp"></div>
+  <p class="alinea">
+    Une attaque peut infliger plusieurs sortes de Dommages : une épée enflammée inflige des Dommages tranchants et des Dommages de feu. Lorsque la feuille est déverrouillée, le bouton
+    <i class="fa-solid fa-plus"></i> "Ajouter une composante" ajoute une ligne avec :
+  </p>
+  <ul>
+    <li><span class="gras">une formule</span>, comme pour les Dommages principaux ;</li>
+    <li><span class="gras">un type de Dommages</span> ;</li>
+    <li>
+      <span class="gras">la case "DM bonus"</span> : cochez-la pour des dés bonus, qui ne sont pas doublés par une
+      @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#reussite-critique]{réussite critique} ;
+    </li>
+    <li>
+      <span class="gras">des Propriétés :</span> Magique, Sort, Argent, Fer froid, Béni / Sacré, Maléfique. Elles permettent de contourner certaines défenses.
+    </li>
+  </ul>
+  <p class="alinea">
+    <span class="gras italique">Attention</span> : un sort est toujours magique, il n’est donc pas nécessaire de le préciser. L’inverse n’est pas vrai : une arme magique n’est pas un sort.
+  </p>
+  <ul class="exemple">
+    <p class="alinea"><span class="gras">Exemple : une épée longue enflammée</span></p>
+    <li>Formule des dommages : <span class="gras">1d8 + @for</span>, type "Hériter de l'objet / Aucun" (Tranchants sur l’arme)</li>
+    <li>Composante : <span class="gras">1d6</span>, type "Feu", "DM bonus" cochée, propriété "Magique"</li>
+  </ul>
 
   
   <h2>Effet Supplémentaire</h2>
@@ -1094,8 +1193,7 @@
     <span class="gras">définir le type de Dommages (ou de soins) infligés aux cibles</span>.
   </p>
   <p class="alinea">
-    <span class="gras italique">Note de Version</span> : Pour le moment, le système ne prend pas en compte les Résistances, Vulnérabilités ou Immunités en fonction du type de
-    Dommages. Une prochaine version aura, peut-être, cette fonctionnalité.
+    À chaque round, les @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses de la cible} contre ce type de Dommages sont prises en compte.
   </p>
   <h5>Moment d’appliquer les Dommages/Soins</h5>
   <ul>
@@ -1152,7 +1250,7 @@
       <span class="gras">Exemple ci-dessus :</span> option tactiques <span class="gras">@UUID[Compendium.cof2-base.cof-2-base-items.Item.0PawJrcH7daQ8RoJ]{Soutenir}</span>
     </p>
     <ul>
-      <li>La Résolution est de Type <span class="gras">Buff/Debuff</span> avec une cible unique.</li>
+      <li>La Résolution est de Type <span class="gras">Effet (bonus / malus)</span> avec une cible unique.</li>
       <li>L’Effet Supplémentaire <span class="gras">s’applique Toujours </span>(seule option disponible car il n’y a pas de jet réalisé).</li>
       <li>
         Il n’y a <span class="gras">pas de Dommages ni de statut</span> configurés et la <span class="gras">Durée est définie sur 1 round</span> car l’Effet doit durer seulement
@@ -1334,7 +1432,7 @@
     <li>
       <p class="alinea">
         Une Capacité permet de rajouter 1d4° au Test d'Attaque et un bonus au Dommages égale à votre Niveau =&gt; notez : <span class="gras">@arme.skill + 1d4°</span> en Attaque et
-        <span class="gras">@arme.dmg + @niv</span> en Dommages. Cela va rajouter les bonus de la Capacité en utilisant la formule de compétence et les Dommages de la première arme
+        <span class="gras">@arme.dmg + @niv</span> en Dommages. Cela va rajouter les bonus de la Capacité en utilisant la formule d’attaque et les Dommages de la première arme
         équipée par le Personnage.
       </p>
     </li>

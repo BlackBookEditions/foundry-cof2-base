@@ -14,7 +14,7 @@
       <p>@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.e46m0KDmGFAP5USg#feuille-trait]{Les TRAITS}</p>
     </li>
     <li>
-      <p>@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.e46m0KDmGFAP5USg#feuile-voie]{Les VOIES}</p>
+      <p>@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.e46m0KDmGFAP5USg#feuille-voie]{Les VOIES}</p>
     </li>
     <li>
       <p>@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.e46m0KDmGFAP5USg#feuille-capacite]{Les CAPACITÉS}</p>
@@ -819,6 +819,10 @@
     @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.e46m0KDmGFAP5USg#formations-martiales]{Formations Martiales} permettent de
     configurer les armures que le Personnage peut utiliser sans subir de malus.
   </p>
+  <p class="alinea">
+    <span class="gras">Si le Personnage équipe une armure ou un bouclier qu’il ne maîtrise pas</span>, un avertissement s’affiche et un bandeau le rappelle sur sa feuille : ses
+    capacités et ses sorts sont indisponibles tant que cet Équipement est porté.
+  </p>
   <h5>Défense</h5>
   <p class="alinea">
     Renseignez ici <span class="gras">le bonus de Défense octroyé par l’armure. </span>Ce bonus inflige aussi des malus pour l’Agilité du personnage comme expliqué dans les règles
@@ -876,10 +880,18 @@
     <span class="gras">Cette distinction est importante pour savoir si le personnage est formé à l’utilisation de l’arme ou non.</span>
   </p>
   <h5>Type de Dommages</h5>
-  <p class="alinea">Ce champ permet de choisir le type de Dommages infligés par l’arme parmi "Tranchants", "Contondants", "Perforants" ou "Magiques"</p>
   <p class="alinea">
-    <span class="gras italique">Note de Version</span> : Pour le moment <span class="gras">le type de Dommages est juste indicatif.</span> Lors de mises à jour, nous espérons
-    ajouter des fonctionnalités pour prendre en compte les résistances à certains types de DM.
+    Ce champ permet de choisir le type de Dommages infligés par l’arme : "Tranchants", "Perforants" ou "Contondants" le plus souvent, mais aussi "Feu", "Froid", "Acide"…
+    <span class="gras">Ce type est comparé aux @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses} de la cible</span> au moment d’appliquer les Dommages.
+  </p>
+  <p class="alinea">
+    Les attaques de l’arme reprennent ce type tant que leur Résolution est réglée sur "Hériter de l'objet / Aucun" (voir
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{Types de dommages}).
+  </p>
+  <h5>Qualités</h5>
+  <p class="alinea">
+    Choisissez ici une ou plusieurs qualités de l’arme : "Magique", "Sort", "Argent", "Fer froid", "Béni / Sacré" ou "Maléfique".
+    <span class="gras">Elles permettent de contourner certaines défenses</span>, comme une RD "sauf Magique", et s’ajoutent à toutes les attaques de l’arme.
   </p>
   <h5>Spécial</h5>
   <p class="alinea">Définissez dans ce paramètre les caractéristiques de l’arme parmi "les DM sont temporaires", "DM temporaires possibles" et "Arme légère".</p>
@@ -1199,6 +1211,13 @@
       <p><i class="fa-solid fa-wand-magic-sparkles"></i> pour les attaques Magiques</p>
     </li>
   </ul>
+
+  <h4>Qualités</h4>
+  <p class="alinea">
+    Comme pour une arme, choisissez les qualités de l’attaque ("Magique", "Argent"…) qui permettent de contourner certaines
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses}. Le type de Dommages se choisit dans la Résolution de l’Action (voir
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{Types de dommages}).
+  </p>
 
   <h4>Propriétés</h4>
   <h5>Charges</h5>

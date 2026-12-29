@@ -33,8 +33,8 @@
   <p class="alinea">Les options tactiques pour les attaques sont disponibles uniquement si cette option est activée.</p>
   <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_tchat_dommages.webp" style="width:150px"></div>
   <h5>
-    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.Xr7GWCaNfcxZlsnY#afficher-les-boutons-de-dommages]{Afficher les boutons de
-    Dommages} pour tout le monde
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.Xr7GWCaNfcxZlsnY#autoriser-les-joueurs-a-modifier-les-cibles]{Autoriser les
+    joueurs à modifier les cibles}
   </h5>
   <p class="alinea">
     Si vous n’activez pas cette option, les joueurs ne verrons pas et ne pourront pas interagir avec les boutons de Dommages dans le Messages du Chat. Dans tous les cas le MJ verra
@@ -224,6 +224,9 @@
     pour obtenir une réussite critique (aucune restriction ne limite ce chiffre).
   </p>
   <p class="alinea">Une info-bulle informe des effets qui influence la plage de critique.</p>
+  <p class="alinea">
+    L’effet d’un critique sur les Dommages est expliqué dans @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#reussite-critique]{Réussite critique}.
+  </p>
   <h4>Modificateurs de compétences</h4>
   <p class="alinea">
     Si le test de la résolution d'Attaque est une compétence (@for par exemple), les modificateurs des Actions/Effets de l'Acteur seront listés et sélectionnable ici comme pour un
@@ -242,6 +245,9 @@
     <span class="gras">utiliser une option tactique pour augmenter leur chance de toucher ou leurs Dommages</span>. De base, aucune Option Tactique n’est sélectionnée. En cliquant
     sur les cercles vous pouvez appliquer les Bonus et Malus prévus dans les Règles pour chaque option. Cela modifie la formule du Jet de Dommages et l’une des cases Bonus/Malus.
     Pour chaque option, une <span class="gras">info-bulle vous informe sur l’effet de cette option tactique</span>.
+  </p>
+  <p class="alinea">
+    Avec l’attaque assurée, tous les Dommages sont divisés par 2, bonus compris, avec un arrondi au supérieur sur le total.
   </p>
   <h4>Les Cibles de l’Attaque</h4>
   <p class="alinea">
@@ -262,7 +268,7 @@
   <h3>Jet en opposition</h3>
   <p class="alinea">
     <span class="gras">Le cas des Jets en Opposition est légèrement différent</span>. Si votre action a une difficulté sous forme de @oppose.X (par exemple, @oppose.cha pour un
-    test opposé à un jet de Charisme), le résultat de l’action ne sera immédiat.
+    test opposé à un jet de Charisme), le résultat de l’action ne sera pas immédiat.
   </p>
   <p class="alinea">
     <span class="gras">Un bouton "jet opposé" apparaîtra à la place de la Difficulté dans le Message du Chat</span>. En cliquant dessus, un jet sera effectué et le résultat de
@@ -276,6 +282,17 @@
     Le défenseur peut <span class="gras">utiliser un Point de Chance</span> pour augmenter son jet de 10 points si le résultat de l’opposition est un succès pour l’attaquant et que
     le défenseur dispose de Points de Chance.
   </p>
+  <p class="alinea"><span class="gras">Le gagnant est déterminé ainsi :</span></p>
+  <ul>
+    <li>Le plus haut total l’emporte.</li>
+    <li>
+      Une réussite critique l’emporte sur un jet qui n’en est pas une. Celle du défenseur compte aussi, avec son propre seuil de critique. Un Point de Chance ne permet pas de battre une
+      réussite critique adverse.
+    </li>
+    <li>Un 1 naturel perd face à un jet qui n’en est pas un.</li>
+    <li>Si les deux jets sont critiques, ou si les deux D20 font 1, le plus haut total l’emporte.</li>
+    <li>À égalité, personne ne l’emporte : le Message du Chat affiche "Égalité" et aucun Dommage n’est infligé.</li>
+  </ul>
 
   <h3>Le Message d'Attaque</h3>
 
@@ -393,11 +410,26 @@
   <h4>Les Cibles de l'Attaque</h4>
   <p class="alinea">Ici apparait le ou les Tokens que vous ciblez au moment du jet de Dommages. Une info-bulle vous informe sur le nom du Token</p>
 
+  <h3>Réussite critique</h3>
+  <p class="alinea">Lors d’une réussite critique, les Dommages dépendent de l’attaque, comme le prévoit le Livre des Règles :</p>
+  <ul>
+    <li>
+      <span class="gras">Arme :</span> les Dommages sont doublés, <span class="gras">sauf les dés bonus</span>, c’est-à-dire les dés ajoutés par un Modificateur, par une option
+      tactique ou par une composante marquée "DM bonus".
+    </li>
+    <li><span class="gras">Sort lancé contre la Défense :</span> les Dommages ne sont pas doublés, le sort inflige +1d4° DM.</li>
+    <li><span class="gras">Sort en test opposé ou automatique :</span> aucun bonus.</li>
+  </ul>
+  <p class="alinea">
+    Ce calcul est fait pour chaque cible grâce à la case "Crit" du @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#controles-par-cible]{Message des Dommages}.
+  </p>
+
   <h3>Message des Dommages</h3>
   <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_tchat_dommages.webp"></div>
   <p class="alinea">
     Le Message de Dommages dans le tchat présente <span class="gras">l’image et le nom de l’Équipement ou de la Capacité utilisé</span> dans un en-tête dépliable. En cliquant sur
-    l’en-tête, les détails du jet (formule et résultat des dés) sont affichés.
+    l’en-tête, les détails du jet (formule et résultat des dés) sont affichés. Les composantes de Dommages y sont
+    détaillées avec leur @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{type} et leurs qualités.
   </p>
 
   <h4>Total de Dommages</h4>
@@ -423,18 +455,33 @@
   <h4>Contrôles par cible</h4>
   <p class="alinea">Pour chaque cible, une ligne affiche les contrôles suivants :</p>
   <ul>
-    <li><span class="gras">RD</span> : case à cocher individuelle. Cochée par défaut, elle applique la Résistance aux Dommages propre à cette cible.</li>
+    <li>
+      <span class="gras">Crit</span> : case cochée automatiquement en cas de réussite critique contre cette cible. Elle applique la règle de la réussite critique expliquée plus haut. Vous
+      pouvez la cocher ou la décocher.
+    </li>
+    <li>
+      <span class="gras">RD</span> : case à cocher individuelle. Cochée par défaut, elle applique la Réduction des dommages propre à cette cible. Elle est affichée seulement si la RD
+      change le résultat.
+    </li>
     <li>
       <span class="gras"><i class="fa-solid fa-heart"></i> (Soin)</span> : les Dommages deviennent des soins pour cette cible.
     </li>
     <li><span class="gras">0</span> : aucun Dommage n’est infligé. Sélectionné automatiquement si l’attaque a raté cette cible.</li>
-    <li><span class="gras">x½</span> : la moitié des Dommages est infligée. Utile pour les cibles résistantes ou ayant réussi un jet de sauvegarde.</li>
-    <li><span class="gras">x1</span> : les Dommages normaux sont infligés. Sélectionné par défaut si l’attaque touche cette cible (réussite normale).</li>
-    <li><span class="gras">x2</span> : le double des Dommages est infligé. Sélectionné automatiquement en cas de réussite critique contre cette cible.</li>
+    <li><span class="gras">x½</span> : la moitié des Dommages est infligée. Utile pour les cibles ayant réussi un jet de sauvegarde. Les Résistances de la cible sont déjà prises en compte.</li>
+    <li>
+      <span class="gras">x1</span> : les Dommages sont infligés. Sélectionné par défaut si l’attaque touche cette cible, y compris sur une réussite critique : c’est la case "Crit" qui
+      augmente alors les Dommages.
+    </li>
+    <li><span class="gras">x2</span> : le double des Dommages est infligé. À utiliser pour une situation particulière, il n’est jamais sélectionné automatiquement.</li>
   </ul>
   <p class="alinea">
-    Le <span class="gras">montant calculé est affiché à côté de chaque cible</span> et tient compte du multiplicateur choisi et de la RD individuelle si elle est cochée. Il est
+    Le <span class="gras">montant calculé est affiché à côté de chaque cible</span> et tient compte de la case "Crit", du multiplicateur choisi, de la RD individuelle si elle est cochée
+    et des autres défenses de la cible. Il est
     possible de <span class="gras">modifier le multiplicateur de chaque cible avant d’appliquer les Dommages</span>.
+  </p>
+  <p class="alinea">
+    Sous chaque cible, de <span class="gras">petits badges indiquent les @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses} qui ont joué</span>. Une info-bulle précise chacun d’eux : "RD 5", "Résistant Feu (÷2)",
+    "Immunisé Poison (×0)", "RD contournée"… La RD est retranchée une seule fois du total de l’attaque, avant les Résistances et les Vulnérabilités. Une attaque qui touche inflige au moins 1 DM après la RD.
   </p>
   <p class="alinea">
     Un unique <span class="gras">bouton "Appliquer"</span> en bas de la section applique les Dommages calculés pour toutes les cibles en une seule action. Les Effets
@@ -447,8 +494,8 @@
   </p>
   <ul class="exemple">
     <p class="alinea">
-      <span class="gras">Exemple pour des Dommages critique x3</span> : Après application des dommages avec le bouton x2 sélectionné, cliquez sur les boutons x1 pour les cibles
-      touchées, désélectionnez la case RD et appliquez à nouveau.
+      <span class="gras">Exemple pour des Dommages critique x3</span> : Après application des dommages avec la case Crit cochée, décochez les cases Crit et RD des cibles
+      touchées, laissez le bouton x1 sélectionné et appliquez à nouveau.
     </p>
   </ul>
   <p class="alinea">
@@ -481,11 +528,11 @@
   <h4>Dommages liés au test</h4>
   <p class="alinea">
     Si une formule de Dommages est configurée sur la Résolution de type Sauvegarde, des contrôles de Dommages par cible apparaissent lorsque le jet est effectué.
-    <span class="gras">Ces contrôles fonctionnent de la même manière que pour le @UUID[.#message-des-dommages$1]{Message des Dommages}</span> : RD individuelle, multiplicateurs
-    (soin, 0, x½, x1, x2) et bouton "Appliquer".
+    <span class="gras">Ces contrôles fonctionnent de la même manière que pour le @UUID[.#message-des-dommages]{Message des Dommages}</span> : RD individuelle, badges des défenses,
+    multiplicateurs (soin, 0, x½, x1, x2) et bouton "Appliquer". Il n’y a pas de case "Crit".
   </p>
   <p class="alinea">
-    <span class="gras">Si l'option "Dommages moitié sur réussite" est activée dans la Résolution</span>, une cible qui réussit son jet de sauvegarde aura le multiplicateur x½
+    <span class="gras">Si l'option "Demi dommages si sauvegarde réussie" est activée dans la Résolution</span>, une cible qui réussit son jet de sauvegarde aura le multiplicateur x½
     activé pour recevoir seulement la moitié des Dommages et une cible qui échoue reçoit les Dommages complets (x1). En cas de réussite critique, la cible ne reçoit aucun Dommage
     (multiplicateur 0).
   </p>
@@ -502,7 +549,7 @@
 
   <h3>Récupération Rapide et Complète</h3>
   <p class="alinea">
-    <span>Lorsque vous effectuez une Récupération Rapide <i class="fa-solid fa-mug-saucer"></i> et lorsque vous souhaitez dépenser votre DR après une Récupération Complète
+    <span>Lorsque vous dépensez un DR pendant une Récupération Rapide <i class="fa-solid fa-mug-saucer"></i> et lorsque vous souhaitez dépenser votre DR après une Récupération Complète
       <i class="fa-solid fa-bed"></i>, un Message de Chat apparait.
     </span>
   </p>

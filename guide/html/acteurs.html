@@ -213,7 +213,10 @@
       <p><span class="gras">Défense</span> = valeur de Défense</p>
     </li>
     <li>
-      <p><span class="gras">RD</span> = réduction des Dommages</p>
+      <p>
+        <span class="gras">Réduction des dommages, Résistances, Immunités et Vulnérabilités</span> = voir
+        @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{Défenses contre les Dommages}
+      </p>
     </li>
     <li>
       <p><span class="gras">Vigueur</span> = nombre de Points de Vigueur Actuel et Maximum</p>
@@ -279,6 +282,76 @@
     </li>
   </ul>
 
+  <h4>Défenses contre les Dommages</h4>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_feuille_perso_defenses.webp"></div>
+  <p class="alinea">
+    Dans la barre latérale, quatre blocs regroupent ce qui protège l’Acteur ou le fragilise. <span class="gras">Ils sont identiques sur la feuille Personnage et sur la feuille
+    Rencontre.</span> Lorsque la feuille est verrouillée, seuls les blocs renseignés sont affichés, en plus de la Réduction des dommages.
+  </p>
+  <ul>
+    <li>
+      <p>
+        <span class="gras">Réduction des dommages (RD) :</span> la valeur à droite du titre est la RD globale, retranchée de toutes les attaques. Les RD qui ne valent que contre
+        certains types de Dommages sont listées en dessous.
+      </p>
+    </li>
+    <li>
+      <p><span class="gras">Résistances (÷2) :</span> les Dommages de ce type sont divisés par 2.</p>
+    </li>
+    <li>
+      <p><span class="gras">Immunités (×0) :</span> les Dommages de ce type sont annulés.</p>
+    </li>
+    <li>
+      <p><span class="gras">Vulnérabilités (×2) :</span> les Dommages de ce type sont doublés.</p>
+    </li>
+  </ul>
+  <p class="alinea">
+    <span class="gras">Pour modifier la RD globale,</span> déverrouillez la feuille. Sur un Personnage, un seul champ est présent : le bonus. Sur une Rencontre, il y a deux champs :
+    la base puis le bonus.
+  </p>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_fenetre_reductions.webp"></div>
+  <p class="alinea">
+    <span class="gras">Pour régler le reste,</span> cliquez sur la roue dentée <i class="fa-solid fa-gear"></i> du bloc, visible quand la feuille est déverrouillée. La fenêtre
+    présente un cadre par groupe de Dommages (physiques, élémentaires, autres). Dans la fenêtre des Réductions, notez la valeur de RD de chaque type ; dans les autres, cochez les
+    types concernés. La case à côté de "Dommages physiques" et de "Dommages élémentaires" coche tout le groupe. Un dernier cadre permet de choisir une qualité d’attaque plutôt qu’un
+    type : une vulnérabilité à l’Argent, par exemple.
+  </p>
+  <ul>
+    <li>
+      <p>
+        <span class="gras">Sauf… :</span> la partie droite des cadres liste les exceptions. Une attaque qui possède la qualité cochée ignore les défenses de ce groupe. Par exemple, une
+        résistance aux Dommages physiques "sauf Argent" ne protège pas contre une arme en argent. L’exception "Sort" limite la défense aux armes : un sort qui inflige des Dommages
+        physiques la contourne. Les Vulnérabilités n’ont pas d’exceptions.
+      </p>
+    </li>
+    <li>
+      <p>
+        <span class="gras">Sauf (RD globale) :</span> ces exceptions concernent uniquement la RD globale. Les RD par type s’appliquent toujours.
+      </p>
+    </li>
+    <li>
+      <p>
+        <span class="gras">Cumuler les RD par type avec la RD globale :</span> cette case est cochée par défaut, comme le prévoient les règles. Décochez-la si la RD globale de la
+        créature englobe déjà ses RD par type (le Vampire, par exemple) : seule la plus élevée des deux est alors appliquée.
+      </p>
+    </li>
+    <li>
+      <p>
+        <span class="gras">Spécial / Personnalisé :</span> champ de texte libre pour noter une particularité, "Régénération bloquée par le feu" par exemple. Il est indicatif.
+      </p>
+    </li>
+  </ul>
+  <p class="alinea">
+    Les défenses peuvent aussi venir d’une Capacité, d’un Trait, d’un Profil ou d’un Équipement grâce aux
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#defenses-contre-les-dommages]{Modificateurs de défense}. Elles sont signalées par le symbole ✦ dans la fenêtre et ne peuvent pas y être décochées.
+  </p>
+  <ul class="exemple">
+    <p class="alinea">
+      Les défenses sont prises en compte au moment d’appliquer les Dommages : voir @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#controles-par-cible]{Contrôles par cible}. La liste des types se trouve dans
+      @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#types-de-dommages]{Types de dommages}.
+    </p>
+  </ul>
+
   <h4>Test de Chance</h4>
   <p class="alinea">
     Pour effectuer un test de chance, cliquez sur l’icône <i class="fa-solid fa-clover"></i> à gauche de votre nombre de PC. Cela envoie un message dans le tchat avec le résultat
@@ -336,13 +409,28 @@
     </li>
   </ul>
   <h5>4 actions de base</h5>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_recuperation_rapide.webp"></div>
   <ul>
     <li>
       <p>
         <span class="gras"><i class="fa-solid fa-mug-saucer"></i> La tasse :</span>
         permet de réaliser une @UUID[Compendium.cof2-base.cof-2-base-regles.JournalEntry.SFIZ9i9XEt3gyYUC.JournalEntryPage.Dw9Ze41hgZ5MdKg2#recuperation-rapide]{Récupération
-        rapide}. En cliquant dessus, une fenêtre de confirmation apparait. En acceptant, le Test de Récupération est effectué, les Actions avec une fréquence d’utilisation définie
-        "Combat" seront rechargées et un message est envoyé dans le tchat
+        rapide}. En cliquant dessus, une fenêtre vous demande si vous souhaitez dépenser 1 Dé de Récupération (DR) :
+      </p>
+      <ul>
+        <li class="puce-noire">
+          <p><span class="gras">Oui :</span> le DR est dépensé, le Test de Récupération est effectué et les Points de Vigueur sont récupérés.</p>
+        </li>
+        <li class="puce-noire">
+          <p><span class="gras">Non :</span> aucun DR n’est dépensé et aucun Point de Vigueur n’est récupéré.</p>
+        </li>
+        <li class="puce-noire">
+          <p><span class="gras">Fermer la fenêtre :</span> la récupération est annulée.</p>
+        </li>
+      </ul>
+      <p>
+        Dans les deux premiers cas, les Actions avec une fréquence d’utilisation définie "Combat" sont rechargées. Si vous n’avez plus de DR, la récupération a lieu sans rendre de
+        Points de Vigueur et un message l’indique.
       </p>
     </li>
 
@@ -424,6 +512,10 @@
         Jet d’attaque ou de Dommages, consommation du consommable, activation de l’amélioration ou de l’affaiblissement. Il suffit de cliquer sur les boutons pour réaliser
         l’action. En fonction du type d’action et des paramètres définis, la réaction du système sera différente.
       </p>
+      <p>
+        Laissez la souris immobile sur un de ces boutons pour lire <span class="gras">le résumé de l’action</span> en français, avec les valeurs de l’Acteur (voir
+        @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#resume-dune-action]{Résumé d’une action}).
+      </p>
       <ul>
         <li class="puce-noire">
           <p><em>Lorsque l’icône est verte</em>, l’action n’a pas de fréquence définie. Elle peut ainsi être utilisée autant de fois que nécessaire.</p>
@@ -459,12 +551,20 @@
   </p>
   <h3>Mini-feuille</h3>
   <p class="alinea">
-    L’icône <i class="fa-solid fa-star"></i> permet d’ouvrir la mini-feuille de personnage. Cette feuille permet d’afficher uniquement les informations utiles du personnage de
+    L’icône <i class="fa-solid fa-star"></i> permet d’ouvrir la mini-feuille de personnage, ou "Vue actions". Cette feuille permet d’afficher uniquement les informations utiles du personnage de
     façon compacte en conservant les mêmes icônes, les mêmes couleurs et la disposition globale des éléments entre-eux.
   </p>
   <p class="alinea">
     Très utile lors des combats, la mini-feuille permet de libérer de l’espace sur l’écran. Pour le MJ, la mini-feuille permet d’afficher en même temps plusieurs feuilles de
     personnage sans qu’elles ne se chevauchent.
+  </p>
+  <p class="alinea">
+    La partie haute affiche les valeurs utiles en combat (Vigueur, Dommages Temporaires, Initiative, Défense, ressources, RD globale…). <span class="gras">Une info-bulle nomme chaque
+    icône.</span>
+  </p>
+  <p class="alinea">
+    Si le personnage a d’autres @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{défenses contre les Dommages}, une ligne les rappelle au-dessus des actions. Une défense seule est nommée
+    si son nom est court ("Immun. : Poison"), sinon leur nombre est affiché ("Résist. (2)"). L’info-bulle donne toujours le détail.
   </p>
   <p class="alinea">Il est possible de trier différemment la liste des actions sur la feuille de personnage et sur la mini-feuille. Le trie est indépendant entre les deux.</p>
 
@@ -966,10 +1066,14 @@
   <p class="alinea">Sur la gauche, la barre latérale indique les informations supplémentaires de la Rencontre.</p>
   <h4>Valeurs de Combat</h4>
   <p class="alinea">
-    <span class="gras">Initiative, Défense, Résistance au Dommages (RD), Vigueur et déplacement</span> permettent d’indiquer, lorsque la feuille est déverrouillée les valeurs de
+    <span class="gras">Initiative, Défense, Réduction des dommages (RD), Vigueur et déplacement</span> permettent d’indiquer, lorsque la feuille est déverrouillée les valeurs de
     base de la créature dans la case «Base» et des bonus éventuels dans la case «Bonus».
   </p>
   <p class="alinea">Les valeurs sont également modifiées avec les Modificateurs des Actions/Effets actifs sur la Rencontre.</p>
+  <p class="alinea">
+    La Rencontre possède aussi des RD par type, des Résistances, des Immunités et des Vulnérabilités. Elles se règlent comme sur la feuille Personnage : voir
+    @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.9Bn7F4sxyKm3TX74#defenses-contre-les-dommages]{Défenses contre les Dommages}. Celles du Livre des Règles sont déjà saisies sur les Rencontres du Compendium.
+  </p>
   <ul class="exemple">
     <p class="alinea">
       Pour plus de détails, consultez @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V]{Actions et Effets} .
