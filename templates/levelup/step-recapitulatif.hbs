@@ -1,0 +1,45 @@
+{{! Ce que le niveau change, puis la validation. }}
+<section class="creation-step step-recapitulatif">
+  <header class="summary-header">
+    <h2>{{actor.name}}</h2>
+    <p>{{localize "COFBASE.levelup.rail" from=level to=nextLevel}}</p>
+  </header>
+
+  <h3>{{localize "COFBASE.levelup.gains.title"}}</h3>
+  <dl class="gains">
+    {{#each gains as |gain|}}
+      <div class="{{#if gain.changed}}changed{{/if}}"><dt>{{localize gain.label}}</dt><dd>{{#if gain.changed}}{{gain.before}} <i class="fa-solid fa-arrow-right" inert></i> <strong>{{gain.after}}</strong>{{else}}{{gain.after}}{{/if}}</dd></div>
+    {{/each}}
+  </dl>
+  {{#if hybrid}}<p class="hint">{{localize "COFBASE.levelup.gains.hybrid"}}{{#if half}} {{localize "COFBASE.levelup.gains.half"}}{{/if}}</p>{{/if}}
+  <p class="hint">{{localize "COFBASE.levelup.gains.hint"}}</p>
+
+  <h3>{{localize "COFBASE.levelup.summary.learned"}}</h3>
+  <ul class="capacity-list">
+    {{#each picked as |capacity|}}
+      <li><img src="{{capacity.img}}" alt="" /><span><strong>{{capacity.name}}{{#if capacity.spell}}*{{/if}}</strong><br />{{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}}</span></li>
+    {{else}}
+      <li class="hint">{{localize "COFBASE.levelup.summary.none"}}</li>
+    {{/each}}
+  </ul>
+
+  {{#if forgotten}}
+    <h3>{{localize "COFBASE.levelup.summary.forgotten"}}</h3>
+    <ul class="capacity-list forgotten">
+      {{#each forgotten as |capacity|}}
+        <li><img src="{{capacity.img}}" alt="" /><span><strong>{{capacity.name}}</strong><br />{{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}}</span></li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  {{#if (or stagedProfile stagedPrestige orphan)}}
+    <dl class="facts">
+      {{#if stagedProfile}}<dt>{{localize "COFBASE.levelup.summary.profile"}}</dt><dd>{{stagedProfile.name}}</dd>{{/if}}
+      {{#if stagedPrestige}}<dt>{{localize "COFBASE.levelup.summary.prestige"}}</dt><dd>{{stagedPrestige.name}}</dd>{{/if}}
+      {{#if orphan}}<dt>{{localize "COFBASE.levelup.summary.orphan"}}</dt><dd>{{localize orphan.label}}</dd>{{/if}}
+    </dl>
+  {{/if}}
+
+  {{#each linked as |name|}}<p class="warning"><i class="fa-solid fa-circle-info" inert></i> {{localize "COFBASE.levelup.summary.linked" names=name}}</p>{{/each}}
+  {{#if asksStart}}<p class="warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "COFBASE.levelup.start.missing"}}</p>{{/if}}
+</section>

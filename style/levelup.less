@@ -1,0 +1,365 @@
+// Passage de niveau et historique (module/applications/level-up.mjs, level-history.mjs).
+// La fenêtre reprend celle de la création (creation.less) : ici, seulement ce qui lui est propre.
+
+@octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+
+.cof-creation {
+  .rail-level {
+    margin-top: 0.25rem;
+    font-size: var(--font-size-16);
+  }
+
+  .rail-budget {
+    text-align: center;
+
+    .budget-label {
+      font-size: var(--font-size-13);
+      opacity: 0.85;
+    }
+
+    .pips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    // Un point à dépenser brille, un point dépensé s'éteint.
+    .pip {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      background: var(--cof-gold);
+      clip-path: @octagon;
+
+      &.spent {
+        background: #ffffff30;
+      }
+    }
+  }
+
+  .choice.compact {
+    display: inline-flex;
+    gap: 0.4rem;
+    width: auto;
+    min-height: 2rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .capacity-list {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.35rem 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    img {
+      flex: none;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: none;
+    }
+
+    &.forgotten strong {
+      text-decoration: line-through;
+    }
+  }
+
+  .step-capacites {
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .hint {
+        flex: 1;
+        margin: 0;
+      }
+
+      button {
+        flex: none;
+        width: auto;
+
+        &.active {
+          border-color: var(--cof-family);
+          background: var(--cof-family);
+          color: white;
+        }
+      }
+    }
+
+    .track-group h3 {
+      margin: 1.25rem 0 0.25rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid var(--cof-accent);
+      color: var(--cof-accent);
+    }
+
+    .track {
+      padding: 0.5rem 0;
+
+      h4 {
+        margin: 0 0 0.35rem;
+        font-size: var(--font-size-14);
+        font-weight: bold;
+      }
+    }
+
+    .ranks {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rank {
+      position: relative;
+      margin: 0;
+
+      // Le maillon vers le rang suivant
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 1.25rem;
+        left: calc(50% + 1.25rem);
+        width: calc(100% - 2.5rem);
+        height: 2px;
+        background: var(--cof-creation-border);
+      }
+
+      button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 0.15rem 0.2rem;
+        border: none;
+        background: none;
+        box-shadow: none;
+        color: inherit;
+        line-height: 1.2;
+        white-space: normal;
+      }
+
+      button:hover .rank-name {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      &.focused .rank-name {
+        color: var(--cof-accent);
+        font-weight: bold;
+      }
+    }
+
+    .rank-badge {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+      clip-path: @octagon;
+      font-family: var(--cof-display);
+      font-size: var(--font-size-16);
+    }
+
+    .rank-name {
+      font-size: var(--font-size-12);
+      overflow-wrap: anywhere;
+    }
+
+    .learned .rank-badge {
+      background: var(--cof-gold);
+      color: #1d1d20;
+    }
+
+    .picked .rank-badge {
+      background: var(--cof-family);
+      color: white;
+    }
+
+    .available .rank-badge {
+      background: color-mix(in srgb, var(--cof-accent) 35%, transparent);
+    }
+
+    .forgettable .rank-badge {
+      background: var(--cof-creation-warning);
+      color: var(--cof-levelup-on-warning);
+    }
+
+    .locked button {
+      opacity: 0.6;
+    }
+
+    .forgotten .rank-name {
+      text-decoration: line-through;
+    }
+
+    .openings {
+      margin-top: 1.25rem;
+
+      label {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        align-items: center;
+        margin: 0.5rem 0;
+      }
+    }
+
+    .capacity-description {
+      max-height: 26rem;
+      overflow-y: auto;
+    }
+  }
+
+  .gains {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin: 0.5rem 0;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--cof-creation-border);
+    }
+
+    dt {
+      font-weight: normal;
+    }
+
+    .changed strong {
+      color: var(--cof-accent);
+      font-size: var(--font-size-18);
+    }
+  }
+
+  .level-history {
+    height: 100%;
+
+    .levels {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .level-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 1rem;
+      margin: 0;
+      padding-bottom: 1.25rem;
+
+      &:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: 2.5rem;
+        bottom: 0;
+        left: calc(1.25rem - 1px);
+        width: 2px;
+        background: var(--cof-gold);
+      }
+
+      &.missing .level-badge {
+        background: color-mix(in srgb, currentColor 20%, transparent);
+        color: inherit;
+      }
+    }
+
+    .level-badge {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--cof-family);
+      clip-path: @octagon;
+      color: white;
+      font-family: var(--cof-display);
+      font-size: var(--font-size-18);
+    }
+
+    h3 {
+      margin: 0.35rem 0 0;
+    }
+
+    p {
+      margin: 0.15rem 0;
+    }
+  }
+}
+
+.cof-creation {
+  --cof-levelup-on-warning: white;
+}
+
+.theme-dark .cof-creation:not(.theme-light),
+.cof-creation.theme-dark {
+  --cof-levelup-on-warning: #1d1d20;
+}
+
+// Boutons posés à côté du niveau sur la fiche de personnage
+.co.application.sheet.actor .window-content .sheet-header .level {
+  position: relative;
+
+  .cof-level-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 0.2rem;
+
+    button {
+      width: 1.5rem;
+      height: 1.5rem;
+      min-height: 0;
+      padding: 0;
+      border: none;
+      background: #7a581d;
+      clip-path: @octagon;
+      color: white;
+      font-size: var(--font-size-12);
+
+      &:hover,
+      &:focus-visible {
+        background: #1d1d20;
+      }
+    }
+  }
+}
+
+.cof-levelup-card {
+  h3,
+  h4,
+  p {
+    margin: 0.25rem 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+}

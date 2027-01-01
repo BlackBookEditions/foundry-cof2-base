@@ -1,4 +1,6 @@
 import CofCharacterCreation from "./module/applications/character-creation.mjs"
+import CofLevelHistory from "./module/applications/level-history.mjs"
+import CofLevelUp from "./module/applications/level-up.mjs"
 import { CREATION } from "./module/config/creation.mjs"
 import { registerCreationRequests, visibleCreations } from "./module/helpers/creation-requests.mjs"
 
@@ -349,7 +351,7 @@ Hooks.once("init", () => {
 
   // Assistant de création de personnage : exposé aux macros et aux autres modules, qui peuvent compléter
   // sa configuration au hook `cof2-base.creationSetup` (appelé à la première ouverture).
-  game.modules.get("cof2-base").api = { CharacterCreation: CofCharacterCreation, CREATION }
+  game.modules.get("cof2-base").api = { CharacterCreation: CofCharacterCreation, LevelUp: CofLevelUp, LevelHistory: CofLevelHistory, CREATION }
   registerCreationRequests(CofCharacterCreation)
 
   console.info("COF Livre de base | Fin de l'initialisation du module")
@@ -366,6 +368,32 @@ Hooks.on("renderJournalEntrySheet", (application, element, context, options) => 
   if (application.document.getFlag("cof2-base", "isJournalCOF") === true) {
     element.classList.add("journal-cof-base")
   }
+})
+
+/*
+ * Passage de niveau et historique des niveaux, à côté du niveau de la fiche de personnage. Les fiches
+ * dérivées (coc2-base) ont leur propre progression : elles ne reçoivent pas ces boutons.
+ */
+Hooks.on("renderCOCharacterSheet", (application, element) => {
+  if (application.constructor.name !== "COCharacterSheet") return
+  const actor = application.document
+  const level = element.querySelector(".sheet-header .level")
+  if (!level || level.querySelector(".cof-level-controls") || !application.isEditable) return
+
+  const controls = document.createElement("div")
+  controls.className = "cof-level-controls"
+  const addButton = (icon, key, onClick) => {
+    const button = document.createElement("button")
+    button.type = "button"
+    button.className = `icon ${icon}`
+    button.dataset.tooltip = game.i18n.localize(key)
+    button.setAttribute("aria-label", button.dataset.tooltip)
+    button.addEventListener("click", onClick)
+    controls.append(button)
+  }
+  addButton("fa-solid fa-arrow-up", "COFBASE.levelup.open", () => CofLevelUp.open(actor))
+  if (game.user.isGM) addButton("fa-solid fa-clock-rotate-left", "COFBASE.levelup.history.open", () => CofLevelHistory.open(actor))
+  level.append(controls)
 })
 
 /*

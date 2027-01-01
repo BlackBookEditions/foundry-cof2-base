@@ -1,6 +1,8 @@
-import { CREATION, MODULE_PATH } from "../config/creation.mjs"
+import { CREATION, MODULE_ID, MODULE_PATH } from "../config/creation.mjs"
 import * as Requests from "../helpers/creation-requests.mjs"
 import * as Rules from "../helpers/creation-rules.mjs"
+import { FLAGS } from "../config/levelup.mjs"
+import { snapshotCapacity, snapshotItem, withLevelEntry } from "../helpers/level-history.mjs"
 import CofCreationWizard from "./creation-wizard.mjs"
 
 const { DragDrop, TextEditor } = foundry.applications.ux
@@ -1316,7 +1318,9 @@ export default class CofCharacterCreation extends CofCreationWizard {
     if (this.#peoplePath && peopleFeature?.system.paths[0]) embedded.set(this.#peoplePath.uuid, peopleFeature.system.paths[0])
     if (this.#magePath && magePathUuid) embedded.set(this.#magePath.uuid, magePathUuid)
 
-    const learn = async (sourcePathUuid, rank, { free = false } = {}) => {
+    // Ce qui est appris au niveau 1 ouvre l'historique du personnage. `start` : rangs 1 du profil, qu'on ne pourra pas oublier (p. 43).
+    const learned = []
+    const learn = async (sourcePathUuid, rank, { free = false, start = false } = {}) => {
       const pathUuid = embedded.get(sourcePathUuid)
       const path = pathUuid ? actor.items.get(parseUuid(pathUuid).id) : null
       if (!path) return
@@ -1324,9 +1328,10 @@ export default class CofCharacterCreation extends CofCreationWizard {
       if (!capacity) return
       if (free) await capacity.update({ "system.cost": 0 })
       if (!capacity.system.learned) await actor.toggleCapacityLearned(capacity.id, true)
+      if (capacity.system.learned) learned.push(snapshotCapacity(capacity, { start }))
     }
 
-    for (const uuid of draft.profilePaths) await learn(uuid, 1)
+    for (const uuid of draft.profilePaths) await learn(uuid, 1, { start: true })
     // Avec la Voie du mage, le rang 1 de la voie de peuple est offert : il ne coûte pas de point de capacité (p. 29-30).
     if (this.#peoplePath) await learn(this.#peoplePath.uuid, 1, { free: !!magePathUuid })
     if (magePathUuid) await learn(this.#magePath.uuid, 1)
@@ -1339,6 +1344,7 @@ export default class CofCharacterCreation extends CofCreationWizard {
       "system.resources.fortune.value": resources.fortune.max,
       "system.resources.mana.value": resources.mana.max,
       "system.resources.recovery.value": resources.recovery.max,
+      [`flags.${MODULE_ID}.${FLAGS.history}`]: withLevelEntry(actor, { level: 1, profile: snapshotItem(profile), people: snapshotItem(peopleFeature), learned, forgotten: [] }),
     })
   }
 

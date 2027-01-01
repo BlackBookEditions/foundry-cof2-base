@@ -1,0 +1,99 @@
+{{! Les voies en chaînes de rangs ; à côté, la capacité désignée. }}
+<section class="creation-step step-capacites">
+  {{#if startCandidates}}
+    <fieldset class="start">
+      <legend>{{localize "COFBASE.levelup.start.title"}}</legend>
+      <p class="hint">{{localize "COFBASE.levelup.start.hint"}}</p>
+      <div class="options">
+        {{#each startCandidates as |capacity|}}
+          <button type="button" class="choice compact {{#if capacity.selected}}selected{{/if}}" data-action="toggleStart" data-key="{{capacity.key}}" aria-pressed="{{capacity.selected}}" {{disabled capacity.disabled}}>{{capacity.name}}</button>
+        {{/each}}
+      </div>
+    </fieldset>
+  {{/if}}
+
+  <div class="choose">
+    <div class="tracks">
+      <div class="toolbar">
+        <p class="hint">{{#if orientation}}{{localize "COFBASE.levelup.orientation.hint" quota=forgetQuota}}{{else}}{{localize "COFBASE.levelup.intro"}}{{/if}}</p>
+        <button type="button" class="orientation {{#if orientation}}active{{/if}}" data-action="toggleOrientation" aria-pressed="{{orientation}}">
+          <i class="fa-solid fa-shuffle" inert></i> {{#if orientation}}{{localize "COFBASE.levelup.orientation.stop"}}{{else}}{{localize "COFBASE.levelup.orientation.button"}}{{/if}}
+        </button>
+      </div>
+
+      {{#if canTradeOrphan}}
+        <fieldset class="orphan">
+          <legend>{{localize "COFBASE.levelup.orphan.title"}}</legend>
+          <p class="hint">{{localize "COFBASE.levelup.orphan.hint"}}</p>
+          <div class="options">
+            {{#each orphans as |choice|}}
+              <button type="button" class="choice compact {{#if choice.selected}}selected{{/if}}" data-action="tradeOrphan" data-choice="{{choice.id}}" aria-pressed="{{choice.selected}}"><i class="{{choice.icon}}" inert></i> {{localize choice.label}}</button>
+            {{/each}}
+          </div>
+        </fieldset>
+      {{/if}}
+
+      {{#each groups as |group|}}
+        <section class="track-group">
+          <h3>{{group.label}}</h3>
+          {{#each group.paths as |path|}}
+            <div class="track">
+              <h4><a class="item-link" data-action="openItem" data-uuid="{{path.uuid}}">{{path.name}}</a>{{#if path.staged}} <span class="hint">({{localize "COFBASE.levelup.detail.staged"}})</span>{{/if}}</h4>
+              <ol class="ranks">
+                {{#each path.capacities as |capacity|}}
+                  <li class="rank {{capacity.state}} {{#if capacity.focused}}focused{{/if}}">
+                    <button type="button" data-action="capacity" data-key="{{capacity.key}}" aria-pressed="{{capacity.pressed}}" aria-label="{{capacity.aria}}" data-tooltip="{{capacity.tooltip}}">
+                      <span class="rank-badge">{{capacity.rank}}</span>
+                      <span class="rank-name">{{capacity.name}}{{#if capacity.spell}}*{{/if}}</span>
+                    </button>
+                  </li>
+                {{/each}}
+              </ol>
+            </div>
+          {{/each}}
+        </section>
+      {{/each}}
+
+      {{#if hasOpenings}}
+        <details class="openings" {{#if openingsOpen}}open{{/if}}>
+          <summary>{{localize "COFBASE.levelup.openings.title"}}</summary>
+          <p class="hint">{{localize "COFBASE.levelup.openings.hint"}}</p>
+          {{#if profileOptions}}
+            <label>
+              <span>{{localize "COFBASE.levelup.openings.profile"}}</span>
+              <select name="profile">
+                <option value="">{{localize "COFBASE.levelup.openings.none"}}</option>
+                {{#each profileOptions as |family|}}
+                  <optgroup label="{{localize family.label}}">{{#each family.options as |option|}}<option value="{{option.uuid}}" {{#if option.selected}}selected{{/if}}>{{option.name}}</option>{{/each}}</optgroup>
+                {{/each}}
+              </select>
+            </label>
+          {{/if}}
+          {{#if prestigeOptions}}
+            <label>
+              <span>{{localize "COFBASE.levelup.openings.prestige"}}</span>
+              <select name="prestige">
+                <option value="">{{localize "COFBASE.levelup.openings.none"}}</option>
+                {{#each prestigeOptions as |family|}}
+                  <optgroup label="{{localize family.label}}">{{#each family.options as |option|}}<option value="{{option.uuid}}" {{#if option.selected}}selected{{/if}}>{{option.name}}</option>{{/each}}</optgroup>
+                {{/each}}
+              </select>
+            </label>
+          {{/if}}
+        </details>
+      {{/if}}
+    </div>
+
+    <aside class="detail" aria-live="polite">
+      {{#if detail}}
+        <h2><a class="item-link" data-action="openItem" data-uuid="{{detail.uuid}}">{{detail.name}}{{#if detail.spell}}*{{/if}}</a></h2>
+        <p>{{detail.path}}, {{localize "COFBASE.creation.rank" rank=detail.rank}} · {{localize "COFBASE.levelup.detail.cost" cost=detail.cost}}</p>
+        {{#if detail.total}}<p class="hint">{{localize "COFBASE.levelup.detail.total" total=detail.total}}</p>{{/if}}
+        {{#if detail.reason}}<p class="warning"><i class="fa-solid fa-lock" inert></i> {{detail.reason}}</p>{{/if}}
+        <div class="capacity-description">{{{detail.description}}}</div>
+      {{else}}
+        <p class="hint">{{localize "COFBASE.levelup.detail.empty"}}</p>
+      {{/if}}
+    </aside>
+  </div>
+</section>

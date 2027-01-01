@@ -1,0 +1,24 @@
+{{! Rail du passage de niveau : le personnage, le niveau visé, les points à dépenser, puis les deux étapes. }}
+<nav class="creation-steps" aria-label="{{localize 'COFBASE.levelup.rail' from=level to=nextLevel}}">
+  <div class="rail-identity">
+    <img src="{{actor.img}}" alt="" />
+    <span class="rail-name">{{actor.name}}</span>
+    <span class="rail-level">{{localize "COFBASE.levelup.rail" from=level to=nextLevel}}</span>
+  </div>
+  <div class="rail-budget">
+    <span class="budget-label">{{localize "COFBASE.levelup.budgetLabel"}}</span>
+    <ul class="pips" role="img" aria-label="{{localize 'COFBASE.levelup.budget' remaining=budget.remaining total=budget.total}}">
+      {{#each budgetPips as |pip|}}<li class="pip {{#if pip.spent}}spent{{/if}}"></li>{{/each}}
+    </ul>
+  </div>
+  <ol class="step-list">
+    {{#each steps as |entry|}}
+      <li class="step {{#if entry.active}}active{{/if}} {{#if entry.complete}}complete{{/if}}">
+        <button type="button" class="step-button" data-action="goToStep" data-step="{{entry.index}}" aria-label="{{localize entry.label}}" {{#if entry.active}}aria-current="step"{{/if}}>
+          <span class="step-badge">{{#if entry.complete}}<i class="fa-solid fa-check" inert></i>{{else}}{{entry.number}}{{/if}}</span>
+          <span class="step-label">{{localize entry.label}}</span>
+        </button>
+      </li>
+    {{/each}}
+  </ol>
+</nav>

@@ -351,6 +351,151 @@
         "previewHint": "Aperçu avant capacités et armure : la fiche du personnage fera foi.",
         "incomplete": "Étapes incomplètes :"
       }
+    },
+    "levelup": {
+      "title": "Passage de niveau : {name}",
+      "open": "Passer au niveau suivant",
+      "reset": "Recommencer",
+      "resetTooltip": "Effacer tous les choix",
+      "confirm": "Passer au niveau {level}",
+      "rail": "Niveau {from} → {to}",
+      "steps": {
+        "capacites": "Capacités",
+        "recapitulatif": "Récapitulatif"
+      },
+      "budget": "{remaining} point(s) de capacité à dépenser sur {total}",
+      "budgetDone": "Tous les points sont dépensés",
+      "budgetLabel": "Points de capacité",
+      "intro": "Cliquez un rang pour choisir la capacité ; les rangs qui lui manquent sont choisis avec elle. Un second clic la retire.",
+      "orientation": {
+        "button": "Changer d'orientation",
+        "stop": "Terminer le changement d'orientation",
+        "hint": "Cliquez une capacité acquise pour l'oublier et récupérer ses points : {quota} au plus à ce niveau, en partant du rang le plus haut de la voie."
+      },
+      "start": {
+        "title": "Capacités de départ",
+        "hint": "Indiquez les deux capacités de rang 1 acquises au niveau 1. Elles ne peuvent pas être oubliées, et ouvrent l'historique du personnage.",
+        "missing": "Les capacités de départ n'ont pas été indiquées : le niveau 1 manquera à l'historique."
+      },
+      "orphan": {
+        "title": "Point orphelin",
+        "hint": "Plus aucune capacité ne peut être achetée avec le point restant. Il s'échange contre :",
+        "fortune": "1 point de chance",
+        "recovery": "1 dé de récupération",
+        "hp": "2 points de vigueur",
+        "mana": "2 points de mana"
+      },
+      "openings": {
+        "title": "Second profil et voie de prestige",
+        "profile": "Second profil",
+        "prestige": "Voie de prestige",
+        "none": "Aucun choix",
+        "hint": "Avec l'accord du MJ. Vous pouvez aussi déposer ici un profil ou une voie de prestige."
+      },
+      "families": {
+        "generique": "Voies génériques",
+        "autre": "Autres voies",
+        "deposee": "Voie déposée"
+      },
+      "groups": {
+        "people": "Peuple",
+        "prestige": "Prestige",
+        "other": "Autres voies"
+      },
+      "states": {
+        "learned": "Acquise",
+        "picked": "Choisie à ce niveau",
+        "forgotten": "Oubliée à ce niveau",
+        "forgettable": "Peut être oubliée",
+        "available": "Disponible",
+        "locked": "Hors d'atteinte"
+      },
+      "reasons": {
+        "held": "Déjà acquise",
+        "magePath": "La Voie du mage remplace la voie de peuple",
+        "level": "Niveau {level} requis",
+        "forgotten": "Oubliée à ce niveau",
+        "maxPaths": "{max} voies au plus, hors voie de peuple",
+        "mainProfileFull": "Les cinq voies du profil principal sont ouvertes : pas de profil hybride",
+        "previous": "Rang {rank} d'abord",
+        "points": "Il manque {points} point(s)",
+        "unknown": "Introuvable",
+        "notHeld": "Non acquise",
+        "automatic": "Acquise d'office : ne peut pas être oubliée",
+        "startUnknown": "Indiquez d'abord les capacités de départ",
+        "start": "Capacité de départ : ne peut pas être oubliée",
+        "above": "Oubliez d'abord le rang {rank}",
+        "quota": "{quota} oubli(s) au plus à ce niveau"
+      },
+      "detail": {
+        "empty": "Cliquez une capacité pour lire sa description.",
+        "cost": "{cost} point(s)",
+        "total": "{total} points avec les rangs précédents",
+        "staged": "ajoutée à ce niveau"
+      },
+      "gains": {
+        "title": "Ce que le niveau apporte",
+        "hp": "Points de vigueur",
+        "melee": "Attaque au contact",
+        "ranged": "Attaque à distance",
+        "magic": "Attaque magique",
+        "mana": "Points de mana",
+        "die": "Dé évolutif",
+        "fortune": "Points de chance",
+        "recovery": "Dés de récupération",
+        "hint": "Aperçu sans les effets propres aux capacités choisies : la fiche du personnage fera foi.",
+        "hybrid": "Profil hybride : les PV sont la moyenne des familles des capacités choisies.",
+        "half": "Un demi-PV est mis de côté pour le prochain niveau."
+      },
+      "summary": {
+        "learned": "Capacités acquises",
+        "forgotten": "Capacités oubliées",
+        "none": "Aucune capacité choisie",
+        "profile": "Second profil",
+        "prestige": "Voie de prestige",
+        "orphan": "Point orphelin",
+        "linked": "À compléter sur la fiche : {names} demande de choisir une autre capacité."
+      },
+      "unspentTitle": "Points non dépensés",
+      "unspentContent": "Il reste {points} point(s) de capacité. Le livre demande de les dépenser à chaque niveau (p. 39). Passer au niveau suivant quand même ?",
+      "failedTitle": "Passage de niveau interrompu",
+      "failedContent": "Une erreur est survenue (détail dans la console). Ce qui a été fait sur la fiche :",
+      "failedNothing": "Rien n'a été modifié.",
+      "log": {
+        "profile": "Profil ajouté : {name}",
+        "prestige": "Voie de prestige ajoutée : {name}",
+        "level": "Niveau {level} atteint",
+        "learned": "Capacité acquise : {name}",
+        "forgotten": "Capacité oubliée : {name}"
+      },
+      "done": "{name} passe au niveau {level}.",
+      "draftOutdated": "La fiche a changé depuis les choix laissés en plan : ils ont été effacés.",
+      "sheetChanged": "La fiche a changé entre-temps : vérifiez vos choix.",
+      "notOwner": "Seuls le propriétaire du personnage et le MJ peuvent le faire changer de niveau.",
+      "noProfile": "Ce personnage n'a pas de profil : ajoutez-en un sur sa fiche.",
+      "drop": {
+        "twoProfiles": "Ce personnage a déjà deux profils.",
+        "sameProfile": "Ce personnage a déjà ce profil.",
+        "prestigeLevel": "Une voie de prestige s'ouvre à partir du niveau 5.",
+        "onePrestige": "Ce personnage a déjà une voie de prestige.",
+        "unsupported": "Déposez un profil ou une voie de prestige."
+      },
+      "card": {
+        "title": "Passage au niveau {level}",
+        "hp": "+{hp} PV"
+      },
+      "history": {
+        "title": "Historique des niveaux : {name}",
+        "open": "Historique des niveaux",
+        "gmOnly": "L'historique des niveaux est réservé au MJ.",
+        "level": "Niveau {level}",
+        "missing": "Non enregistré : niveau gagné sans l'assistant.",
+        "reconstructed": "Renseigné après coup",
+        "by": "{date}, par {user}",
+        "start": "départ",
+        "hp": "PV max : {before} → {after}",
+        "unspent": "{points} point(s) non dépensé(s)"
+      }
     }
   }
 }

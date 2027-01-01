@@ -1,0 +1,21 @@
+{{! Pied du passage de niveau : points restants et navigation. }}
+<footer class="creation-footer">
+  <div class="step-state" aria-live="polite">
+    {{#if budget.remaining}}
+      <span class="todo"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "COFBASE.levelup.budget" remaining=budget.remaining total=budget.total}}</span>
+    {{else}}
+      <span class="ok"><i class="fa-solid fa-check" inert></i> {{localize "COFBASE.levelup.budgetDone"}}</span>
+    {{/if}}
+  </div>
+  <div class="controls">
+    <button type="button" class="reset" data-action="reset" data-tooltip="{{localize 'COFBASE.levelup.resetTooltip'}}">
+      <i class="fa-solid fa-rotate-left" inert></i> {{localize "COFBASE.levelup.reset"}}
+    </button>
+    {{#if isLastStep}}
+      <button type="button" data-action="goToStep" data-step="0"><i class="fa-solid fa-chevron-left" inert></i> {{localize "COFBASE.creation.previous"}}</button>
+      <button type="button" class="create" data-action="confirm"><i class="fa-solid fa-arrow-up" inert></i> {{localize "COFBASE.levelup.confirm" level=nextLevel}}</button>
+    {{else}}
+      <button type="button" class="next" data-action="goToStep" data-step="1">{{localize "COFBASE.creation.next"}} <i class="fa-solid fa-chevron-right" inert></i></button>
+    {{/if}}
+  </div>
+</footer>

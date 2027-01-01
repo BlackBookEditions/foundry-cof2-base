@@ -1,0 +1,15 @@
+<section class="cof-levelup-card">
+  <h3>{{actor.name}}</h3>
+  <p>{{localize "COFBASE.levelup.card.title" level=entry.level}} · {{localize "COFBASE.levelup.card.hp" hp=hpGain}}</p>
+  {{#if entry.addedProfile}}<p>{{localize "COFBASE.levelup.summary.profile"}} : <strong>{{entry.addedProfile.name}}</strong></p>{{/if}}
+  {{#if entry.addedPrestige}}<p>{{localize "COFBASE.levelup.summary.prestige"}} : <strong>{{entry.addedPrestige.name}}</strong></p>{{/if}}
+  {{#if entry.learned.length}}
+    <h4>{{localize "COFBASE.levelup.summary.learned"}}</h4>
+    <ul>{{#each entry.learned as |capacity|}}<li><strong>{{capacity.name}}</strong> ({{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}})</li>{{/each}}</ul>
+  {{/if}}
+  {{#if entry.forgotten.length}}
+    <h4>{{localize "COFBASE.levelup.summary.forgotten"}}</h4>
+    <ul>{{#each entry.forgotten as |capacity|}}<li><strong>{{capacity.name}}</strong> ({{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}})</li>{{/each}}</ul>
+  {{/if}}
+  {{#if orphan}}<p>{{localize "COFBASE.levelup.summary.orphan"}} : {{localize orphan}}</p>{{/if}}
+</section>

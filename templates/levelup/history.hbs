@@ -1,0 +1,37 @@
+{{! L'historique des niveaux, du plus récent au premier. }}
+<section class="creation-step level-history">
+  <ol class="levels">
+    {{#each levels as |row|}}
+      <li class="level-row {{#unless row.entry}}missing{{/unless}}">
+        <span class="level-badge" aria-hidden="true">{{row.level}}</span>
+        <div class="level-content">
+          <h3>{{localize "COFBASE.levelup.history.level" level=row.level}}</h3>
+          {{#if row.entry}}
+            <p class="hint">{{#if row.entry.reconstructed}}{{localize "COFBASE.levelup.history.reconstructed"}}{{else}}{{localize "COFBASE.levelup.history.by" date=row.date user=row.entry.user}}{{/if}}</p>
+            {{#if row.entry.profile}}<p>{{row.entry.profile.name}}{{#if row.entry.people}} · {{row.entry.people.name}}{{/if}}</p>{{/if}}
+            {{#if row.entry.addedProfile}}<p>{{localize "COFBASE.levelup.summary.profile"}} : <strong>{{row.entry.addedProfile.name}}</strong></p>{{/if}}
+            {{#if row.entry.addedPrestige}}<p>{{localize "COFBASE.levelup.summary.prestige"}} : <strong>{{row.entry.addedPrestige.name}}</strong></p>{{/if}}
+            <ul class="capacity-list">
+              {{#each row.entry.learned as |capacity|}}
+                <li><img src="{{capacity.img}}" alt="" /><span><strong>{{capacity.name}}{{#if capacity.spell}}*{{/if}}</strong>{{#if capacity.start}} <span class="hint">({{localize "COFBASE.levelup.history.start"}})</span>{{/if}}<br />{{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}}</span></li>
+              {{/each}}
+            </ul>
+            {{#if row.entry.forgotten.length}}
+              <h4>{{localize "COFBASE.levelup.summary.forgotten"}}</h4>
+              <ul class="capacity-list forgotten">
+                {{#each row.entry.forgotten as |capacity|}}
+                  <li><img src="{{capacity.img}}" alt="" /><span><strong>{{capacity.name}}</strong><br />{{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}}</span></li>
+                {{/each}}
+              </ul>
+            {{/if}}
+            {{#if row.orphan}}<p>{{localize "COFBASE.levelup.summary.orphan"}} : {{localize row.orphan}}</p>{{/if}}
+            {{#if row.entry.unspent}}<p class="warning">{{localize "COFBASE.levelup.history.unspent" points=row.entry.unspent}}</p>{{/if}}
+            {{#if row.entry.hp}}<p class="hint">{{localize "COFBASE.levelup.history.hp" before=row.entry.hp.before after=row.entry.hp.after}}</p>{{/if}}
+          {{else}}
+            <p class="hint">{{localize "COFBASE.levelup.history.missing"}}</p>
+          {{/if}}
+        </div>
+      </li>
+    {{/each}}
+  </ol>
+</section>
