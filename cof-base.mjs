@@ -176,18 +176,97 @@ Hooks.once("init", () => {
     )
   }
 
-  // Manœuvres de combat (p. 217-218) : le système fournit le test opposé (COActor#rollManeuver), ce module la liste et ses modificateurs.
-  // `size` : la différence de taille compte (astérisque du livre).
+  // Manœuvres de combat (p. 217-218) : le système fournit la fenêtre, le test opposé et la pose des effets, ce module la liste et ses règles.
+  // `size` : la différence de taille compte (astérisque du livre). Le format est décrit par le type Maneuver de co2, dans module/helpers/maneuvers.mjs.
   if (game.system.CONST.maneuvers?.length === 0) {
+    // État posé par Désarmer : un simple rappel, l'arme reste équipée
+    CONFIG.statusEffects.push({
+      id: "disarmed",
+      name: "COFBASE.customStatus.disarmed",
+      img: "icons/svg/sword.svg",
+      description: "COFBASE.customStatus.disarmedDescription",
+    })
+
+    const attackPenalty = ["melee", "ranged", "magic"].map((target) => ({ subtype: "combat", target, value: -5 }))
     game.system.CONST.maneuvers.push(
-      { id: "distract", label: "COFBASE.maneuver.distract", img: "systems/co2/ui/effects/surprised.webp", ability: "cha" },
-      { id: "hinder", label: "COFBASE.maneuver.hinder", img: "systems/co2/ui/effects/slow.webp" },
-      { id: "push", label: "COFBASE.maneuver.push", img: "icons/svg/thrust.svg", size: true },
-      { id: "grapple", label: "COFBASE.maneuver.grapple", img: "systems/co2/ui/effects/immobilized.webp", modifier: -5, size: true },
-      { id: "disarm", label: "COFBASE.maneuver.disarm", img: "icons/svg/sword.svg", modifier: -5, size: true },
-      { id: "blind", label: "COFBASE.maneuver.blind", img: "icons/svg/blind.svg", modifier: -5 },
-      { id: "overturn", label: "COFBASE.maneuver.overturn", img: "systems/co2/ui/effects/upsidedown.webp", modifier: -5, quadrupedModifier: -10, size: true },
-      { id: "stun", label: "COFBASE.maneuver.stun", img: "icons/svg/daze.svg", modifier: -10, size: true },
+      {
+        id: "distract",
+        label: "COFBASE.maneuver.distract",
+        description: "COFBASE.maneuver.distractDescription",
+        img: "systems/co2/ui/effects/surprised.webp",
+        ability: "cha",
+        effect: {
+          modifiers: [
+            { subtype: "skill", target: "per", value: -10 },
+            { subtype: "combat", target: "def", value: -5 },
+          ],
+        },
+      },
+      {
+        id: "hinder",
+        label: "COFBASE.maneuver.hinder",
+        description: "COFBASE.maneuver.hinderDescription",
+        img: "systems/co2/ui/effects/slow.webp",
+        choices: [
+          { id: "slowed", label: "COFBASE.maneuver.hinderSlowed", statuses: ["slowed"] },
+          { id: "attack", label: "COFBASE.maneuver.hinderAttack", modifiers: attackPenalty },
+        ],
+      },
+      {
+        id: "push",
+        label: "COFBASE.maneuver.push",
+        description: "COFBASE.maneuver.pushDescription",
+        img: "icons/svg/thrust.svg",
+        size: true,
+        push: { ability: "for", bonus: 3 },
+      },
+      {
+        id: "grapple",
+        label: "COFBASE.maneuver.grapple",
+        description: "COFBASE.maneuver.grappleDescription",
+        img: "systems/co2/ui/effects/immobilized.webp",
+        modifier: -5,
+        size: true,
+        effect: { statuses: ["immobilized"], endLabel: "COFBASE.maneuver.release", endBy: "attacker" },
+        hold: { ability: "for" },
+      },
+      {
+        id: "disarm",
+        label: "COFBASE.maneuver.disarm",
+        description: "COFBASE.maneuver.disarmDescription",
+        img: "icons/svg/sword.svg",
+        modifier: -5,
+        size: true,
+        effect: { statuses: ["disarmed"], lasting: true, endLabel: "COFBASE.maneuver.pickUp" },
+      },
+      {
+        id: "blind",
+        label: "COFBASE.maneuver.blind",
+        description: "COFBASE.maneuver.blindDescription",
+        img: "icons/svg/blind.svg",
+        modifier: -5,
+        effect: { statuses: ["blind"] },
+      },
+      {
+        id: "overturn",
+        label: "COFBASE.maneuver.overturn",
+        description: "COFBASE.maneuver.overturnDescription",
+        img: "systems/co2/ui/effects/upsidedown.webp",
+        modifier: -5,
+        quadrupedModifier: -10,
+        size: true,
+        effect: { statuses: ["overturned"], lasting: true, endLabel: "COFBASE.maneuver.standUp" },
+      },
+      {
+        id: "stun",
+        label: "COFBASE.maneuver.stun",
+        description: "COFBASE.maneuver.stunDescription",
+        img: "icons/svg/daze.svg",
+        modifier: -10,
+        size: true,
+        effect: { statuses: ["stun"] },
+        knockout: { ability: "con", difficulty: 10, bludgeoningDifficulty: 15 },
+      },
     )
   }
 
