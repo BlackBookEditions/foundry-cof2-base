@@ -759,6 +759,7 @@
   </ul>
   <p class="alinea">
     Les valeurs chiffrées apparaissent seulement si l’Objet appartient à un Acteur. Les bonus aux Dommages ajoutés au moment du jet n’y figurent pas.
+    Si l’action utilise l’arme équipée et que plusieurs armes conviennent, ce qui dépend du choix de l’arme n’est pas affiché non plus (voir @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#arme-equipee]{Arme équipée}).
   </p>
 
   <p class="alinea">Il existe 6 types de Résolutions : Attaque, Attaque Automatique, Soin, Effet (bonus / malus), Consommable et Sauvegarde.</p>
@@ -1090,8 +1091,14 @@
   </ul>
   <h4>Type des dommages principaux</h4>
   <p class="alinea">
-    La liste à côté de la formule des dommages définit leur type. Laissez "<span class="gras">Hériter de l'objet / Aucun</span>" pour reprendre le type de l’arme. Si l’Objet n’en a pas
-    non plus, les Dommages n’ont pas de type : les défenses liées à un type ne s’appliquent pas.
+    La liste à côté de la formule des dommages définit leur type. Laissez "<span class="gras">Hériter de l'objet / Aucun</span>" pour reprendre le type de l’arme. C’est aussi le
+    réglage à garder pour une Capacité qui utilise @arme.dmg : elle prend le type et les propriétés de l’@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#arme-equipee]{arme équipée}. Si aucun type n’est trouvé, les Dommages n’ont pas de
+    type : les défenses liées à un type ne s’appliquent pas.
+  </p>
+  <p class="alinea">
+    Les Capacités du Livre des Règles ont déjà leur type, sauf celles dont le joueur choisit l’élément : Arme élémentaire, Aura élémentaire, Élément puissant, Flèche élémentaire, Sort
+    illusoire et Souffle du dragon. <span class="gras">Choisissez alors le type vous-même</span> sur la Capacité du Personnage, dans la Résolution ou dans le Modificateur selon le cas. La Rune de garde est
+    réglée sur le feu : changez son type si un autre élément est choisi.
   </p>
   <h4>Composantes des dommages additionnels</h4>
   <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resolution_composantes.webp"></div>
@@ -1365,11 +1372,11 @@
       </tr>
       <tr>
         <td class="variable">@arme.skill</td>
-        <td>La valeur d'Attaque de l’arme équipée par le Personnage.</td>
+        <td>La valeur d'Attaque de l’@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#arme-equipee]{arme équipée} par le Personnage.</td>
       </tr>
       <tr>
         <td class="variable">@arme.dmg</td>
-        <td>Formule de Dommages de l’arme équipée par le Personnage. Depuis la version 3.1.0 du système, les Dommages ont aussi le type et les propriétés de cette arme, et une fenêtre demande laquelle utiliser si plusieurs armes équipées conviennent.</td>
+        <td>Formule de Dommages de l’@UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#arme-equipee]{arme équipée} par le Personnage, avec son type et ses propriétés. Pour multiplier ou diviser ces Dommages, mettez la variable entre parenthèses : (@arme.dmg) * 2.</td>
       </tr>
       <tr class="tableau-entete">
         <td colspan="2">Les Variables des Cibles</td>
@@ -1437,6 +1444,39 @@
       </p>
     </li>
   </ul>
+
+  <h4>Arme équipée</h4>
+  <p class="alinea">
+    Une Capacité qui contient <span class="gras">@arme.skill</span> ou <span class="gras">@arme.dmg</span> utilise l’arme équipée par le Personnage. Le type de l’Action détermine les armes qui conviennent :
+  </p>
+  <ul>
+    <li><span class="gras">Action de contact :</span> les armes de contact. Si aucune n’est équipée, l’attaque se fait à mains nues (1d3, Dommages contondants).</li>
+    <li>
+      <span class="gras">Action à distance :</span> les armes à distance. Si aucune n’est équipée, l’action ne part pas et un message l’indique. Rien n’est dépensé.
+    </li>
+    <li><span class="gras">Autres types d’Action :</span> toutes les armes équipées.</li>
+  </ul>
+  <p class="alinea">
+    Une arme qui possède les deux attaques, comme la lance, utilise celle qui correspond à l’Action.
+  </p>
+  <p class="alinea">
+    <span class="gras">Si plusieurs armes conviennent, une fenêtre demande laquelle utiliser</span> au lancement de l’action. Elle ne s’affiche pas si les armes donnent le même jet, deux dagues identiques par exemple.
+    Fermez-la pour annuler l’action sans dépenser d’utilisation ni de mana.
+  </p>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_choix_arme.webp"></div>
+  <p class="alinea">
+    Les Dommages ont le type et les propriétés de l’arme choisie : avec une épée longue magique, une Attaque puissante inflige des Dommages tranchants et magiques. Un type choisi sur la Capacité reste
+    prioritaire. <span class="gras italique">Attention</span> : les Dommages d’un @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.a0cY3q3XV4o8Y13V#effet-supplementaire]{Effet Supplémentaire} prennent le type de l’arme, mais pas ses propriétés.
+  </p>
+  <ul class="exemple">
+    <p class="alinea"><span class="gras">Exemple : un Personnage équipé d’une épée longue, d’une dague et d’une pétoire</span></p>
+    <li>Attaque puissante (contact) : la fenêtre propose l’épée longue et la dague.</li>
+    <li>Tireur d’élite (à distance) : le jet part directement avec la pétoire.</li>
+  </ul>
+  <p class="alinea">
+    Tant que l’arme n’est pas choisie, l’info-bulle de l’action indique "DM de l’arme", sans valeur ni type :
+  </p>
+  <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_action_resume_armes.webp"></div>
 
   <h4>Personnage versus Rencontre</h4>
   <p class="alinea">

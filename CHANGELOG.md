@@ -1,3 +1,9 @@
+# 3.1.1
+
+## Améliorations
+
+- Guide du système mis à jour pour la 3.1 : capacités qui utilisent l’arme équipée (choix de l’arme, type et propriétés des DM, arme à distance nécessaire), type des DM des capacités du livre et éléments au choix du joueur, multiplication ou division de `@arme.dmg`, résumé d’une action. Deux captures ajoutées.
+
 # 3.1.0
 
 ## Améliorations
