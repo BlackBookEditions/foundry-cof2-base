@@ -192,6 +192,7 @@ Hooks.once("init", () => {
       {
         id: "distract",
         label: "COFBASE.maneuver.distract",
+        effectLabel: "COFBASE.maneuver.distractEffect",
         description: "COFBASE.maneuver.distractDescription",
         img: "systems/co2/ui/effects/surprised.webp",
         ability: "cha",
@@ -205,6 +206,7 @@ Hooks.once("init", () => {
       {
         id: "hinder",
         label: "COFBASE.maneuver.hinder",
+        effectLabel: "COFBASE.maneuver.hinderEffect",
         description: "COFBASE.maneuver.hinderDescription",
         img: "systems/co2/ui/effects/slow.webp",
         choices: [
@@ -215,6 +217,7 @@ Hooks.once("init", () => {
       {
         id: "push",
         label: "COFBASE.maneuver.push",
+        effectLabel: "COFBASE.maneuver.pushEffect",
         description: "COFBASE.maneuver.pushDescription",
         img: "icons/svg/thrust.svg",
         size: true,
@@ -223,8 +226,9 @@ Hooks.once("init", () => {
       {
         id: "grapple",
         label: "COFBASE.maneuver.grapple",
+        effectLabel: "COFBASE.maneuver.grappleEffect",
         description: "COFBASE.maneuver.grappleDescription",
-        img: "systems/co2/ui/effects/immobilized.webp",
+        img: "icons/svg/net.svg",
         modifier: -5,
         size: true,
         effect: { statuses: ["immobilized"], endLabel: "COFBASE.maneuver.release", endBy: "attacker" },
@@ -233,6 +237,7 @@ Hooks.once("init", () => {
       {
         id: "disarm",
         label: "COFBASE.maneuver.disarm",
+        effectLabel: "COFBASE.maneuver.disarmEffect",
         description: "COFBASE.maneuver.disarmDescription",
         img: "icons/svg/sword.svg",
         modifier: -5,
@@ -242,6 +247,7 @@ Hooks.once("init", () => {
       {
         id: "blind",
         label: "COFBASE.maneuver.blind",
+        effectLabel: "COFBASE.maneuver.blindEffect",
         description: "COFBASE.maneuver.blindDescription",
         img: "icons/svg/blind.svg",
         modifier: -5,
@@ -250,6 +256,7 @@ Hooks.once("init", () => {
       {
         id: "overturn",
         label: "COFBASE.maneuver.overturn",
+        effectLabel: "COFBASE.maneuver.overturnEffect",
         description: "COFBASE.maneuver.overturnDescription",
         img: "systems/co2/ui/effects/upsidedown.webp",
         modifier: -5,
@@ -260,6 +267,7 @@ Hooks.once("init", () => {
       {
         id: "stun",
         label: "COFBASE.maneuver.stun",
+        effectLabel: "COFBASE.maneuver.stunEffect",
         description: "COFBASE.maneuver.stunDescription",
         img: "icons/svg/daze.svg",
         modifier: -10,
