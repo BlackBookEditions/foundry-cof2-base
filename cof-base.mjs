@@ -176,6 +176,21 @@ Hooks.once("init", () => {
     )
   }
 
+  // Manœuvres de combat (p. 217-218) : le système fournit le test opposé (COActor#rollManeuver), ce module la liste et ses modificateurs.
+  // `size` : la différence de taille compte (astérisque du livre).
+  if (game.system.CONST.maneuvers?.length === 0) {
+    game.system.CONST.maneuvers.push(
+      { id: "distract", label: "COFBASE.maneuver.distract", img: "systems/co2/ui/effects/surprised.webp", ability: "cha" },
+      { id: "hinder", label: "COFBASE.maneuver.hinder", img: "systems/co2/ui/effects/slow.webp" },
+      { id: "push", label: "COFBASE.maneuver.push", img: "icons/svg/thrust.svg", size: true },
+      { id: "grapple", label: "COFBASE.maneuver.grapple", img: "systems/co2/ui/effects/immobilized.webp", modifier: -5, size: true },
+      { id: "disarm", label: "COFBASE.maneuver.disarm", img: "icons/svg/sword.svg", modifier: -5, size: true },
+      { id: "blind", label: "COFBASE.maneuver.blind", img: "icons/svg/blind.svg", modifier: -5 },
+      { id: "overturn", label: "COFBASE.maneuver.overturn", img: "systems/co2/ui/effects/upsidedown.webp", modifier: -5, quadrupedModifier: -10, size: true },
+      { id: "stun", label: "COFBASE.maneuver.stun", img: "icons/svg/daze.svg", modifier: -10, size: true },
+    )
+  }
+
   // Récupération rapide et complète : règles propres à COF2, absentes de COC2 et de CTH, donc portées par ce module. 
   // La mécanique reste dans le système (CharacterData#useRecovery), qui manipule des champs du modèle, recharge les capacités et émet les hooks co2.preUseRecovery / co2.postUseRecovery.
   // Seul le déclencheur est ici : les deux boutons de la barre d'outils des fiches.

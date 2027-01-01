@@ -1,3 +1,10 @@
+# 3.2.0
+
+## Améliorations
+
+- Manœuvres de combat (p. 217-218) : Distraire, Gêner, Repousser, Bloquer, Désarmer, Aveugler, Renverser et Étourdir, avec leurs modificateurs. Nécessite le système co2 3.2.0.
+- Capacité Manoeuvre du guerrier : son dé bonus s'applique automatiquement aux manœuvres (compendium et prétiré Isildenn d'Alistaïr). Les personnages existants doivent reprendre la capacité depuis le compendium.
+
 # 3.1.1
 
 ## Améliorations

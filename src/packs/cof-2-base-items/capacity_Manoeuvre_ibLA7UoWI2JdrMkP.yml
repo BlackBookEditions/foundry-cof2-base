@@ -8,8 +8,8 @@ system:
     <p>Le guerrier obtient un dé bonus lorsqu’il exécute une manoeuvre en
     combat.</p>
   inGame: >-
-    <p>Pas d'effets automatiques. Lors d'un test de manoeuvre, le joueur doit
-    penser à sélectionner la case "dé bonus"</p>
+    <p>Le dé bonus s'applique automatiquement aux manœuvres de combat dès que la
+    capacité est apprise.</p>
   source: ''
   origin: Livre des règles p88
   slug: manoeuvre
@@ -24,7 +24,30 @@ system:
     spell: false
     chargeable: false
   path: null
-  actions: []
+  actions:
+    - source: Compendium.cof2-base.cof-2-base-items.Item.ibLA7UoWI2JdrMkP
+      indice: 0
+      label: ''
+      chatFlavor: ''
+      img: icons/svg/d20-highlight.svg
+      type: buff
+      properties:
+        visible: false
+        enabled: false
+        activable: false
+        temporary: false
+        noManaCost: false
+      conditions:
+        - predicate: isLearned
+      modifiers:
+        - type: capacity
+          source: Compendium.cof2-base.cof-2-base-items.Item.ibLA7UoWI2JdrMkP
+          subtype: bonusDice
+          target: maneuver
+          value: '0'
+          apply: self
+          additionalInfos: ''
+      resolvers: []
   cost: -1
   rank: 2
 effects: []
