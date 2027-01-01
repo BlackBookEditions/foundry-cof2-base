@@ -4,8 +4,10 @@
 
 - Manœuvres de combat (p. 217-218) : Distraire, Gêner, Repousser, Bloquer, Désarmer, Aveugler, Renverser et Étourdir, avec leurs modificateurs et leurs effets. Elles se lancent depuis la fiche, le token ou une macro. Nécessite le système co2 3.2.0.
 - Nouvel état « Désarmé », posé par la manœuvre Désarmer.
+- Nouveaux états « Gêné » (-5 en attaque), « Distrait » (-5 en DEF, -10 aux tests de PER) et « Acculé », posés par les manœuvres Gêner, Distraire et Repousser. Le MJ peut poser Gêné et Distrait à la main, avec leur malus. Celui d'Acculé dépend de la FOR de l'attaquant : seule la manœuvre l'applique.
 - Capacité Manoeuvre du guerrier : son dé bonus s'applique automatiquement aux manœuvres (compendium et prétiré Isildenn d'Alistaïr). Les personnages existants doivent reprendre la capacité depuis le compendium.
-- Guide du système : section sur les manœuvres de combat.
+- Rencontres : le label « attaque contact », saisi sur l'attaque de dix adversaires, est retiré, comme pour la plupart des autres (Chasseur ailé, Chimère, Chimère draconique, Écuyer, Être féerique, Gobelin de base, Rhinocéros, Sanglier, Scorpion ou araignée, Skrambler).
+- Guide du système : section sur les manœuvres de combat, fenêtre du jet opposé (bonus, malus, Maj + clic), dés visibles au survol des résultats. Quatre captures ajoutées, quatre mises à jour.
 
 # 3.1.1
 

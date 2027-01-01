@@ -187,7 +187,32 @@ Hooks.once("init", () => {
       description: "COFBASE.customStatus.disarmedDescription",
     })
 
-    const attackPenalty = ["melee", "ranged", "magic"].map((target) => ({ subtype: "combat", target, value: -5 }))
+    // Gêné et Distrait portent leur malus : le MJ peut aussi les poser à la main.
+    // Le malus d'Acculé dépend de la FOR de l'attaquant : il est porté par l'effet de la manœuvre, l'état n'est qu'un rappel.
+    CONFIG.statusEffects.push(
+      {
+        id: "hindered",
+        name: "COFBASE.customStatus.hindered",
+        img: "icons/svg/trap.svg",
+        changes: ["melee", "ranged", "magic"].map((target) => ({ key: `system.combat.${target}.bonuses.effects`, mode: 2, value: -5 })),
+        description: "COFBASE.customStatus.hinderedDescription",
+      },
+      {
+        id: "distracted",
+        name: "COFBASE.customStatus.distracted",
+        img: "icons/svg/sound.svg",
+        changes: [{ key: "system.combat.def.bonuses.effects", mode: 2, value: -5 }],
+        skillModifiers: [{ target: "per", value: -10 }],
+        description: "COFBASE.customStatus.distractedDescription",
+      },
+      {
+        id: "cornered",
+        name: "COFBASE.customStatus.cornered",
+        img: "icons/svg/thrust.svg",
+        description: "COFBASE.customStatus.corneredDescription",
+      },
+    )
+
     game.system.CONST.maneuvers.push(
       {
         id: "distract",
@@ -196,12 +221,7 @@ Hooks.once("init", () => {
         description: "COFBASE.maneuver.distractDescription",
         img: "systems/co2/ui/effects/surprised.webp",
         ability: "cha",
-        effect: {
-          modifiers: [
-            { subtype: "skill", target: "per", value: -10 },
-            { subtype: "combat", target: "def", value: -5 },
-          ],
-        },
+        effect: { statuses: ["distracted"] },
       },
       {
         id: "hinder",
@@ -211,7 +231,7 @@ Hooks.once("init", () => {
         img: "systems/co2/ui/effects/slow.webp",
         choices: [
           { id: "slowed", label: "COFBASE.maneuver.hinderSlowed", statuses: ["slowed"] },
-          { id: "attack", label: "COFBASE.maneuver.hinderAttack", modifiers: attackPenalty },
+          { id: "attack", label: "COFBASE.maneuver.hinderAttack", statuses: ["hindered"] },
         ],
       },
       {
@@ -221,7 +241,7 @@ Hooks.once("init", () => {
         description: "COFBASE.maneuver.pushDescription",
         img: "icons/svg/thrust.svg",
         size: true,
-        push: { ability: "for", bonus: 3 },
+        push: { ability: "for", bonus: 3, statuses: ["cornered"] },
       },
       {
         id: "grapple",

@@ -315,6 +315,7 @@ pages:
               <p>
                 Si l’option est cochée, chaque protagoniste ajoute à son score d’initiative le résultat d’1d6 pour donner une part de hasard dans l’ordre du tour. Le d6 est dit «explosif»
                 car si le résultat du dé est un 6, le protagoniste ajoute 6 et relance le dé une nouvelle fois et ainsi de suite tant qu’il obtient 6 au dé.
+                Dans le tchat, un clic sur le message d’Initiative affiche le détail des dés.
               </p>
             </li>
           </ul>
@@ -656,8 +657,8 @@ pages:
           <ul>
             <li>
               <p>
-                <span class="gras">Caractéristique Supérieure/Héroïque :</span> un astérisque * apparait après le nom de la caractéristique lorsque celle-ci est Supérieure ou Héroïque.
-                Lors d’un Test de Compétence, l’option "Jet avec dé bonus" sera automatiquement sélectionnée pour les caractéristiques Supérieures.
+                <span class="gras">Caractéristique Supérieure/Héroïque :</span> un astérisque * apparait après le nom de la caractéristique lorsque celle-ci est Supérieure ou Héroïque,
+                ou lorsqu’une capacité lui donne un dé bonus. Lors d’un Test de Compétence, l’option "Jet avec dé bonus" sera alors automatiquement sélectionnée.
               </p>
             </li>
             <li>
@@ -5231,9 +5232,21 @@ pages:
             test opposé à un jet de Charisme), le résultat de l’action ne sera pas immédiat.
           </p>
           <p class="alinea">
-            <span class="gras">Un bouton "jet opposé" apparaîtra à la place de la Difficulté dans le Message du Chat</span>. En cliquant dessus, un jet sera effectué et le résultat de
-            l’action apparaîtra.
+            <span class="gras">Un bouton "jet opposé" apparaîtra à la place de la Difficulté dans le Message du Chat</span>. En cliquant dessus, une fenêtre
+            s’ouvre pour préparer le jet de la cible. Une fois le jet effectué, le résultat de l’action apparaîtra.
           </p>
+          <ul>
+            <li>
+              <span class="gras">La cible oppose une caractéristique</span> (@oppose.for, @oppose.cha…) : c’est la fenêtre habituelle du Test de Compétence.
+            </li>
+            <li>
+              <span class="gras">La cible oppose un score d’attaque</span> (@oppose.atc, @oppose.atd, @oppose.atm) : la fenêtre rappelle ce score et le bonus d’une éventuelle posture
+              défensive. Vous pouvez choisir un jet standard, avec dé bonus ou avec dé malus, et ajouter un bonus ou un malus (par exemple 2 ou -5). Le total est mis à jour en direct.
+              <span class="gras">Maj + clic sur "Jet opposé" lance le jet sans passer par cette fenêtre</span>.
+            </li>
+          </ul>
+          <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_jet_oppose_fenetre.webp"></div>
+          <p class="alinea">Si vous fermez la fenêtre sans valider, rien n’est lancé et le bouton reste disponible.</p>
           <p class="alinea">
             En cas <span class="gras">d’attaque multi-cibles avec jet en opposition</span>, un bouton "Jet opposé" apparaît pour chaque cible dans le Message du Chat. Chaque défenseur peut
             effectuer son propre jet en opposition indépendamment.
@@ -5279,6 +5292,8 @@ pages:
             Le nombre qui est affiché ensuite est le résultat total de l'attaque. Si une icône <i class="fa-regular fa-clover"></i> s'affiche après le résultat, cela signifie que
             l'attaquant peut utiliser un point de Chance pour ajouter +10 à son attaque.
           </p>
+          <p class="alinea">Au survol du résultat, une info-bulle montre les dés tirés et la formule. Avec un dé bonus ou malus, le dé gardé est encadré et le dé écarté est barré.</p>
+          <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_tchat_infobulle_des.webp"></div>
           <h5>La liste des cibles</h5>
           <p class="alinea">Ensuite, dans une section qui est dépliable, on trouve la liste de toutes les cibles de l'attaque.</p>
           <p class="alinea">
@@ -5297,6 +5312,7 @@ pages:
               <span class="gras">Jet en Opposition</span> : Si la Difficulté est sous forme de "@oppose.X" alors un bouton s'affiche dans le Message du tchat. Il est nommé "Jet opposé". En
               cliquant sur ce bouton, le jet opposé sera effectué comme expliqué plus haut dans la section
               @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#jet-en-opposition]{Jet en opposition}.
+              Le total de la cible s'affiche ensuite à côté de son nom : au survol, une info-bulle montre ses dés et sa formule.
             </li>
             <li>
               <span class="gras">L'affichage d'une icône <i class="fa-regular fa-clover"></i> </span>signifie que la cible peut utiliser un Point de Chance pour améliorer son résultat au
@@ -5322,9 +5338,10 @@ pages:
           </p>
 
           <h3>Fenêtre des Manœuvres</h3>
+          <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_manoeuvres_fenetre.webp"></div>
           <ul>
             <li><span class="gras">Cible :</span> ciblez un seul adversaire (touche T). La fenêtre suit vos changements de cible.</li>
-            <li><span class="gras">Manœuvre :</span> chaque tuile affiche son modificateur contre cette cible, et son effet au survol.</li>
+            <li><span class="gras">Manœuvre :</span> chaque tuile affiche son modificateur contre cette cible. Au survol, une info-bulle donne son effet et le détail du calcul.</li>
             <li>
               <span class="gras">Attaque utilisée :</span> au contact par défaut. Une attaque à distance ou magique, ou l’AGI au lieu de la FOR pour une action en finesse, demande l’accord
               du MJ.
@@ -5341,19 +5358,22 @@ pages:
           </p>
 
           <h3>Message et effets</h3>
+          <div class="image-guide"><img src="modules\cof2-base\assets\guide\cof2_manoeuvre_message.webp"></div>
           <p class="alinea">
-            La cible répond avec le bouton Jet opposé. En cas de réussite, le bouton Appliquer les effets pose l’effet sur la cible. Il est réservé au MJ, sauf si l’option
+            La cible répond avec le bouton @UUID[Compendium.cof2-base.cof-2-guide-du-systeme.JournalEntry.Cj2L7dqSXItRSNXi.JournalEntryPage.7BoZ8Un0GrShNPtF#jet-en-opposition]{Jet opposé}. En cas de réussite, le bouton Appliquer les effets pose l’effet sur la cible. Il est réservé au MJ, sauf si l’option
             « Autoriser les joueurs à modifier les cibles » est active. Selon la manœuvre, d’autres boutons apparaissent :
           </p>
           <ul>
-            <li><span class="gras">Bloquer :</span> Maintenir la prise, si le NC de la cible est inférieur au niveau de l’attaquant (test opposé de FOR, modifié par la taille), et Relâcher.</li>
+            <li><span class="gras">Bloquer :</span> Maintenir la prise, si le NC de la cible est inférieur au niveau de l’attaquant (test opposé de FOR, modifié par la taille), et Relâcher. Une fois la prise relâchée, les deux boutons disparaissent.</li>
             <li><span class="gras">Désarmer :</span> Ramasser son arme. L’état Désarmé est un rappel : l’arme n’est pas retirée des objets équipés.</li>
             <li><span class="gras">Renverser :</span> Se relever.</li>
             <li>
-              <span class="gras">Étourdir :</span> Test de Constitution, si la cible était surprise et de NC inférieur au niveau de l’attaquant. En cas d’échec, elle est assommée pendant 1d6
-              minutes.
+              <span class="gras">Étourdir :</span> si le niveau (ou NC) de la cible est inférieur à celui de l’attaquant, le message propose deux cases au MJ. Cochez Cible surprise si c’était le cas
+              (déjà coché si elle avait l’état Surpris). Arme contondante, pour une difficulté de 15 au lieu de 10, reprend le choix fait dans la fenêtre des manœuvres et peut être corrigé. Le bouton Appliquer les effets étourdit la cible et lui demande aussi un test
+              de Constitution. En cas d’échec, appliquez les effets de ce second message : elle est assommée pendant 1d6 minutes.
             </li>
             <li><span class="gras">Repousser :</span> le recul est indiqué sur le message, c’est à vous de déplacer les tokens. Seule une cible acculée subit un effet, en DEF.</li>
+            <li><span class="gras">Gêner et Distraire :</span> les états Gêné (-5 en attaque) et Distrait (-5 en DEF, -10 aux tests de PER) portent leur malus. Vous pouvez aussi les poser à la main depuis le token. Posé à la main, Acculé n’est qu’un rappel, sans malus.</li>
           </ul>
           <p class="alinea">
             Distraire : le -10 aux tests de PER est proposé parmi les bonus dans la fenêtre du jet de la cible, il faut le cocher.
@@ -5728,6 +5748,9 @@ pages:
             <li><span class="gras">stun</span> : Étourdi</li>
             <li><span class="gras">overturned</span> : Renversé</li>
             <li><span class="gras">disarmed</span> : Désarmé</li>
+            <li><span class="gras">hindered</span> : Gêné</li>
+            <li><span class="gras">distracted</span> : Distrait</li>
+            <li><span class="gras">cornered</span> : Acculé</li>
             <li><span class="gras">blind</span> : Aveuglé</li>
             <li><span class="gras">weakened</span> : Affaibli</li>
             <li><span class="gras">outOfBreath</span> : Essoufflé</li>
