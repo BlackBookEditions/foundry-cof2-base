@@ -1,0 +1,36 @@
+{{!
+  Rail de l'assistant : le personnage qui prend forme, puis les étapes, enchaînées comme les rangs
+  d'une voie. Les étapes franchies sont cochées et cliquables ; les suivantes restent inertes tant
+  qu'on ne les a pas atteintes.
+}}
+<nav class="creation-steps" aria-label="{{localize creationLabels.progress step=stepNumber count=stepCount done=completedCount}}">
+  {{#if rail}}
+    <div class="rail-identity">
+      <img src="{{rail.img}}" alt="" />
+      {{#if rail.name}}<span class="rail-name">{{rail.name}}</span>{{/if}}
+      {{#each rail.choices as |choice|}}<span class="rail-choice">{{choice}}</span>{{/each}}
+    </div>
+  {{/if}}
+  <ol class="step-list">
+    {{#each steps as |entry|}}
+      <li class="step {{#if entry.active}}active{{/if}} {{#if entry.complete}}complete{{/if}} {{#unless entry.reachable}}locked{{/unless}}">
+        {{#if entry.reachable}}
+          <button type="button" class="step-button" data-action="goToStep" data-step="{{entry.index}}" aria-label="{{localize entry.label}}" {{#if entry.active}}aria-current="step"{{/if}}>
+            <span class="step-badge">{{#if entry.complete}}<i class="fa-solid fa-check" inert></i>{{else}}{{entry.number}}{{/if}}</span>
+            <span class="step-label">{{localize entry.label}}</span>
+          </button>
+        {{else}}
+          <span class="step-button">
+            <span class="step-badge">{{entry.number}}</span>
+            <span class="step-label">{{localize entry.label}}</span>
+          </span>
+        {{/if}}
+      </li>
+    {{/each}}
+  </ol>
+  {{#if rail.abilities}}
+    <ul class="rail-abilities">
+      {{#each rail.abilities as |ability|}}<li><span>{{ability.short}}</span><strong>{{ability.value}}</strong></li>{{/each}}
+    </ul>
+  {{/if}}
+</nav>

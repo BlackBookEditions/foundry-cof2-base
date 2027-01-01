@@ -1,0 +1,20 @@
+{{! Ce qu'apporte un peuple : sous la liste (`links` : noms cliquables) et dans l'infobulle de chaque choix. }}
+<dl class="facts">
+  <dt>{{localize "COFBASE.creation.people.adjustments"}}</dt>
+  <dd>{{adjustments}}</dd>
+  {{#if path}}
+    <dt>{{localize "COFBASE.creation.people.path"}}</dt>
+    <dd>
+      {{#if links}}<a class="item-link" data-action="openItem" data-uuid="{{path.uuid}}" {{#if path.tooltip}}data-tooltip-html="{{path.tooltip}}" data-tooltip-class="cof-creation-tooltip"{{/if}}>{{path.name}}</a>{{else}}{{path.name}}{{/if}}
+      {{#if path.rank1}}({{localize "COFBASE.creation.rank1"}} : {{path.rank1.name}}){{/if}}
+    </dd>
+  {{/if}}
+  {{#with info as |info|}}
+    <dt>{{localize "COFBASE.creation.people.typical"}}</dt>
+    <dd>{{info.typical}}</dd>
+    <dt>{{localize "COFBASE.creation.people.age"}}</dt>
+    <dd>{{localize "COFBASE.creation.people.ageValue" start=info.startAge lifespan=info.lifespan}}</dd>
+    <dt>{{localize "COFBASE.creation.people.size"}}</dt>
+    <dd>{{info.height}} · {{info.weight}}</dd>
+  {{/with}}
+</dl>

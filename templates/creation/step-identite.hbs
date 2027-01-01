@@ -1,0 +1,71 @@
+{{! Étape 15 du livre : la touche finale. }}
+<section class="creation-step step-identite">
+  <div class="identity">
+    <button type="button" class="portrait" data-action="pickImage" data-tooltip="{{localize 'COFBASE.creation.identity.portrait'}}" aria-label="{{localize 'COFBASE.creation.identity.portrait'}}">
+      <img src="{{draft.img}}" alt="" />
+    </button>
+    <div class="fields">
+      <div class="form-group">
+        <label for="cof-creation-name">{{localize "COFBASE.creation.identity.name"}}</label>
+        <input id="cof-creation-name" type="text" name="name" value="{{draft.name}}" required />
+      </div>
+      <div class="form-group-row">
+        <div class="form-group">
+          <label for="cof-creation-age">{{localize "COFBASE.creation.identity.age"}}</label>
+          <input id="cof-creation-age" type="text" name="age" value="{{draft.age}}" placeholder="{{peopleInfo.startAge}}" />
+        </div>
+        <div class="form-group">
+          <label for="cof-creation-height">{{localize "COFBASE.creation.identity.height"}}</label>
+          <input id="cof-creation-height" type="text" name="height" value="{{draft.height}}" placeholder="{{peopleInfo.height}}" />
+        </div>
+        <div class="form-group">
+          <label for="cof-creation-weight">{{localize "COFBASE.creation.identity.weight"}}</label>
+          <input id="cof-creation-weight" type="text" name="weight" value="{{draft.weight}}" placeholder="{{peopleInfo.weight}}" />
+        </div>
+      </div>
+      {{#if peopleInfo}}<p class="hint">{{localize "COFBASE.creation.people.ageValue" start=peopleInfo.startAge lifespan=peopleInfo.lifespan}}</p>{{/if}}
+    </div>
+  </div>
+
+  <div class="form-group stacked">
+    <label for="cof-creation-appearance">{{localize "COFBASE.creation.identity.appearance"}}</label>
+    <textarea id="cof-creation-appearance" name="appearance" rows="3" placeholder="{{localize 'COFBASE.creation.identity.appearanceHint'}}">{{draft.appearance}}</textarea>
+  </div>
+
+  <h3>{{localize "COFBASE.creation.identity.traits"}}</h3>
+  <p class="hint">{{localize "COFBASE.creation.identity.traitsHint"}}</p>
+  {{#each finalTouchFields as |entry|}}
+    <div class="form-group roll-field">
+      <label for="cof-creation-{{entry.field}}">{{localize entry.label}}</label>
+      <input id="cof-creation-{{entry.field}}" type="text" name="{{entry.field}}" value="{{entry.value}}" />
+      <button type="button" class="icon" data-action="rollTable" data-field="{{entry.field}}" data-tooltip="{{localize 'COFBASE.creation.identity.rollTable'}}" aria-label="{{localize 'COFBASE.creation.identity.rollTable'}}">
+        <i class="fa-solid fa-dice-d20" inert></i>
+      </button>
+    </div>
+  {{/each}}
+
+  <div class="form-group stacked">
+    <label for="cof-creation-history">{{localize "COFBASE.creation.identity.history"}}</label>
+    <textarea id="cof-creation-history" name="history" rows="3" placeholder="{{localize 'COFBASE.creation.identity.historyHint'}}">{{draft.history}}</textarea>
+  </div>
+
+  <fieldset class="languages">
+    <legend>{{localize "COFBASE.creation.identity.languages"}}</legend>
+    <p>{{localize "COFBASE.creation.identity.nativeLanguages"}} : {{#each nativeLanguages as |label|}}{{localize label}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{#if literacy}}<p class="hint">{{localize literacy}}</p>{{/if}}
+    <p>{{localize "COFBASE.creation.identity.languageBudget" spent=derived.languageSpent budget=derived.languageBudget}}</p>
+    <ul class="language-list">
+      {{#each languages as |language|}}
+        <li>
+          <button type="button" class="choice {{#if language.checked}}selected{{/if}}" data-action="toggleLanguage" data-language="{{language.id}}" aria-pressed="{{language.checked}}" {{disabled language.disabled}}>
+            {{localize language.label}}{{#if (gt language.cost 1)}} ({{language.cost}}){{/if}}
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+    <div class="form-group">
+      <label for="cof-creation-talent">{{localize "COFBASE.creation.identity.talent"}}</label>
+      <input id="cof-creation-talent" type="text" name="talent" value="{{draft.talent}}" placeholder="{{localize 'COFBASE.creation.identity.talentHint'}}" />
+    </div>
+  </fieldset>
+</section>

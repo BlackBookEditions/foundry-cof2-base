@@ -8,6 +8,11 @@
 - Capacité Manoeuvre du guerrier : son dé bonus s'applique automatiquement aux manœuvres (compendium et prétiré Isildenn d'Alistaïr). Les personnages existants doivent reprendre la capacité depuis le compendium.
 - Rencontres : le label « attaque contact », saisi sur l'attaque de dix adversaires, est retiré, comme pour la plupart des autres (Chasseur ailé, Chimère, Chimère draconique, Écuyer, Être féerique, Gobelin de base, Rhinocéros, Sanglier, Scorpion ou araignée, Skrambler).
 - Guide du système : section sur les manœuvres de combat, fenêtre du jet opposé (bonus, malus, Maj + clic), dés visibles au survol des résultats. Quatre captures ajoutées, quatre mises à jour.
+- Assistant de création de personnage pas à pas, d'après le chapitre 1 du Livre des règles. Il s'ouvre par le bouton « Créer un personnage » de la section Livre des règles du menu latéral. Les étapes sont : profil, peuple, caractéristiques (séries polyvalent, expert, spécialiste et méthode rapide), voies et capacités (dont la Voie du mage et le rang 2 des mages), équipement (échanges avec l'accord du MJ, bourse de 2d6 pa), touche finale (idéal, travers, origine et secrets tirés dans les tables, âge, taille, poids, langues) et récapitulatif. La saisie est conservée si la fenêtre ou Foundry se ferme. Un joueur qui n'a pas le droit de créer d'acteur envoie son personnage au MJ, qui le relit depuis le menu latéral, puis le crée et le lui attribue, ou le renvoie avec un mot. Le MJ suit en direct, en lecture seule, la création de chaque joueur, même quand plusieurs créent en même temps. Si le joueur crée lui-même son personnage, le MJ en est prévenu dans le tchat. La fenêtre garde à gauche les étapes et le personnage en cours de création, et prend la couleur de la famille du profil. Le survol d'un profil, d'un peuple ou d'une voie en donne le détail. Le profil, le peuple, les voies et l'équipement sont ajoutés comme par un glisser-déposer sur la fiche. Les autres modules peuvent compléter l'assistant par `game.modules.get("cof2-base").api` et le hook `cof2-base.creationSetup`.
+
+## Corrections
+
+- Menu latéral : la balise du lien vers le site de l'éditeur est désormais fermée.
 
 # 3.1.1
 

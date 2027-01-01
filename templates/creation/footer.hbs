@@ -1,0 +1,57 @@
+{{!
+  Pied de l'assistant : état de l'étape, navigation, et le bouton qui crée enfin le personnage ou
+  l'envoie au MJ. En lecture seule, il dit ce qu'on attend et propose la suite.
+}}
+<footer class="creation-footer">
+  {{#if footer.returned}}
+    <p class="returned">
+      <strong>{{localize "COFBASE.creation.request.returnedNotice"}}</strong>
+      {{#if footer.message}}<span>{{footer.message}}</span>{{/if}}
+    </p>
+  {{/if}}
+  <div class="step-state">
+    {{#if footer.notice}}
+      <span class="notice"><i class="fa-solid {{#if footer.pending}}fa-hourglass-half{{else}}fa-eye{{/if}}" inert></i> {{footer.notice}}</span>
+    {{else if status.complete}}
+      <span class="ok"><i class="fa-solid fa-check" inert></i> {{localize creationLabels.stepComplete}}</span>
+    {{else}}
+      <span class="todo"><i class="fa-solid fa-triangle-exclamation" inert></i> {{status.message}}</span>
+    {{/if}}
+  </div>
+  <div class="controls">
+    {{#if footer.editing}}
+      <button type="button" class="reset" data-action="reset" data-tooltip="{{localize creationLabels.resetTooltip}}">
+        <i class="fa-solid fa-rotate-left" inert></i> {{localize creationLabels.reset}}
+      </button>
+      <button type="button" data-action="previousStep" {{disabled isFirstStep}}>
+        <i class="fa-solid fa-chevron-left" inert></i> {{localize creationLabels.previous}}
+      </button>
+      {{#unless isLastStep}}
+        <button type="button" class="next" data-action="nextStep">
+          {{localize creationLabels.next}} <i class="fa-solid fa-chevron-right" inert></i>
+        </button>
+      {{else if footer.canCreate}}
+        <button type="button" class="create" data-action="create" {{disabled creating}}>
+          <i class="fa-solid fa-user-check" inert></i> {{localize creationLabels.create}}
+        </button>
+      {{else}}
+        <button type="button" class="create" data-action="sendRequest" data-tooltip="{{localize 'COFBASE.creation.request.sendTooltip'}}">
+          <i class="fa-solid fa-paper-plane" inert></i> {{localize "COFBASE.creation.request.send"}}
+        </button>
+      {{/unless}}
+    {{/if}}
+    {{#if footer.pending}}
+      <button type="button" data-action="withdrawRequest" data-tooltip="{{localize 'COFBASE.creation.request.withdrawTooltip'}}">
+        <i class="fa-solid fa-pen" inert></i> {{localize "COFBASE.creation.request.withdraw"}}
+      </button>
+    {{/if}}
+    {{#if footer.reviewing}}
+      <button type="button" data-action="returnRequest" {{disabled creating}}>
+        <i class="fa-solid fa-reply" inert></i> {{localize "COFBASE.creation.request.return"}}
+      </button>
+      <button type="button" class="create" data-action="create" {{disabled creating}}>
+        <i class="fa-solid fa-user-check" inert></i> {{localize "COFBASE.creation.request.approve"}}
+      </button>
+    {{/if}}
+  </div>
+</footer>

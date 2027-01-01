@@ -1,0 +1,7 @@
+{{! Infobulle d'une voie : ses capacités par rang, * pour un sort. }}
+<dl class="facts">
+  {{#each capacities as |capacity|}}
+    <dt>{{localize "COFBASE.creation.rank" rank=capacity.rank}}</dt>
+    <dd>{{capacity.name}}{{#if capacity.spell}}*{{/if}}</dd>
+  {{/each}}
+</dl>

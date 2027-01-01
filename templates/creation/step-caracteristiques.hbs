@@ -1,0 +1,93 @@
+{{! Étape 4 du livre : choix d'une série de valeurs, affectation, ajustements du peuple. }}
+<section class="creation-step step-caracteristiques">
+  <p class="intro">{{localize "COFBASE.creation.abilities.intro"}}</p>
+
+  <fieldset class="series">
+    <legend>{{localize "COFBASE.creation.abilities.series"}}</legend>
+    {{#each seriesList as |series|}}
+      <label class="series-option {{#if series.checked}}selected{{/if}}">
+        <input type="radio" name="series" value="{{series.id}}" {{checked series.checked}} />
+        <strong>{{localize series.label}}</strong>
+        <span class="values">{{series.valuesLabel}}</span>
+        <span class="sum">({{localize "COFBASE.creation.abilities.sum" sum=series.sum}})</span>
+      </label>
+    {{/each}}
+  </fieldset>
+
+  <div class="quick">
+    <button type="button" data-action="quickMethod" {{disabled (not profile)}}>
+      <i class="fa-solid fa-wand-magic-sparkles" inert></i> {{localize "COFBASE.creation.abilities.quickMethod"}}
+    </button>
+    <button type="button" data-action="clearAbilities"><i class="fa-solid fa-eraser" inert></i> {{localize "COFBASE.creation.abilities.clear"}}</button>
+    <p class="hint">{{localize "COFBASE.creation.abilities.quickHint"}}{{#if keyAbilities}} [{{keyAbilities}}]{{/if}}</p>
+  </div>
+
+  {{#if adjustments}}
+    <div class="people-choices">
+      <strong>{{localize "COFBASE.creation.people.adjustments"}}</strong>
+      <span>{{adjustments}}</span>
+      {{#each choiceGroups as |group|}}
+        <fieldset>
+          <legend>{{group.value}}</legend>
+          {{#each group.options as |option|}}
+            <label class="radio {{#if option.checked}}selected{{/if}}">
+              <input type="radio" name="{{group.name}}" value="{{option.index}}" {{checked option.checked}} {{disabled option.disabled}} />
+              {{option.label}}
+            </label>
+          {{/each}}
+        </fieldset>
+      {{/each}}
+      {{#if isHuman}}
+        <p class="hint">{{#if weakestLabel}}{{localize "COFBASE.creation.abilities.humanWeakest" abilities=weakestLabel}}{{else}}{{localize "COFBASE.creation.abilities.humanLater"}}{{/if}}</p>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  <table class="abilities">
+    <thead>
+      <tr>
+        <th scope="col">{{localize "COFBASE.creation.abilities.ability"}}</th>
+        <th scope="col">{{localize "COFBASE.creation.abilities.base"}}</th>
+        <th scope="col">{{localize "COFBASE.creation.abilities.people"}}</th>
+        <th scope="col">{{localize "COFBASE.creation.abilities.final"}}</th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each abilityRows as |row|}}
+        <tr class="{{#if row.keyRank}}key-row{{/if}} {{#if row.outOfBounds}}invalid{{/if}}">
+          <th scope="row">{{localize row.label}} <span class="short">({{row.short}})</span></th>
+          <td>
+            <select name="abilities.{{row.id}}" aria-label="{{localize row.label}}" {{disabled (not @root.derived.series.length)}}>
+              <option value="" {{#if (eq row.value null)}}selected{{/if}}>–</option>
+              {{#each row.options as |option|}}
+                <option value="{{option.value}}" {{#if (eq option.value row.value)}}selected{{/if}} {{disabled option.disabled}}>{{option.label}}</option>
+              {{/each}}
+            </select>
+          </td>
+          <td>{{row.adjustment}}</td>
+          <td class="final">{{row.final}}</td>
+          <td class="tags">
+            {{#if row.keyRank}}<span class="tag key" data-tooltip="{{localize 'COFBASE.creation.abilities.keyTooltip'}}">{{localize "COFBASE.creation.abilities.key"}} {{row.keyRank}}</span>{{/if}}
+            {{#if row.magic}}<span class="tag magic" data-tooltip="{{localize 'COFBASE.creation.abilities.magicTooltip'}}"><i class="fa-solid fa-sparkles" inert></i></span>{{/if}}
+            {{#if row.weakest}}<span class="tag weakest">{{localize "COFBASE.creation.abilities.weakest"}}</span>{{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="notes">
+    <p>{{localize "COFBASE.creation.abilities.bounds" max=boundsMax}}</p>
+    {{#if magicAbility}}
+      <p class="{{#if magicWarning}}warning{{/if}}"><i class="fa-solid fa-sparkles" inert></i> {{localize "COFBASE.creation.abilities.magicHint" ability=magicAbility}}</p>
+    {{/if}}
+  </div>
+
+  <details class="scale">
+    <summary>{{localize "COFBASE.creation.abilities.scale"}}</summary>
+    <dl>
+      {{#each scale as |entry|}}<dt>{{entry.value}}</dt><dd>{{localize entry.label}}</dd>{{/each}}
+    </dl>
+  </details>
+</section>

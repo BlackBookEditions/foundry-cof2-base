@@ -1,3 +1,7 @@
+import CofCharacterCreation from "./module/applications/character-creation.mjs"
+import { CREATION } from "./module/config/creation.mjs"
+import { registerCreationRequests, visibleCreations } from "./module/helpers/creation-requests.mjs"
+
 Hooks.once("init", () => {
   console.info("COF Livre des règles | Initialisation du module...")
 
@@ -343,6 +347,11 @@ Hooks.once("init", () => {
   // seule leur disponibilité est activée ici.
   Object.assign(game.system.CONST.rules, { luckPoints: true, recoveryPoints: true, tempDamage: true, cof2Critical: true, minDamageAfterDr: true })
 
+  // Assistant de création de personnage : exposé aux macros et aux autres modules, qui peuvent compléter
+  // sa configuration au hook `cof2-base.creationSetup` (appelé à la première ouverture).
+  game.modules.get("cof2-base").api = { CharacterCreation: CofCharacterCreation, CREATION }
+  registerCreationRequests(CofCharacterCreation)
+
   console.info("COF Livre de base | Fin de l'initialisation du module")
 })
 
@@ -369,10 +378,16 @@ Hooks.on("renderCOSidebarMenu", async (application, html, context, options) => {
   if (element) {
     const renderedHtml = await foundry.applications.handlebars.renderTemplate("modules/cof2-base/templates/sidebar-menu.hbs", {
       user: game.user,
+      creationRequests: CofCharacterCreation.canReview ? visibleCreations() : [],
     })
 
     if (renderedHtml !== "") {
       element.insertAdjacentHTML("afterend", renderedHtml)
+      // Le menu est inséré hors des actions de l'application : le bouton porte son propre écouteur.
+      html.querySelector(".cof-base [data-cof-action='characterCreation']")?.addEventListener("click", () => CofCharacterCreation.open())
+      for (const button of html.querySelectorAll(".cof-base [data-cof-action='reviewCreation']")) {
+        button.addEventListener("click", () => CofCharacterCreation.review(button.dataset.userId))
+      }
     }
   }
 })

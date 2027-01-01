@@ -1,0 +1,58 @@
+{{! Étape 5 du livre : deux voies de profil, la voie de peuple, et pour les mages la Voie du mage et une capacité de rang 2. }}
+<section class="creation-step step-voies">
+  <p class="intro">{{localize "COFBASE.creation.paths.intro"}}</p>
+
+  {{#if profile}}
+    <h3>{{localize "COFBASE.creation.paths.profilePaths" count=selectedCount}}</h3>
+    <ul class="paths">
+      {{#each profilePaths as |path|}}
+        <li class="path {{#if path.selected}}selected{{/if}}">
+          <button type="button" class="choice {{#if path.selected}}selected{{/if}}" data-action="toggleProfilePath" data-uuid="{{path.uuid}}" aria-pressed="{{path.selected}}" {{disabled path.disabled}}>
+            <img src="{{path.img}}" alt="" />
+            <span class="choice-name">{{path.name}}</span>
+          </button>
+          <span class="capacities">
+            {{#if path.rank1}}<a class="item-link" data-action="openItem" data-uuid="{{path.rank1.uuid}}">{{localize "COFBASE.creation.rank1"}} : {{path.rank1.name}}{{#if path.rank1.spell}}*{{/if}}</a>{{/if}}
+            {{#if @root.isMage}}{{#if path.rank2}} · <a class="item-link" data-action="openItem" data-uuid="{{path.rank2.uuid}}">{{localize "COFBASE.creation.rank2"}} : {{path.rank2.name}}{{#if path.rank2.spell}}*{{/if}}</a>{{/if}}{{/if}}
+          </span>
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <p class="warning">{{localize "COFBASE.creation.missing.profile"}}</p>
+  {{/if}}
+
+  <h3>{{localize "COFBASE.creation.paths.peoplePath"}}</h3>
+  {{#if peoplePath}}
+    <p>
+      <a class="item-link" data-action="openItem" data-uuid="{{peoplePath.uuid}}">{{peoplePath.name}}</a>
+      {{#if peoplePath.rank1}}— {{localize "COFBASE.creation.rank1"}} : {{peoplePath.rank1.name}}{{#if peoplePath.rank1.spell}}*{{/if}}{{/if}}
+    </p>
+  {{else}}
+    <p class="warning">{{localize "COFBASE.creation.missing.people"}}</p>
+  {{/if}}
+
+  {{#if isMage}}
+    <fieldset class="mage">
+      <legend>{{localize "COFBASE.creation.paths.mageTitle"}}</legend>
+      {{#if magePath}}
+        <label class="checkbox">
+          <input type="checkbox" name="magePath" {{checked draft.magePath}} />
+          {{localize "COFBASE.creation.paths.magePath" path=magePath.name}}
+        </label>
+        <p class="hint">{{localize "COFBASE.creation.paths.magePathHint"}}</p>
+      {{/if}}
+      <p>{{localize "COFBASE.creation.paths.rank2"}}</p>
+      {{#each rank2Options as |option|}}
+        <label class="radio">
+          <input type="radio" name="rank2" value="{{option.uuid}}" {{checked option.checked}} />
+          {{option.capacity}}{{#if option.spell}}*{{/if}} <span class="hint">({{option.path}})</span>
+        </label>
+      {{else}}
+        <p class="hint">{{localize "COFBASE.creation.paths.rank2Empty"}}</p>
+      {{/each}}
+    </fieldset>
+  {{/if}}
+
+  <p class="hint">{{localize "COFBASE.creation.paths.spellHint"}}</p>
+</section>

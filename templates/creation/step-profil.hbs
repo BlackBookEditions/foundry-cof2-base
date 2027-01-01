@@ -1,0 +1,41 @@
+{{! Étapes 1 et 2 du livre : Rôle (introduction, tant que rien n'est choisi) puis Profil, choisi au sein d'une famille. }}
+<section class="creation-step step-profil">
+  <div class="choose">
+    <div class="families">
+      {{#each families as |family|}}
+        <article class="family" data-family="{{family.id}}">
+          <header>
+            <h3>{{localize family.label}}</h3>
+            <span class="family-summary">{{localize (concat "COFBASE.creation.families.summary." family.id)}}</span>
+          </header>
+          <ul class="choice-list">
+            {{#each family.profiles as |profile|}}
+              <li>
+                <button type="button" class="choice {{#if profile.selected}}selected{{/if}}" data-action="chooseProfile" data-uuid="{{profile.uuid}}" {{#if profile.tooltip}}data-tooltip-html="{{profile.tooltip}}" data-tooltip-class="cof-creation-tooltip"{{/if}} aria-pressed="{{profile.selected}}">
+                  <img src="{{profile.img}}" alt="" />
+                  <span class="choice-name">{{profile.label}}</span>
+                  {{#if profile.keyAbilities}}<span class="choice-hint">[{{profile.keyAbilities}}]</span>{{/if}}
+                </button>
+              </li>
+            {{/each}}
+          </ul>
+        </article>
+      {{/each}}
+    </div>
+
+    <aside class="detail">
+      {{#if profileDetail}}
+        <h2>{{profile.name}}</h2>
+        {{> "modules/cof2-base/templates/creation/facts-profil.hbs" profileDetail.facts links=true}}
+        <details class="description">
+          <summary>{{localize "COFBASE.creation.profile.description"}}</summary>
+          <div class="journal-cof-base">{{{profileDetail.description}}}</div>
+        </details>
+      {{else}}
+        <h2>{{localize "COFBASE.creation.profile.roleTitle"}}</h2>
+        <p>{{localize "COFBASE.creation.profile.roleText"}}</p>
+        <p>{{localize "COFBASE.creation.profile.profileText"}}</p>
+      {{/if}}
+    </aside>
+  </div>
+</section>

@@ -1,10 +1,24 @@
 <section class="co module cof-base flexcol">
   <h4 class="divider center">{{{localize "COFBASE.Sidebar.title"}}}</h4>
+  <button type="button" class="button" data-cof-action="characterCreation" data-tooltip="{{localize 'COFBASE.Sidebar.createCharacterTooltip'}}">
+    <i class="fa-solid fa-user-plus" inert></i>
+    {{localize "COFBASE.Sidebar.createCharacter"}}
+  </button>
+  {{#each creationRequests as |request|}}
+    <button type="button" class="button" data-cof-action="reviewCreation" data-user-id="{{request.userId}}" data-tooltip="{{#if request.pending}}{{localize 'COFBASE.Sidebar.reviewCreationTooltip'}}{{else}}{{localize 'COFBASE.Sidebar.watchCreationTooltip'}}{{/if}}">
+      <i class="fa-solid {{#if request.pending}}fa-user-clock{{else}}fa-user-pen{{/if}}" inert></i>
+      {{#if request.pending}}
+        {{localize "COFBASE.Sidebar.reviewCreation" user=request.userName name=request.name}}
+      {{else}}
+        {{localize "COFBASE.Sidebar.watchCreation" user=request.userName name=request.name}}
+      {{/if}}
+    </button>
+  {{/each}}
   <a class="button" href="https://github.com/BlackBookEditions/foundry-cof2-base" rel="nofollow noopener" target="_blank" data-tooltip="{{localize 'CO.Sidebar.githubTooltip'}}">
     <i class="fa-brands fa-github" inert></i>
     {{localize "CO.Sidebar.github"}}
   </a>
-    <a
+  <a
     class="button"
     href="https://github.com/BlackBookEditions/foundry-cof2-base/issues/new/choose"
     rel="nofollow noopener"
@@ -17,4 +31,5 @@
   <a class="button" href="https://black-book-editions.fr/catalogue.php?id=1961" rel="nofollow noopener" target="_blank" data-tooltip="{{localize 'COFBASE.Sidebar.cof2Tooltip'}}">
     <i class="fa-solid fa-book" inert></i>
     {{localize "COFBASE.Sidebar.cof2"}}
+  </a>
 </section>

@@ -1,0 +1,43 @@
+{{! Étapes 6 à 14 du livre : les valeurs calculées, puis la création. }}
+<section class="creation-step step-recapitulatif">
+  <header class="summary-header">
+    <h2>{{#if draft.name}}{{draft.name}}{{else}}{{localize "COFBASE.creation.summary.unnamed"}}{{/if}}</h2>
+    <p>{{#if profile}}{{profile.name}}{{/if}}{{#if people}} · {{people.name}}{{/if}} · {{localize "COFBASE.creation.summary.level"}}</p>
+  </header>
+
+  <ul class="summary-abilities">
+    {{#each summaryAbilities as |ability|}}<li><span>{{ability.short}}</span><strong>{{ability.value}}</strong></li>{{/each}}
+  </ul>
+  {{#if hasChoiceAdjustments}}<p class="hint"><i class="fa-solid fa-circle-info" inert></i> {{localize "COFBASE.creation.summary.choiceAdjustments" adjustments=adjustments}}</p>{{/if}}
+
+  <dl class="summary-values">
+    <dt>{{localize "COFBASE.creation.summary.hp"}}</dt><dd>{{preview.hp}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.recovery"}}</dt><dd>{{preview.recovery.count}} {{preview.recovery.dice}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.fortune"}}</dt><dd>{{preview.fortune}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.mana"}}</dt><dd>{{preview.mana}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.init"}}</dt><dd>{{preview.init}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.def"}}</dt><dd>{{preview.def}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.melee"}}</dt><dd>{{preview.melee}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.ranged"}}</dt><dd>{{preview.ranged}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.magic"}}</dt><dd>{{preview.magic}}</dd>
+  </dl>
+  <p class="hint">{{localize "COFBASE.creation.summary.previewHint"}}</p>
+
+  <dl class="facts">
+    <dt>{{localize "COFBASE.creation.profile.paths"}}</dt>
+    <dd>{{#each paths as |name|}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</dd>
+    <dt>{{localize "COFBASE.creation.summary.capacities"}}</dt>
+    <dd>{{#each learned as |capacity|}}{{capacity.name}}{{#if capacity.spell}}*{{/if}}{{#unless @last}}, {{/unless}}{{/each}}</dd>
+    <dt>{{localize "COFBASE.creation.profile.equipment"}}</dt>
+    <dd>{{#each equipment as |name|}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}{{#if draft.purse}} · {{draft.purse}} {{localize "CO.currency.sp"}}{{/if}}</dd>
+    <dt>{{localize "COFBASE.creation.identity.languages"}}</dt>
+    <dd>{{languagesLabel}}</dd>
+  </dl>
+
+  {{#if incompleteSteps.length}}
+    <div class="incomplete">
+      <p><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "COFBASE.creation.summary.incomplete"}}</p>
+      <ul>{{#each incompleteSteps as |entry|}}<li>{{localize entry.label}}</li>{{/each}}</ul>
+    </div>
+  {{/if}}
+</section>

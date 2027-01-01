@@ -1,0 +1,50 @@
+{{! Étape 11 du livre : sac d'aventurier, équipement du profil, échanges avec l'accord du MJ, bourse. }}
+<section class="creation-step step-equipement">
+  <p class="intro">{{localize "COFBASE.creation.equipment.intro"}}</p>
+
+  <h3>{{localize "COFBASE.creation.equipment.profile"}}</h3>
+  <ul class="items">
+    {{#each equipment as |item|}}
+      <li class="{{#if item.excluded}}excluded{{/if}}">
+        <img src="{{item.img}}" alt="" />
+        <a class="item-link" data-action="openItem" data-uuid="{{item.uuid}}">{{item.name}}</a>
+        {{#unless item.fixed}}
+          <button type="button" class="icon" data-action="toggleExcluded" data-index="{{item.index}}"
+            data-tooltip="{{#if item.excluded}}{{localize 'COFBASE.creation.equipment.restore'}}{{else}}{{localize 'COFBASE.creation.equipment.remove'}}{{/if}}"
+            aria-label="{{#if item.excluded}}{{localize 'COFBASE.creation.equipment.restore'}}{{else}}{{localize 'COFBASE.creation.equipment.remove'}}{{/if}}">
+            <i class="fa-solid {{#if item.excluded}}fa-rotate-left{{else}}fa-xmark{{/if}}" inert></i>
+          </button>
+        {{/unless}}
+      </li>
+    {{else}}
+      <li class="hint">{{localize "COFBASE.creation.missing.profile"}}</li>
+    {{/each}}
+  </ul>
+
+  <h3>{{localize "COFBASE.creation.equipment.extras"}}</h3>
+  <ul class="items drop-zone">
+    {{#each extras as |item|}}
+      <li>
+        <img src="{{item.img}}" alt="" />
+        <a class="item-link" data-action="openItem" data-uuid="{{item.uuid}}">{{item.name}}</a>
+        <button type="button" class="icon" data-action="removeExtra" data-uuid="{{item.uuid}}" data-tooltip="{{localize 'COFBASE.creation.equipment.remove'}}" aria-label="{{localize 'COFBASE.creation.equipment.remove'}}">
+          <i class="fa-solid fa-xmark" inert></i>
+        </button>
+      </li>
+    {{/each}}
+    <li class="hint"><i class="fa-solid fa-hand-pointer" inert></i> {{localize "COFBASE.creation.equipment.dropHint"}}</li>
+  </ul>
+
+  {{#if profile}}
+    <p class="hint">
+      {{#if maxDefenseArmor}}{{localize "COFBASE.creation.equipment.armor" def=maxDefenseArmor}}{{else}}{{localize "COFBASE.creation.equipment.noArmor"}}{{/if}}
+    </p>
+  {{/if}}
+
+  <div class="purse">
+    <label for="cof-creation-purse">{{localize "COFBASE.creation.equipment.purse" formula=purseFormula}}</label>
+    <input id="cof-creation-purse" type="number" name="purse" min="0" step="1" value="{{draft.purse}}" />
+    <span>{{localize "CO.currency.sp"}}</span>
+    <button type="button" data-action="rollPurse"><i class="fa-solid fa-dice" inert></i> {{localize "COFBASE.creation.roll"}}</button>
+  </div>
+</section>

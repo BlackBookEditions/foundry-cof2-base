@@ -1,0 +1,30 @@
+{{! Étape 3 du livre : Peuple. Ses ajustements au choix se font à la création, dans la fenêtre du système. }}
+<section class="creation-step step-peuple">
+  <div class="choose">
+    <ul class="choice-list peoples">
+      {{#each peoples as |people|}}
+        <li>
+          <button type="button" class="choice {{#if people.selected}}selected{{/if}}" data-action="choosePeople" data-uuid="{{people.uuid}}" {{#if people.tooltip}}data-tooltip-html="{{people.tooltip}}" data-tooltip-class="cof-creation-tooltip"{{/if}} aria-pressed="{{people.selected}}">
+            <img src="{{people.img}}" alt="" />
+            <span class="choice-name">{{people.label}}</span>
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+
+    <aside class="detail">
+      {{#if peopleDetail}}
+        <h2>{{people.name}}</h2>
+        {{> "modules/cof2-base/templates/creation/facts-peuple.hbs" peopleDetail.facts links=true}}
+        <p class="hint"><i class="fa-solid fa-circle-info" inert></i> {{localize "COFBASE.creation.people.choiceHint"}}</p>
+        <details class="description">
+          <summary>{{localize "COFBASE.creation.profile.description"}}</summary>
+          <div class="journal-cof-base">{{{peopleDetail.description}}}</div>
+        </details>
+      {{else}}
+        <h2>{{localize "COFBASE.creation.steps.peuple"}}</h2>
+        <p>{{localize "COFBASE.creation.people.intro"}}</p>
+      {{/if}}
+    </aside>
+  </div>
+</section>

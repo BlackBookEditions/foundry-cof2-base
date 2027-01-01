@@ -1,0 +1,15 @@
+{{! Ce qu'apporte un profil : sous la liste (`links` : noms cliquables) et dans l'infobulle de chaque choix. }}
+<dl class="facts">
+  <dt>{{localize "COFBASE.creation.profile.keyAbilities"}}</dt>
+  <dd>{{keyAbilities}}</dd>
+  <dt>{{localize "COFBASE.creation.profile.family"}}</dt>
+  <dd>{{localize (concat "COFBASE.creation.families.summary." family.id)}} · {{localize "COFBASE.creation.profile.recoveryDice"}} {{family.recoveryDice}}</dd>
+  <dt>{{localize "COFBASE.creation.profile.paths"}}</dt>
+  <dd>
+    {{#each paths as |path|}}
+      {{#if ../links}}<a class="item-link" data-action="openItem" data-uuid="{{path.uuid}}" {{#if path.tooltip}}data-tooltip-html="{{path.tooltip}}" data-tooltip-class="cof-creation-tooltip"{{/if}}>{{path.name}}</a>{{else}}{{path.name}}{{/if}}{{#unless @last}}, {{/unless}}
+    {{/each}}
+  </dd>
+  <dt>{{localize "COFBASE.creation.profile.equipment"}}</dt>
+  <dd>{{#each equipment as |name|}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</dd>
+</dl>
