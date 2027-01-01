@@ -4599,11 +4599,11 @@ pages:
               </tr>
               <tr>
                 <td class="variable">@arme.skill</td>
-                <td>La valeur d'Attaque de la première arme équipée par le Personnage.</td>
+                <td>La valeur d'Attaque de l’arme équipée par le Personnage.</td>
               </tr>
               <tr>
                 <td class="variable">@arme.dmg</td>
-                <td>Formule de Dommages de la première arme équipée par le Personnage. Depuis la version 3.1.0 du système, les Dommages ont aussi le type et les propriétés de cette arme.</td>
+                <td>Formule de Dommages de l’arme équipée par le Personnage. Depuis la version 3.1.0 du système, les Dommages ont aussi le type et les propriétés de cette arme, et une fenêtre demande laquelle utiliser si plusieurs armes équipées conviennent.</td>
               </tr>
               <tr class="tableau-entete">
                 <td colspan="2">Les Variables des Cibles</td>
@@ -4666,7 +4666,7 @@ pages:
             <li>
               <p class="alinea">
                 Une Capacité permet de rajouter 1d4° au Test d'Attaque et un bonus au Dommages égale à votre Niveau =&gt; notez : <span class="gras">@arme.skill + 1d4°</span> en Attaque et
-                <span class="gras">@arme.dmg + @niv</span> en Dommages. Cela va rajouter les bonus de la Capacité en utilisant la formule d’attaque et les Dommages de la première arme
+                <span class="gras">@arme.dmg + @niv</span> en Dommages. Cela va rajouter les bonus de la Capacité en utilisant la formule d’attaque et les Dommages de l’arme
                 équipée par le Personnage.
               </p>
             </li>

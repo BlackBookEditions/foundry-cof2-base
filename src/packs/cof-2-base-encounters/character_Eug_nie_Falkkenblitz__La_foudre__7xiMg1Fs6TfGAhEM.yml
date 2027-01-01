@@ -1383,7 +1383,7 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: '@arme.dmg * 2'
+                formula: (@arme.dmg) * 2
               target:
                 type: single
                 scope: all
@@ -2045,7 +2045,7 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
-                formula: '@arme.dmg / 2'
+                formula: (@arme.dmg) / 2
               target:
                 type: multiple
                 number: 0

@@ -26,8 +26,12 @@
   - Chimère draconique (p. 277) : Souffle de feu, de froid, d’acide ou d’électricité, selon la couleur de la tête de dragon.
   - Elémentaire, la créature d’Invocation d’élémentaire (p. 157) : attaque de contact de feu (et +1d4° DM), d’eau (acide, avec un dé bonus), d’air (électricité) ou de terre (contondant).
   - Prêtre kobold (p. 289) : attaque magique de feu, de froid, d’acide ou d’électricité, selon la couleur de ses écailles.
-- Guide du système : avec `@arme.dmg`, les DM ont aussi le type et les propriétés de l’arme équipée (système co2 3.1.0).
+- Guide du système : avec `@arme.dmg`, les DM ont aussi le type et les propriétés de l’arme équipée, et une fenêtre demande laquelle utiliser si plusieurs conviennent (système co2 3.1.0).
 - Les capacités et les rencontres déjà présentes dans un monde ne sont pas modifiées : il faut les reprendre depuis le compendium, ou choisir le type à la main dans la résolution.
+
+## Corrections
+
+- Frappe concentrée, Frappe du justicier, Tir de barrage et Tir de grenaille : les DM de l’arme sont multipliés ou divisés en entier. Auparavant, seul le bonus de l’arme (la FOR, par exemple) l’était. Les prétirés Eugénie Falkkenblitz (Tir de barrage, Tir de grenaille) et Mahardil Al Issoum (Frappe du justicier) sont corrigés aussi.
 
 # 3.0.0
 
