@@ -839,7 +839,7 @@ items:
         - source: >-
             Compendium.cof2-base.cof-2-base-encounter.Actor.Rj82y5Zhjvwvl1Zp.Item.Y25WniyhLN35YMc5
           indice: 0
-          label: ''
+          label: Feu
           chatFlavor: ''
           img: icons/svg/d20-highlight.svg
           type: ranged
@@ -859,6 +859,124 @@ items:
               saveDifficulty: '15'
               dmg:
                 formula: 6d6+9
+                type: fire
+              target:
+                type: multiple
+                number: 0
+                scope: all
+              additionalEffect:
+                active: false
+                applyOn: success
+                statuses: []
+                duration: '0'
+                unit: round
+              bonusDiceAdd: false
+              malusDiceAdd: false
+              skill: {}
+              halfDmgOnSave: true
+          modifiers: []
+        - source: >-
+            Compendium.cof2-base.cof-2-base-encounter.Actor.Rj82y5Zhjvwvl1Zp.Item.Y25WniyhLN35YMc5
+          indice: 1
+          label: Froid
+          chatFlavor: ''
+          img: icons/svg/d20-highlight.svg
+          type: ranged
+          actionType: none
+          properties:
+            activable: true
+            temporary: false
+            noChargesUsed: false
+            visible: false
+            enabled: true
+            noManaCost: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: save
+              saveAbility: agi
+              saveDifficulty: '15'
+              dmg:
+                formula: 6d6+9
+                type: cold
+              target:
+                type: multiple
+                number: 0
+                scope: all
+              additionalEffect:
+                active: false
+                applyOn: success
+                statuses: []
+                duration: '0'
+                unit: round
+              bonusDiceAdd: false
+              malusDiceAdd: false
+              skill: {}
+              halfDmgOnSave: true
+          modifiers: []
+        - source: >-
+            Compendium.cof2-base.cof-2-base-encounter.Actor.Rj82y5Zhjvwvl1Zp.Item.Y25WniyhLN35YMc5
+          indice: 2
+          label: Acide
+          chatFlavor: ''
+          img: icons/svg/d20-highlight.svg
+          type: ranged
+          actionType: none
+          properties:
+            activable: true
+            temporary: false
+            noChargesUsed: false
+            visible: false
+            enabled: true
+            noManaCost: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: save
+              saveAbility: agi
+              saveDifficulty: '15'
+              dmg:
+                formula: 6d6+9
+                type: acid
+              target:
+                type: multiple
+                number: 0
+                scope: all
+              additionalEffect:
+                active: false
+                applyOn: success
+                statuses: []
+                duration: '0'
+                unit: round
+              bonusDiceAdd: false
+              malusDiceAdd: false
+              skill: {}
+              halfDmgOnSave: true
+          modifiers: []
+        - source: >-
+            Compendium.cof2-base.cof-2-base-encounter.Actor.Rj82y5Zhjvwvl1Zp.Item.Y25WniyhLN35YMc5
+          indice: 3
+          label: Électricité
+          chatFlavor: ''
+          img: icons/svg/d20-highlight.svg
+          type: ranged
+          actionType: none
+          properties:
+            activable: true
+            temporary: false
+            noChargesUsed: false
+            visible: false
+            enabled: true
+            noManaCost: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: save
+              saveAbility: agi
+              saveDifficulty: '15'
+              dmg:
+                formula: 6d6+9
+                type: lightning
               target:
                 type: multiple
                 number: 0

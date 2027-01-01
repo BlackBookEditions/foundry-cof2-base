@@ -2196,6 +2196,7 @@ items:
               skill:
                 difficulty: '0'
               dmg:
+                type: fire
                 formula: '@rang[1,1,1,2,2]d4°'
               target:
                 type: multiple
@@ -2420,6 +2421,7 @@ items:
                 crit: ''
                 difficulty: '@cible.def'
               dmg:
+                type: fire
                 formula: 3d4°+@int
               target:
                 type: single
@@ -2519,6 +2521,7 @@ items:
               skill:
                 difficulty: '0'
               dmg:
+                type: fire
                 formula: 4d4°+@int
               target:
                 type: multiple
@@ -2612,6 +2615,7 @@ items:
                 crit: ''
                 difficulty: '0'
               dmg:
+                type: lightning
                 formula: 2d4°+@int
               target:
                 type: multiple

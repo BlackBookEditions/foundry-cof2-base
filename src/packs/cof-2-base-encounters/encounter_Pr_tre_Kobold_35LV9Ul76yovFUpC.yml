@@ -298,7 +298,7 @@ items:
       actions:
         - source: Item.G6UydTG623qmFF2z
           indice: 0
-          label: ''
+          label: Feu
           chatFlavor: ''
           type: magical
           img: icons/svg/d20-highlight.svg
@@ -318,6 +318,97 @@ items:
                 difficulty: '@cible.def'
               dmg:
                 formula: 3d6
+                type: fire
+              target:
+                type: none
+                number: 0
+                scope: all
+              bonusDiceAdd: false
+              malusDiceAdd: false
+          modifiers: []
+        - source: Item.G6UydTG623qmFF2z
+          indice: 1
+          label: Froid
+          chatFlavor: ''
+          type: magical
+          img: icons/svg/d20-highlight.svg
+          properties:
+            activable: true
+            enabled: false
+            temporary: false
+            noManaCost: false
+            visible: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: attack
+              skill:
+                formula: '+6'
+                crit: '20'
+                difficulty: '@cible.def'
+              dmg:
+                formula: 3d6
+                type: cold
+              target:
+                type: none
+                number: 0
+                scope: all
+              bonusDiceAdd: false
+              malusDiceAdd: false
+          modifiers: []
+        - source: Item.G6UydTG623qmFF2z
+          indice: 2
+          label: Acide
+          chatFlavor: ''
+          type: magical
+          img: icons/svg/d20-highlight.svg
+          properties:
+            activable: true
+            enabled: false
+            temporary: false
+            noManaCost: false
+            visible: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: attack
+              skill:
+                formula: '+6'
+                crit: '20'
+                difficulty: '@cible.def'
+              dmg:
+                formula: 3d6
+                type: acid
+              target:
+                type: none
+                number: 0
+                scope: all
+              bonusDiceAdd: false
+              malusDiceAdd: false
+          modifiers: []
+        - source: Item.G6UydTG623qmFF2z
+          indice: 3
+          label: Électricité
+          chatFlavor: ''
+          type: magical
+          img: icons/svg/d20-highlight.svg
+          properties:
+            activable: true
+            enabled: false
+            temporary: false
+            noManaCost: false
+            visible: false
+          conditions:
+            - predicate: isOwned
+          resolvers:
+            - type: attack
+              skill:
+                formula: '+6'
+                crit: '20'
+                difficulty: '@cible.def'
+              dmg:
+                formula: 3d6
+                type: lightning
               target:
                 type: none
                 number: 0

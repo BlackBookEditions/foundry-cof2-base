@@ -1,3 +1,34 @@
+# 3.1.0
+
+## Améliorations
+
+- Capacités : les DM de 35 capacités portent désormais un type. Les RD, résistances, immunités et vulnérabilités de la cible sont donc prises en compte.
+  - Feu : Arc de feu, Épée de feu, Explosion de feu, Explosion différée, Flamme de l’été, Flèche de feu, Immolation, Métal brûlant, Métamorphose élémentaire (Feu), Morsure de la forge, Mur de feu, Rune de garde, Souffle enflammé de Drake, Tornade de feu et Vague de feu.
+  - Électricité : Appel de la foudre, Contrôle climatique, Foudre, Foudres divines et Sous tension.
+  - Froid : Frimas de l’hiver et Souffle glacial (celle du mage et celle de créature).
+  - Acide : Mur acide et Sang mordant.
+  - Poison : Affinité au poison, Poison, Poison mortel, Poison rapide et Venin.
+  - Maladie : Fièvre des goules.
+  - Mental : Attaque mentale.
+  - Son : Attaque sonore et Cri de la banshee.
+  - Chute : Pont arc‑en‑ciel.
+  - Affinité au poison, Épée de feu, Métamorphose élémentaire (Feu) et Morsure de la forge : le bonus aux DM est compté à part, avec son propre type.
+  - Rune de garde est réglée sur le feu. Si un autre élément est choisi, le type est à changer dans la résolution.
+  - Les capacités dont l’élément est choisi par le joueur restent sans type : Arme élémentaire, Aura élémentaire, Élément puissant, Flèche élémentaire, Sort illusoire et Souffle du dragon.
+- Prétirés : les mêmes types sont saisis sur les capacités de six d’entre eux.
+  - Elluwëe Chanrëa : Foudres divines.
+  - Helga Martellame : Métal brûlant, Morsure de la forge et Rune de garde.
+  - Ionas Melenwë : Foudre et Sous tension.
+  - Keyrel de Xélys : Appel de la foudre, Arc de feu, Explosion de feu et Flèche de feu.
+  - Korléon Chanterune : Attaque sonore.
+  - Tybur Prestepied : Sang mordant.
+- Rencontres : trois adversaires ont une action par élément, avec son type de DM. Choisissez celle qui correspond à la créature.
+  - Chimère draconique (p. 277) : Souffle de feu, de froid, d’acide ou d’électricité, selon la couleur de la tête de dragon.
+  - Elémentaire, la créature d’Invocation d’élémentaire (p. 157) : attaque de contact de feu (et +1d4° DM), d’eau (acide, avec un dé bonus), d’air (électricité) ou de terre (contondant).
+  - Prêtre kobold (p. 289) : attaque magique de feu, de froid, d’acide ou d’électricité, selon la couleur de ses écailles.
+- Guide du système : avec `@arme.dmg`, les DM ont aussi le type et les propriétés de l’arme équipée (système co2 3.1.0).
+- Les capacités et les rencontres déjà présentes dans un monde ne sont pas modifiées : il faut les reprendre depuis le compendium, ou choisir le type à la main dans la résolution.
+
 # 3.0.0
 
 ## Améliorations

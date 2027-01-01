@@ -2118,6 +2118,7 @@ items:
                 Compendium.cof2-base.cof-2-base-encounter.Actor.okBtDNj2D0PUkVHJ.Item.ESv47UewTSIMtc2A
               subtype: combat
               target: damMelee
+              damageType: fire
               value: 2 + @toutrang[4]
               apply: self
               additionalInfos: ''
@@ -2252,6 +2253,7 @@ items:
                 crit: ''
                 difficulty: '@oppose.atm'
               dmg:
+                type: fire
                 formula: '1'
               target:
                 type: single
@@ -2293,6 +2295,7 @@ items:
                 crit: ''
                 difficulty: '@oppose.atm'
               dmg:
+                type: fire
                 formula: 1d4°
               target:
                 type: single
@@ -3659,6 +3662,7 @@ items:
           resolvers:
             - type: auto
               dmg:
+                type: fire
                 formula: 3d4° + @int
               target:
                 type: single
