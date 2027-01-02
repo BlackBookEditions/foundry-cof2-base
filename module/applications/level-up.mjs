@@ -392,7 +392,11 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
         const { state, reason } = this.#capacityState(capacity)
         const compared = this.#compared.includes(capacity.key)
         const stateLabel = game.i18n.localize(`COFBASE.levelup.states.${state}`)
-        return { ...capacity, name: capacity.item.name, state, pressed: state === "picked", focused: capacity.key === this.#focus, reason, img: capacity.item.img, icon: STATE_ICONS[state], fresh: this.#fresh.has(capacity.key), compared, aria: `${game.i18n.format("COFBASE.creation.rank", { rank: capacity.rank })}, ${capacity.item.name} : ${reason ?? stateLabel}${compared ? `, ${game.i18n.localize("COFBASE.levelup.compare.label")}` : ""}` }
+        // La bulle dit ce qui bloque le rang, ou ce que signifie son oubli et comment l'annuler.
+        let tooltip = reason
+        if (state === "forgotten") tooltip = game.i18n.format(`COFBASE.levelup.orientation.${this.#orientation ? "forgottenUndo" : "forgotten"}`, { cost: capacity.cost })
+        else if (state === "forgettable") tooltip = game.i18n.format("COFBASE.levelup.orientation.forgettable", { cost: capacity.cost })
+        return { ...capacity, tooltip, name: capacity.item.name, state, pressed: state === "picked", focused: capacity.key === this.#focus, reason, img: capacity.item.img, icon: STATE_ICONS[state], fresh: this.#fresh.has(capacity.key), compared, aria: `${game.i18n.format("COFBASE.creation.rank", { rank: capacity.rank })}, ${capacity.item.name} : ${tooltip ?? stateLabel}${compared ? `, ${game.i18n.localize("COFBASE.levelup.compare.label")}` : ""}` }
       }),
     })
 

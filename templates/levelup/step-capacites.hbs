@@ -61,7 +61,7 @@
               <ol class="ranks">
                 {{#each path.capacities as |capacity|}}
                   <li class="rank {{capacity.state}} {{#if capacity.focused}}focused{{/if}} {{#if capacity.fresh}}fresh{{/if}} {{#if capacity.compared}}compared{{/if}}">
-                    <button type="button" data-action="capacity" data-key="{{capacity.key}}" aria-pressed="{{capacity.pressed}}" aria-label="{{capacity.aria}}" {{#if capacity.reason}}data-tooltip="{{capacity.reason}}"{{/if}}>
+                    <button type="button" data-action="capacity" data-key="{{capacity.key}}" aria-pressed="{{capacity.pressed}}" aria-label="{{capacity.aria}}" {{#if capacity.tooltip}}data-tooltip="{{capacity.tooltip}}"{{/if}}>
                       <span class="rank-image"><img src="{{capacity.img}}" alt="" />{{#if capacity.compared}}<span class="rank-compared"><i class="fa-solid fa-scale-balanced" inert></i> {{localize "COFBASE.levelup.compare.label"}}</span>{{/if}}</span>
                       <span class="rank-badge">{{capacity.rank}}</span>
                       {{#if capacity.icon}}<span class="rank-state"><i class="fa-solid {{capacity.icon}}" inert></i></span>{{/if}}

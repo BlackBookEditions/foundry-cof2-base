@@ -29,7 +29,7 @@
 
   {{#if forgotten}}
     <h3>{{localize "COFBASE.levelup.summary.forgotten"}}</h3>
-    <ul class="capacity-list forgotten">
+    <ul class="capacity-list">
       {{#each forgotten as |capacity|}}
         <li><img src="{{capacity.img}}" alt="" /><span><strong>{{capacity.name}}</strong><br />{{capacity.path}}, {{localize "COFBASE.creation.rank" rank=capacity.rank}}</span></li>
       {{/each}}
