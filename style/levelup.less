@@ -106,6 +106,7 @@
     }
 
     .track-group h3 {
+      font-size: var(--font-size-20);
       margin: 1.25rem 0 0.25rem;
       padding-bottom: 0.25rem;
       border-bottom: 2px solid var(--cof-accent);
@@ -116,21 +117,33 @@
       padding: 0.5rem 0;
 
       h4 {
-        margin: 0 0 0.35rem;
-        font-size: var(--font-size-14);
+        margin: 0 0 0.5rem;
+        // Foundry compose les h4 en petites capitales étroites, illisibles à cette taille.
+        font-family: inherit;
+        font-size: var(--font-size-16);
+        font-variant: normal;
         font-weight: bold;
+        text-transform: none;
       }
     }
 
     .ranks {
+      --track-gap: 0.75rem;
+
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--track-gap);
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
+    // Une capacité : un bloc avec son image, son nom, son rang et son état.
     .rank {
+      --tile-border: var(--cof-creation-border);
+      --tile-badge: #55524c;
+      --tile-badge-text: white;
+
       position: relative;
       margin: 0;
 
@@ -138,83 +151,195 @@
       &:not(:last-child)::after {
         content: "";
         position: absolute;
-        top: 1.25rem;
-        left: calc(50% + 1.25rem);
-        width: calc(100% - 2.5rem);
-        height: 2px;
-        background: var(--cof-creation-border);
+        top: 50%;
+        left: 100%;
+        width: var(--track-gap);
+        height: 3px;
+        margin-top: -1px;
+        background: var(--tile-border);
       }
 
       button {
+        position: relative;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
         justify-content: flex-start;
-        gap: 0.25rem;
+        gap: 0;
         width: 100%;
         height: 100%;
-        min-height: 0;
-        padding: 0.15rem 0.2rem;
-        border: none;
-        background: none;
+        min-height: 6.5rem;
+        padding: 0;
+        overflow: hidden;
+        border: 2px solid var(--tile-border);
+        border-radius: 6px;
+        background: color-mix(in srgb, currentColor 5%, transparent);
         box-shadow: none;
         color: inherit;
         line-height: 1.2;
         white-space: normal;
+        transition:
+          transform 120ms,
+          box-shadow 120ms;
       }
 
-      button:hover .rank-name {
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
+      // Le cadre rouge de Foundry ne sert qu'au clavier, où creation.less pose le sien.
+      button:focus:not(:focus-visible) {
+        box-shadow: none;
       }
 
-      &.focused .rank-name {
-        color: var(--cof-accent);
-        font-weight: bold;
+      &:not(.compared) button:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      button:hover,
+      &.focused button {
+        border-color: var(--cof-accent);
+        color: inherit;
+      }
+
+      button:hover {
+        box-shadow: 0 3px 8px #00000050;
+        transform: translateY(-2px);
       }
     }
 
-    .rank-badge {
-      display: grid;
-      place-items: center;
-      width: 2.2rem;
-      height: 2.2rem;
-      background: color-mix(in srgb, currentColor 14%, transparent);
-      clip-path: @octagon;
-      font-family: var(--cof-display);
-      font-size: var(--font-size-16);
+    .rank-image {
+      position: relative;
+      display: block;
+      flex: none;
+      height: 4rem;
+      background: #1d1d20;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: none;
+        object-fit: cover;
+      }
     }
 
     .rank-name {
-      font-size: var(--font-size-12);
-      overflow-wrap: anywhere;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      min-height: 2.3rem;
+      padding: 0.25rem 0.3rem;
+      font-size: var(--font-size-13);
+      overflow-wrap: break-word;
+      text-align: center;
     }
 
-    .learned .rank-badge {
-      background: var(--cof-gold);
-      color: #1d1d20;
+    // Gardée pour comparaison : un bandeau sur l'image et un second cadre, quel que soit l'état.
+    .rank-compared {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 0.1rem 0.2rem;
+      background: #1d1d20d9;
+      color: #f3ede2;
+      font-size: var(--font-size-11);
+      font-weight: bold;
+      text-align: center;
     }
 
-    .picked .rank-badge {
-      background: var(--cof-family);
-      color: white;
+    .rank.compared button {
+      outline: 2px dashed var(--cof-gold);
+      outline-offset: 2px;
     }
 
-    .available .rank-badge {
-      background: color-mix(in srgb, var(--cof-accent) 35%, transparent);
+    .rank-badge,
+    .rank-state {
+      position: absolute;
+      top: 0.2rem;
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: var(--tile-badge);
+      clip-path: @octagon;
+      color: var(--tile-badge-text);
+      font-size: var(--font-size-13);
+      font-weight: bold;
     }
 
-    .forgettable .rank-badge {
-      background: var(--cof-creation-warning);
-      color: var(--cof-levelup-on-warning);
+    .rank-badge {
+      left: 0.2rem;
     }
 
-    .locked button {
-      opacity: 0.6;
+    .rank-state {
+      right: 0.2rem;
+
+      i {
+        margin: 0;
+        font-size: var(--font-size-11);
+      }
     }
 
-    .forgotten .rank-name {
-      text-decoration: line-through;
+    .rank.learned {
+      --tile-border: var(--cof-gold);
+      --tile-badge: var(--cof-gold);
+      --tile-badge-text: #1d1d20;
+    }
+
+    .rank.available {
+      --tile-border: color-mix(in srgb, var(--cof-accent) 55%, transparent);
+      --tile-badge: var(--cof-family);
+    }
+
+    // Choisie à ce niveau : tout le bloc se détache, teinté et cerné d'un halo.
+    .rank.picked {
+      --tile-border: var(--cof-accent);
+      --tile-badge: var(--cof-family);
+
+      button,
+      button:hover,
+      button:focus:not(:focus-visible) {
+        background: var(--cof-family);
+        box-shadow:
+          0 0 0 2px var(--cof-gold),
+          0 0 14px 3px color-mix(in srgb, var(--cof-accent) 70%, transparent);
+        color: white;
+      }
+
+      .rank-name {
+        font-weight: bold;
+      }
+
+      &.fresh button {
+        animation: cof-rank-picked 450ms ease-out;
+      }
+    }
+
+    .rank.forgettable {
+      --tile-border: var(--cof-creation-warning);
+      --tile-badge: var(--cof-creation-warning);
+      --tile-badge-text: var(--cof-levelup-on-warning);
+
+      button {
+        border-style: dashed;
+      }
+    }
+
+    .rank.forgotten {
+      --tile-border: var(--cof-creation-error);
+      --tile-badge: #a01818;
+
+      .rank-name {
+        text-decoration: line-through;
+      }
+    }
+
+    .rank.locked .rank-image,
+    .rank.forgotten .rank-image {
+      filter: grayscale(1);
+      opacity: 0.55;
+    }
+
+    .rank.locked .rank-name {
+      color: var(--cof-creation-muted);
     }
 
     .openings {
@@ -228,9 +353,51 @@
       }
     }
 
-    .capacity-description {
-      max-height: 26rem;
+    .prestige-picker {
+      margin: 0.5rem 0;
+
+      .requirement {
+        margin: 0.5rem 0;
+        padding: 0.5rem 0.75rem;
+        border-left: 4px solid var(--cof-creation-warning);
+        background: var(--cof-tint);
+      }
+    }
+
+    // Pendant une comparaison, la capacité survolée garde une hauteur bornée : celles du dessous bougent moins.
+    .comparing .detail-current .capacity-description {
+      max-height: 14rem;
       overflow-y: auto;
+    }
+
+    .comparison {
+      margin-top: 1.25rem;
+
+      > h3 {
+        margin: 0 0 0.5rem;
+        padding-bottom: 0.25rem;
+        border-bottom: 2px solid var(--cof-gold);
+      }
+    }
+
+    .compared-capacity {
+      position: relative;
+      padding: 0.5rem 0 1rem;
+
+      & + .compared-capacity {
+        border-top: 1px solid var(--cof-creation-border);
+      }
+
+      h2 {
+        padding-right: 2rem;
+        font-size: var(--font-size-20);
+      }
+
+      > button {
+        position: absolute;
+        top: 0.5rem;
+        right: 0;
+      }
     }
   }
 
@@ -240,9 +407,15 @@
     gap: 0 1.5rem;
     margin: 0.5rem 0;
 
-    div {
+    dl {
+      margin: 0;
+    }
+
+    dl > div {
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      min-height: 2.25rem;
       padding: 0.35rem 0;
       border-bottom: 1px solid var(--cof-creation-border);
     }
@@ -321,16 +494,83 @@
   --cof-levelup-on-warning: #1d1d20;
 }
 
-// Boutons posés à côté du niveau sur la fiche de personnage
-.co.application.sheet.actor .window-content .sheet-header .level {
-  position: relative;
+// Les voies et le détail défilent chacun de leur côté ; en fenêtre étroite, tout défile ensemble (creation.less).
+@container cof-creation (min-width: 861px) {
+  .cof-creation .step-capacites {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .choose {
+      flex: 1;
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .tracks,
+    .detail {
+      max-height: 100%;
+      overflow-y: auto;
+    }
+
+    // De la place pour le halo et les cadres, que le défilement couperait.
+    .tracks {
+      padding: 0.25rem 0.75rem 0.75rem;
+    }
+  }
+}
+
+// Le bloc choisi se soulève, et son halo s'étend puis se pose.
+@keyframes cof-rank-picked {
+  0% {
+    box-shadow: 0 0 0 0 var(--cof-gold);
+    transform: scale(0.96);
+  }
+
+  45% {
+    box-shadow:
+      0 0 0 5px var(--cof-gold),
+      0 0 26px 10px var(--cof-accent);
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cof-creation .step-capacites .rank button,
+  .cof-creation .step-capacites .rank.picked.fresh button {
+    animation: none;
+    transition: none;
+  }
+
+  .cof-creation .step-capacites .rank button:hover {
+    transform: none;
+  }
+}
+
+// Boutons à droite du niveau sur la fiche de personnage, l'un sous l'autre
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) {
+  display: flex;
+  align-items: baseline;
+  align-self: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+
+  // Le système fixe une hauteur sans effet sur un texte en ligne, mais pas sur un élément flex.
+  > span {
+    height: auto;
+    line-height: 1;
+  }
 
   .cof-level-controls {
-    position: absolute;
-    top: 0;
-    right: 0;
+    flex: none;
+    align-self: center;
     display: flex;
-    gap: 0.2rem;
+    flex-direction: column;
+    gap: 0.25rem;
 
     button {
       width: 1.5rem;

@@ -12,6 +12,9 @@ const STEPS = [
   { id: "recapitulatif", label: "COFBASE.levelup.steps.recapitulatif" },
 ]
 
+/** Pictogramme posé sur le bloc d'une capacité, selon son état. */
+const STATE_ICONS = { learned: "fa-check", picked: "fa-check", forgotten: "fa-xmark", forgettable: "fa-shuffle", locked: "fa-lock" }
+
 /**
  * Passage de niveau de COF2, d'après le chapitre 2 du Livre de base. Un niveau à la fois.
  *
@@ -26,13 +29,14 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     id: "cof2-base-level-up-{id}",
     classes: ["cof-base", "cof-creation", "cof-levelup"],
     tag: "form",
-    position: { width: 1100, height: 800 },
+    position: { width: 1180, height: 820 },
     window: { icon: "fa-solid fa-arrow-up-right-dots", resizable: true, contentClasses: ["creation-content"] },
     form: { handler: CofLevelUp.#onChangeForm, submitOnChange: true, closeOnSubmit: false },
     actions: {
       goToStep: CofLevelUp.#onGoToStep,
       capacity: CofLevelUp.#onCapacity,
       toggleOrientation: CofLevelUp.#onToggleOrientation,
+      removeCompared: CofLevelUp.#onRemoveCompared,
       toggleStart: CofLevelUp.#onToggleStart,
       tradeOrphan: CofLevelUp.#onTradeOrphan,
       openItem: CofLevelUp.#onOpenItem,
@@ -44,9 +48,12 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
   /** @override */
   static PARTS = {
     steps: { template: `${MODULE_PATH}/templates/levelup/rail.hbs` },
-    body: { template: `${MODULE_PATH}/templates/levelup/step-capacites.hbs`, scrollable: [""] },
+    body: { template: `${MODULE_PATH}/templates/levelup/step-capacites.hbs`, scrollable: ["", ".tracks", ".detail"] },
     footer: { template: `${MODULE_PATH}/templates/levelup/footer.hbs` },
   }
+
+  /** Gabarit du détail d'une capacité, rendu seul au survol. */
+  static #DETAIL = `${MODULE_PATH}/templates/levelup/detail.hbs`
 
   /** Brouillons des fenêtres fermées, par UUID d'acteur. @type {Map<string, {draft: Object, signature: string}>} */
   static #drafts = new Map()
@@ -73,6 +80,9 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
 
   /** Capacité affichée dans le détail. @type {string|null} */
   #focus = null
+
+  /** Capacités gardées sous la capacité survolée, pour les comparer. @type {string[]} */
+  #compared = []
 
   /** Mode « changement d'orientation » : un clic sur une capacité acquise l'oublie. */
   #orientation = false
@@ -193,6 +203,7 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     }
     Object.assign(draft, Rules.sanitizeDraft(this.#situation, draft))
     if (!this.#capacities.has(this.#focus)) this.#focus = null
+    this.#compared = this.#compared.filter((key) => this.#capacities.has(key))
   }
 
   /** Une voie et ses capacités, telles que les lisent les règles et les gabarits. */
@@ -312,6 +323,7 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options)
     parts.body.template = `${MODULE_PATH}/templates/levelup/step-${STEPS[this.#step].id}.hbs`
+    parts.body.templates = [...(parts.body.templates ?? []), CofLevelUp.#DETAIL]
     return parts
   }
 
@@ -378,8 +390,9 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
       staged: path.staged,
       capacities: path.capacities.map((capacity) => {
         const { state, reason } = this.#capacityState(capacity)
+        const compared = this.#compared.includes(capacity.key)
         const stateLabel = game.i18n.localize(`COFBASE.levelup.states.${state}`)
-        return { ...capacity, name: capacity.item.name, state, pressed: state === "picked", focused: capacity.key === this.#focus, tooltip: reason ?? stateLabel, aria: `${game.i18n.format("COFBASE.creation.rank", { rank: capacity.rank })}, ${capacity.item.name} : ${reason ?? stateLabel}` }
+        return { ...capacity, name: capacity.item.name, state, pressed: state === "picked", focused: capacity.key === this.#focus, reason, img: capacity.item.img, icon: STATE_ICONS[state], fresh: this.#fresh.has(capacity.key), compared, aria: `${game.i18n.format("COFBASE.creation.rank", { rank: capacity.rank })}, ${capacity.item.name} : ${reason ?? stateLabel}${compared ? `, ${game.i18n.localize("COFBASE.levelup.compare.label")}` : ""}` }
       }),
     })
 
@@ -392,9 +405,12 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
       prestige: game.i18n.localize("COFBASE.levelup.groups.prestige"),
       other: game.i18n.localize("COFBASE.levelup.groups.other"),
     }
+    this.#prepareOpenings(context, main)
     context.groups = ["people", "main", "second", "prestige", "other"]
       .map((id) => ({ id, label: labels[id], paths: this.#paths.filter((path) => path.group === id).map(describe) }))
-      .filter((group) => group.paths.length)
+      .filter((group) => group.paths.length || (group.id === "prestige" && context.prestigeOptions))
+    const prestigeGroup = context.groups.find((group) => group.id === "prestige")
+    if (prestigeGroup) prestigeGroup.picker = !!context.prestigeOptions
 
     context.orientation = this.#orientation
     context.forgetQuota = Rules.forgetQuota(this.#situation.int)
@@ -404,8 +420,8 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     if (this.#asksStart) {
       context.startCandidates = this.#startCandidates().map(({ key, item }) => ({ key, name: item.name, selected: this.#draft.start.includes(key), disabled: !this.#draft.start.includes(key) && this.#draft.start.length >= STARTING_CAPACITIES }))
     }
-    this.#prepareOpenings(context, main)
-    await this.#prepareDetail(context)
+    context.detail = await this.#describeDetail(this.#focus)
+    context.compared = await Promise.all(this.#compared.map((key) => this.#describeDetail(key)))
   }
 
   /** Les ouvertures possibles : second profil et voie de prestige. */
@@ -430,17 +446,34 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
         context.prestigeOptions.push({ label: "COFBASE.levelup.families.deposee", options: [{ uuid: prestige, name: this.#staged.prestige.name, selected: true }] })
       }
     }
-    context.hasOpenings = !!(context.profileOptions || context.prestigeOptions)
-    context.openingsOpen = !!(profile || prestige)
+    context.stagedPrestige = this.#staged.prestige
+    context.prestigeRequirement = this.#staged.prestige ? CofLevelUp.#readRequirement(this.#staged.prestige) : ""
+    context.openingsOpen = !!profile
+  }
+
+  /**
+   * Le prérequis d'une voie, tel que l'écrit sa description (« Prérequis : … » ou « Requis : … ») : la voie n'a pas de champ pour lui.
+   * @param {Item} path
+   * @returns {string} Vide si la description n'en mentionne pas.
+   */
+  static #readRequirement(path) {
+    const { body } = new DOMParser().parseFromString(path.system.description ?? "", "text/html")
+    for (const paragraph of body.querySelectorAll("p")) {
+      const text = paragraph.textContent.replace(/\s+/g, " ").trim()
+      const found = text.match(/(?:^|[^\p{L}])(?:pré)?requis\s*:\s*(.+)$/iu)
+      if (found) return found[1].charAt(0).toUpperCase() + found[1].slice(1)
+    }
+    return ""
   }
 
   /** La capacité désignée : description, coût, et ce qui l'empêche. */
-  async #prepareDetail(context) {
-    const capacity = this.#capacities.get(this.#focus)
-    if (!capacity) return
+  async #describeDetail(key) {
+    const capacity = this.#capacities.get(key)
+    if (!capacity) return null
     const { item, rank, cost, spell, path } = capacity
     const { state, reason, check } = this.#capacityState(capacity)
-    context.detail = {
+    return {
+      key,
       uuid: item.uuid,
       name: item.name,
       img: item.img,
@@ -459,7 +492,9 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
   /** Étape Récapitulatif. */
   #prepareSummaryStep(context) {
     const { rows, hp, hybrid } = this.#computeGains()
-    context.gains = rows
+    // Les réserves et le dé évolutif à gauche, les attaques à droite.
+    const isAttack = ({ id }) => ["melee", "ranged", "magic"].includes(id)
+    context.gainColumns = [rows.filter((row) => !isAttack(row)), rows.filter(isAttack)]
     context.hybrid = hybrid
     context.half = hp.half
     context.orphan = ORPHAN_CHOICES[this.#draft.orphan] ?? null
@@ -479,6 +514,47 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
       permissions: { drop: () => true },
       callbacks: { drop: this.#onDrop.bind(this) },
     }).bind(this.element)
+    // Le survol, ou le focus au clavier, montre la capacité. Un court délai évite de changer de détail en traversant d'autres rangs.
+    const show = foundry.utils.debounce((key) => this.#showDetail(key), 120)
+    for (const type of ["pointerover", "focusin"]) {
+      this.element.addEventListener(type, (event) => {
+        const target = event.target.closest?.('[data-action="capacity"]')
+        show(target?.dataset.key ?? null)
+      })
+    }
+    // Clic droit (ou touche Menu) : garder la capacité dans la colonne de droite pour la comparer, ou l'en retirer.
+    this.element.addEventListener("contextmenu", (event) => {
+      const key = event.target.closest?.('[data-action="capacity"]')?.dataset.key
+      if (!key) return
+      event.preventDefault()
+      this.#refocus = key
+      this.#toggleCompared(key)
+    })
+  }
+
+  /** Ajoute une capacité à la comparaison, ou l'en retire. */
+  #toggleCompared(key) {
+    if (this.#compared.includes(key)) this.#compared = this.#compared.filter((entry) => entry !== key)
+    else this.#compared.push(key)
+    this.render()
+  }
+
+  /**
+   * Montre une capacité dans le détail, sans refaire le rendu de la fenêtre. Hors d'un rang, la dernière reste affichée.
+   * @param {string|null} key
+   */
+  async #showDetail(key) {
+    if (!key || key === this.#focus || !this.rendered || this.#applying || !this.#capacities.has(key)) return
+    this.#focus = key
+    const detail = await this.#describeDetail(key)
+    const html = await foundry.applications.handlebars.renderTemplate(CofLevelUp.#DETAIL, { detail })
+    // Un autre survol ou un rendu a pu passer devant.
+    const aside = this.element?.querySelector(".step-capacites .detail-current")
+    if (key !== this.#focus || !aside) return
+    aside.innerHTML = html
+    for (const rank of this.element.querySelectorAll(".step-capacites .rank")) {
+      rank.classList.toggle("focused", rank.querySelector("[data-key]").dataset.key === key)
+    }
   }
 
   /** @inheritDoc */
@@ -488,7 +564,11 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     // Le rendu remplace le bouton cliqué : le clavier doit y rester.
     if (this.#refocus) this.element.querySelector(`[data-action="capacity"][data-key="${CSS.escape(this.#refocus)}"]`)?.focus({ preventScroll: true })
     this.#refocus = null
+    this.#fresh.clear()
   }
+
+  /** Capacités choisies par le dernier clic : leur bloc s'anime une seule fois. @type {Set<string>} */
+  #fresh = new Set()
 
   /** Capacité à laquelle rendre le focus après le rendu. @type {string|null} */
   #refocus = null
@@ -532,9 +612,16 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     this.#focus = key
     this.#refocus = key
     const draft = this.#draft
+    const before = new Set(draft.picks)
     if (!capacity.learned) Object.assign(draft, Rules.togglePick(this.#situation, draft, key))
     else if (this.#orientation) Object.assign(draft, Rules.toggleForget(this.#situation, draft, key))
+    this.#fresh = new Set(draft.picks.filter((entry) => !before.has(entry)))
     this.render()
+  }
+
+  /** Retire une capacité de la comparaison, depuis la colonne de droite. */
+  static #onRemoveCompared(event, target) {
+    this.#toggleCompared(target.dataset.key)
   }
 
   /** Entre dans le changement d'orientation (p. 43), ou en sort. */
@@ -571,6 +658,7 @@ export default class CofLevelUp extends HandlebarsApplicationMixin(ApplicationV2
     this.#step = 0
     this.#orientation = false
     this.#focus = null
+    this.#compared = []
     this.render()
   }
 

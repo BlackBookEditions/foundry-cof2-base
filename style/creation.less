@@ -273,6 +273,15 @@
       margin-top: 0;
     }
 
+    // Ce que deviendra le personnage : soumis au MJ, ou créé et signalé au MJ
+    .player-notice {
+      margin-bottom: 1rem;
+      padding: 0.6rem 0.85rem;
+      border-left: 4px solid var(--cof-accent);
+      background: var(--cof-tint);
+      line-height: 1.4;
+    }
+
     .intro {
       max-width: 75ch;
       margin-bottom: 1rem;
@@ -1052,6 +1061,23 @@
 @media (prefers-reduced-motion: reduce) {
   .cof-creation .creation-steps {
     transition: none;
+  }
+}
+
+// Mot du MJ au joueur dont il renvoie la demande : le libellé au-dessus, la saisie sur toute la largeur.
+.cof-return-dialog .dialog-content {
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 9rem;
+    font-family: inherit;
+    line-height: 1.4;
+    resize: vertical;
   }
 }
 

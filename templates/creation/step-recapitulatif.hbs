@@ -1,5 +1,6 @@
 {{! Étapes 6 à 14 du livre : les valeurs calculées, puis la création. }}
 <section class="creation-step step-recapitulatif">
+  {{#if playerNotice}}<p class="player-notice"><i class="fa-solid {{playerNotice.icon}}" inert></i> {{localize playerNotice.text}}</p>{{/if}}
   <header class="summary-header">
     <h2>{{#if draft.name}}{{draft.name}}{{else}}{{localize "COFBASE.creation.summary.unnamed"}}{{/if}}</h2>
     <p>{{#if profile}}{{profile.name}}{{/if}}{{#if people}} · {{people.name}}{{/if}} · {{localize "COFBASE.creation.summary.level"}}</p>

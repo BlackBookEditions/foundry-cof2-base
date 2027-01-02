@@ -6,11 +6,15 @@
   </header>
 
   <h3>{{localize "COFBASE.levelup.gains.title"}}</h3>
-  <dl class="gains">
-    {{#each gains as |gain|}}
-      <div class="{{#if gain.changed}}changed{{/if}}"><dt>{{localize gain.label}}</dt><dd>{{#if gain.changed}}{{gain.before}} <i class="fa-solid fa-arrow-right" inert></i> <strong>{{gain.after}}</strong>{{else}}{{gain.after}}{{/if}}</dd></div>
+  <div class="gains">
+    {{#each gainColumns as |column|}}
+      <dl>
+        {{#each column as |gain|}}
+          <div class="{{#if gain.changed}}changed{{/if}}"><dt>{{localize gain.label}}</dt><dd>{{#if gain.changed}}{{gain.before}} <i class="fa-solid fa-arrow-right" inert></i> <strong>{{gain.after}}</strong>{{else}}{{gain.after}}{{/if}}</dd></div>
+        {{/each}}
+      </dl>
     {{/each}}
-  </dl>
+  </div>
   {{#if hybrid}}<p class="hint">{{localize "COFBASE.levelup.gains.hybrid"}}{{#if half}} {{localize "COFBASE.levelup.gains.half"}}{{/if}}</p>{{/if}}
   <p class="hint">{{localize "COFBASE.levelup.gains.hint"}}</p>
 

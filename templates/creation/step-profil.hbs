@@ -1,5 +1,6 @@
 {{! Étapes 1 et 2 du livre : Rôle (introduction, tant que rien n'est choisi) puis Profil, choisi au sein d'une famille. }}
 <section class="creation-step step-profil">
+  {{#if playerNotice}}<p class="player-notice"><i class="fa-solid {{playerNotice.icon}}" inert></i> {{localize playerNotice.text}}</p>{{/if}}
   <div class="choose">
     <div class="families">
       {{#each families as |family|}}

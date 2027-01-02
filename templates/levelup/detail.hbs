@@ -1,0 +1,10 @@
+{{! La capacité désignée, au survol ou au clic. Rendu seul à chaque survol. }}
+{{#if detail}}
+  <h2><a class="item-link" data-action="openItem" data-uuid="{{detail.uuid}}">{{detail.name}}{{#if detail.spell}}*{{/if}}</a></h2>
+  <p>{{detail.path}}, {{localize "COFBASE.creation.rank" rank=detail.rank}} · {{localize "COFBASE.levelup.detail.cost" cost=detail.cost}}</p>
+  {{#if detail.total}}<p class="hint">{{localize "COFBASE.levelup.detail.total" total=detail.total}}</p>{{/if}}
+  {{#if detail.reason}}<p class="warning"><i class="fa-solid fa-lock" inert></i> {{detail.reason}}</p>{{/if}}
+  <div class="capacity-description">{{{detail.description}}}</div>
+{{else}}
+  <p class="hint">{{localize "COFBASE.levelup.detail.empty"}}</p>
+{{/if}}

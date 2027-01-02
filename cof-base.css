@@ -967,6 +967,13 @@
 .cof-creation .creation-step > :first-child > :first-child {
   margin-top: 0;
 }
+.cof-creation .creation-step .player-notice {
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 4px solid var(--cof-accent);
+  background: var(--cof-tint);
+  line-height: 1.4;
+}
 .cof-creation .creation-step .intro {
   max-width: 75ch;
   margin-bottom: 1rem;
@@ -1589,6 +1596,18 @@
     transition: none;
   }
 }
+.cof-return-dialog .dialog-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.cof-return-dialog .dialog-content textarea {
+  width: 100%;
+  min-height: 9rem;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
 #tooltip.cof-creation-tooltip {
   max-width: 30rem;
   text-align: left;
@@ -1689,6 +1708,7 @@
   color: white;
 }
 .cof-creation .step-capacites .track-group h3 {
+  font-size: var(--font-size-20);
   margin: 1.25rem 0 0.25rem;
   padding-bottom: 0.25rem;
   border-bottom: 2px solid var(--cof-accent);
@@ -1698,89 +1718,187 @@
   padding: 0.5rem 0;
 }
 .cof-creation .step-capacites .track h4 {
-  margin: 0 0 0.35rem;
-  font-size: var(--font-size-14);
+  margin: 0 0 0.5rem;
+  font-family: inherit;
+  font-size: var(--font-size-16);
+  font-variant: normal;
   font-weight: bold;
+  text-transform: none;
 }
 .cof-creation .step-capacites .ranks {
+  --track-gap: 0.75rem;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--track-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .cof-creation .step-capacites .rank {
+  --tile-border: var(--cof-creation-border);
+  --tile-badge: #55524c;
+  --tile-badge-text: white;
   position: relative;
   margin: 0;
 }
 .cof-creation .step-capacites .rank:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 1.25rem;
-  left: calc(50% + 1.25rem);
-  width: calc(100% - 2.5rem);
-  height: 2px;
-  background: var(--cof-creation-border);
+  top: 50%;
+  left: 100%;
+  width: var(--track-gap);
+  height: 3px;
+  margin-top: -1px;
+  background: var(--tile-border);
 }
 .cof-creation .step-capacites .rank button {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-start;
-  gap: 0.25rem;
+  gap: 0;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  padding: 0.15rem 0.2rem;
-  border: none;
-  background: none;
+  min-height: 6.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--tile-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
   box-shadow: none;
   color: inherit;
   line-height: 1.2;
   white-space: normal;
+  transition: transform 120ms, box-shadow 120ms;
 }
-.cof-creation .step-capacites .rank button:hover .rank-name {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.cof-creation .step-capacites .rank button:focus:not(:focus-visible) {
+  box-shadow: none;
 }
-.cof-creation .step-capacites .rank.focused .rank-name {
-  color: var(--cof-accent);
+.cof-creation .step-capacites .rank:not(.compared) button:focus:not(:focus-visible) {
+  outline: none;
+}
+.cof-creation .step-capacites .rank button:hover,
+.cof-creation .step-capacites .rank.focused button {
+  border-color: var(--cof-accent);
+  color: inherit;
+}
+.cof-creation .step-capacites .rank button:hover {
+  box-shadow: 0 3px 8px #00000050;
+  transform: translateY(-2px);
+}
+.cof-creation .step-capacites .rank-image {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 4rem;
+  background: #1d1d20;
+}
+.cof-creation .step-capacites .rank-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+}
+.cof-creation .step-capacites .rank-name {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 2.3rem;
+  padding: 0.25rem 0.3rem;
+  font-size: var(--font-size-13);
+  overflow-wrap: break-word;
+  text-align: center;
+}
+.cof-creation .step-capacites .rank-compared {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.1rem 0.2rem;
+  background: #1d1d20d9;
+  color: #f3ede2;
+  font-size: var(--font-size-11);
+  font-weight: bold;
+  text-align: center;
+}
+.cof-creation .step-capacites .rank.compared button {
+  outline: 2px dashed var(--cof-gold);
+  outline-offset: 2px;
+}
+.cof-creation .step-capacites .rank-badge,
+.cof-creation .step-capacites .rank-state {
+  position: absolute;
+  top: 0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--tile-badge);
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  color: var(--tile-badge-text);
+  font-size: var(--font-size-13);
   font-weight: bold;
 }
 .cof-creation .step-capacites .rank-badge {
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: color-mix(in srgb, currentColor 14%, transparent);
-  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
-  font-family: var(--cof-display);
-  font-size: var(--font-size-16);
+  left: 0.2rem;
 }
-.cof-creation .step-capacites .rank-name {
-  font-size: var(--font-size-12);
-  overflow-wrap: anywhere;
+.cof-creation .step-capacites .rank-state {
+  right: 0.2rem;
 }
-.cof-creation .step-capacites .learned .rank-badge {
-  background: var(--cof-gold);
-  color: #1d1d20;
+.cof-creation .step-capacites .rank-state i {
+  margin: 0;
+  font-size: var(--font-size-11);
 }
-.cof-creation .step-capacites .picked .rank-badge {
+.cof-creation .step-capacites .rank.learned {
+  --tile-border: var(--cof-gold);
+  --tile-badge: var(--cof-gold);
+  --tile-badge-text: #1d1d20;
+}
+.cof-creation .step-capacites .rank.available {
+  --tile-border: color-mix(in srgb, var(--cof-accent) 55%, transparent);
+  --tile-badge: var(--cof-family);
+}
+.cof-creation .step-capacites .rank.picked {
+  --tile-border: var(--cof-accent);
+  --tile-badge: var(--cof-family);
+}
+.cof-creation .step-capacites .rank.picked button,
+.cof-creation .step-capacites .rank.picked button:hover,
+.cof-creation .step-capacites .rank.picked button:focus:not(:focus-visible) {
   background: var(--cof-family);
+  box-shadow: 0 0 0 2px var(--cof-gold), 0 0 14px 3px color-mix(in srgb, var(--cof-accent) 70%, transparent);
   color: white;
 }
-.cof-creation .step-capacites .available .rank-badge {
-  background: color-mix(in srgb, var(--cof-accent) 35%, transparent);
+.cof-creation .step-capacites .rank.picked .rank-name {
+  font-weight: bold;
 }
-.cof-creation .step-capacites .forgettable .rank-badge {
-  background: var(--cof-creation-warning);
-  color: var(--cof-levelup-on-warning);
+.cof-creation .step-capacites .rank.picked.fresh button {
+  animation: cof-rank-picked 450ms ease-out;
 }
-.cof-creation .step-capacites .locked button {
-  opacity: 0.6;
+.cof-creation .step-capacites .rank.forgettable {
+  --tile-border: var(--cof-creation-warning);
+  --tile-badge: var(--cof-creation-warning);
+  --tile-badge-text: var(--cof-levelup-on-warning);
 }
-.cof-creation .step-capacites .forgotten .rank-name {
+.cof-creation .step-capacites .rank.forgettable button {
+  border-style: dashed;
+}
+.cof-creation .step-capacites .rank.forgotten {
+  --tile-border: var(--cof-creation-error);
+  --tile-badge: #a01818;
+}
+.cof-creation .step-capacites .rank.forgotten .rank-name {
   text-decoration: line-through;
+}
+.cof-creation .step-capacites .rank.locked .rank-image,
+.cof-creation .step-capacites .rank.forgotten .rank-image {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.cof-creation .step-capacites .rank.locked .rank-name {
+  color: var(--cof-creation-muted);
 }
 .cof-creation .step-capacites .openings {
   margin-top: 1.25rem;
@@ -1791,9 +1909,42 @@
   align-items: center;
   margin: 0.5rem 0;
 }
-.cof-creation .step-capacites .capacity-description {
-  max-height: 26rem;
+.cof-creation .step-capacites .prestige-picker {
+  margin: 0.5rem 0;
+}
+.cof-creation .step-capacites .prestige-picker .requirement {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--cof-creation-warning);
+  background: var(--cof-tint);
+}
+.cof-creation .step-capacites .comparing .detail-current .capacity-description {
+  max-height: 14rem;
   overflow-y: auto;
+}
+.cof-creation .step-capacites .comparison {
+  margin-top: 1.25rem;
+}
+.cof-creation .step-capacites .comparison > h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--cof-gold);
+}
+.cof-creation .step-capacites .compared-capacity {
+  position: relative;
+  padding: 0.5rem 0 1rem;
+}
+.cof-creation .step-capacites .compared-capacity + .compared-capacity {
+  border-top: 1px solid var(--cof-creation-border);
+}
+.cof-creation .step-capacites .compared-capacity h2 {
+  padding-right: 2rem;
+  font-size: var(--font-size-20);
+}
+.cof-creation .step-capacites .compared-capacity > button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
 }
 .cof-creation .gains {
   display: grid;
@@ -1801,9 +1952,14 @@
   gap: 0 1.5rem;
   margin: 0.5rem 0;
 }
-.cof-creation .gains div {
+.cof-creation .gains dl {
+  margin: 0;
+}
+.cof-creation .gains dl > div {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  min-height: 2.25rem;
   padding: 0.35rem 0;
   border-bottom: 1px solid var(--cof-creation-border);
 }
@@ -1867,17 +2023,68 @@
 .cof-creation.theme-dark {
   --cof-levelup-on-warning: #1d1d20;
 }
-.co.application.sheet.actor .window-content .sheet-header .level {
-  position: relative;
+@container cof-creation (min-width: 861px) {
+  .cof-creation .step-capacites {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cof-creation .step-capacites .choose {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .cof-creation .step-capacites .tracks,
+  .cof-creation .step-capacites .detail {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .cof-creation .step-capacites .tracks {
+    padding: 0.25rem 0.75rem 0.75rem;
+  }
 }
-.co.application.sheet.actor .window-content .sheet-header .level .cof-level-controls {
-  position: absolute;
-  top: 0;
-  right: 0;
+@keyframes cof-rank-picked {
+  0% {
+    box-shadow: 0 0 0 0 var(--cof-gold);
+    transform: scale(0.96);
+  }
+  45% {
+    box-shadow: 0 0 0 5px var(--cof-gold), 0 0 26px 10px var(--cof-accent);
+    transform: scale(1.06);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cof-creation .step-capacites .rank button,
+  .cof-creation .step-capacites .rank.picked.fresh button {
+    animation: none;
+    transition: none;
+  }
+  .cof-creation .step-capacites .rank button:hover {
+    transform: none;
+  }
+}
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) {
   display: flex;
-  gap: 0.2rem;
+  align-items: baseline;
+  align-self: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
 }
-.co.application.sheet.actor .window-content .sheet-header .level .cof-level-controls button {
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) > span {
+  height: auto;
+  line-height: 1;
+}
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) .cof-level-controls {
+  flex: none;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) .cof-level-controls button {
   width: 1.5rem;
   height: 1.5rem;
   min-height: 0;
@@ -1888,8 +2095,8 @@
   color: white;
   font-size: var(--font-size-12);
 }
-.co.application.sheet.actor .window-content .sheet-header .level .cof-level-controls button:hover,
-.co.application.sheet.actor .window-content .sheet-header .level .cof-level-controls button:focus-visible {
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) .cof-level-controls button:hover,
+.co.application.sheet.actor .window-content .sheet-header .level:has(.cof-level-controls) .cof-level-controls button:focus-visible {
   background: #1d1d20;
 }
 .cof-levelup-card h3,

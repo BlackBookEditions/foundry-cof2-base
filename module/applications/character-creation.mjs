@@ -590,6 +590,12 @@ export default class CofCharacterCreation extends CofCreationWizard {
     context.rail = this.#railContext()
     context.readOnly = this.readOnly
     context.footer = this.#footerContext()
+    // Le joueur sait dès l'ouverture, et au moment de finir, ce que deviendra son personnage.
+    if (!this.readOnly && !game.user.isGM) {
+      context.playerNotice = CofCharacterCreation.canCreate
+        ? { icon: "fa-bell", text: "COFBASE.creation.request.noticeCanCreate" }
+        : { icon: "fa-user-shield", text: "COFBASE.creation.request.noticeNeedsApproval" }
+    }
     return context
   }
 
@@ -1119,8 +1125,10 @@ export default class CofCharacterCreation extends CofCreationWizard {
   static async #onReturnRequest() {
     if (this.#mode !== "review") return
     const message = await foundry.applications.api.DialogV2.prompt({
+      classes: ["cof-return-dialog"],
+      position: { width: 520 },
       window: { title: game.i18n.localize("COFBASE.creation.request.return") },
-      content: `<label>${game.i18n.localize("COFBASE.creation.request.returnLabel")}<textarea name="message" rows="4" autofocus></textarea></label>`,
+      content: `<label>${game.i18n.localize("COFBASE.creation.request.returnLabel")}<textarea name="message" rows="7" autofocus></textarea></label>`,
       ok: {
         label: game.i18n.localize("COFBASE.creation.request.return"),
         callback: (event, button) => button.form.elements.message.value.trim(),

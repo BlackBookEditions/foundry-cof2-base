@@ -138,6 +138,8 @@
       "createdMessage": "{user} a créé son personnage : {actor}",
       "resumed": "Votre saisie précédente est reprise. « Recommencer » l'efface.",
       "request": {
+        "noticeNeedsApproval": "Vous n'avez pas le droit de créer un personnage vous-même : une fois terminé, il sera soumis à la validation du MJ.",
+        "noticeCanCreate": "Le MJ sera averti quand votre personnage sera créé.",
         "send": "Envoyer au MJ",
         "sendTooltip": "Le MJ relit votre personnage, puis le crée et vous l'attribue, ou vous le renvoie avec un mot.",
         "sent": "Votre personnage est envoyé au MJ.",
@@ -366,10 +368,11 @@
       "budget": "{remaining} point(s) de capacité à dépenser sur {total}",
       "budgetDone": "Tous les points sont dépensés",
       "budgetLabel": "Points de capacité",
-      "intro": "Cliquez un rang pour choisir la capacité ; les rangs qui lui manquent sont choisis avec elle. Un second clic la retire.",
+      "intro": "Cliquez un rang pour choisir la capacité ; les rangs qui lui manquent sont choisis avec elle. Un second clic la retire. Un clic droit la garde à droite pour la comparer.",
       "orientation": {
         "button": "Changer d'orientation",
         "stop": "Terminer le changement d'orientation",
+        "tooltip": "Oublier une capacité acquise pour en choisir une autre à la place : ses points de capacité sont rendus. {quota} au plus à ce niveau (2 avec une INT de +2 ou plus). Les capacités de départ et le rang 1 de la voie de peuple ne peuvent pas être oubliés.",
         "hint": "Cliquez une capacité acquise pour l'oublier et récupérer ses points : {quota} au plus à ce niveau, en partant du rang le plus haut de la voie."
       },
       "start": {
@@ -385,12 +388,17 @@
         "hp": "2 points de vigueur",
         "mana": "2 points de mana"
       },
+      "prestige": {
+        "rule": "Une seule voie de prestige dans toute la carrière du personnage, avec l'accord du MJ. Ses rangs vont de 4 à 8, accessibles aux niveaux 5, 7, 9, 11 et 13. Vous pouvez aussi déposer dans cette fenêtre la voie d'une autre famille.",
+        "requirement": "Prérequis, à vérifier avec le MJ :",
+        "noRequirement": "La description de cette voie ne mentionne pas de prérequis. Le MJ peut en demander un dans l'histoire."
+      },
       "openings": {
-        "title": "Second profil et voie de prestige",
+        "title": "Second profil",
         "profile": "Second profil",
         "prestige": "Voie de prestige",
         "none": "Aucun choix",
-        "hint": "Avec l'accord du MJ. Vous pouvez aussi déposer ici un profil ou une voie de prestige."
+        "hint": "Avec l'accord du MJ. Vous pouvez aussi déposer un profil dans cette fenêtre."
       },
       "families": {
         "generique": "Voies génériques",
@@ -427,8 +435,13 @@
         "above": "Oubliez d'abord le rang {rank}",
         "quota": "{quota} oubli(s) au plus à ce niveau"
       },
+      "compare": {
+        "label": "Comparée",
+        "title": "Comparaison",
+        "remove": "Retirer de la comparaison"
+      },
       "detail": {
-        "empty": "Cliquez une capacité pour lire sa description.",
+        "empty": "Survolez une capacité pour lire sa description.",
         "cost": "{cost} point(s)",
         "total": "{total} points avec les rangs précédents",
         "staged": "ajoutée à ce niveau"
